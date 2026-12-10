@@ -1,0 +1,12 @@
+sdk: success
+tools: success
+tests: success
+publish: success
+selftest: success
+launch: success
+end-to-end: failure
+panel: success
+installer: success
+test cases passed: 208
+test cases failed: 0
+test cases skipped: 0

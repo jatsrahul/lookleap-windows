@@ -1,0 +1,9 @@
+2026-12-10 22:28:20Z  LookLeap 0.2.0 on Windows 11 (build 26100), .NET 10.0.15
+System.Runtime.InteropServices.ExternalException (0x8000FFFF): An object could not be created, possibly due to a lack of memory, but most likely due to invalid input.
+   at LookLeap.App.CalibrationForm.OnPaint(PaintEventArgs e)
+   at System.Windows.Forms.Control.PaintWithErrorHandling(PaintEventArgs e, Int16 layer)
+   at System.Windows.Forms.Control.WmPaint(Message& m)
+   at System.Windows.Forms.Control.WndProc(Message& m)
+   at System.Windows.Forms.Form.WndProc(Message& m)
+   at System.Windows.Forms.NativeWindow.Callback(HWND hWnd, UInt32 msg, WPARAM wparam, LPARAM lparam)
+

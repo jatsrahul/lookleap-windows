@@ -1,0 +1,406 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6847fee2-7529-4d88-974c-cd11629ab917" name="runneradmin@runnervmadfh8 2026-12-10 22:26:45" runUser="runnervmadfh8\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T22:26:45.8432448+00:00" queuing="2026-12-10T22:26:45.8432453+00:00" start="2026-12-10T22:26:44.0241042+00:00" finish="2026-12-10T22:26:57.0954685+00:00" />
+  <TestSettings name="default" id="b010d221-db42-4e46-b2f1-73e26fe87fec">
+    <Deployment runDeploymentRoot="runneradmin_runnervmadfh8_2026-12-10_22_26_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9a974dea-2b97-46b3-afba-19998a1d12de" testId="f9383bc2-0a78-3b78-6e7c-3f9e1cfbd4a2" testName="LookLeap.Vision.Tests.CrossCheckTests.TheNetworkIsShownAWellFramedFace" computerName="runnervmadfh8" duration="00:00:00.1781191" startTime="2026-12-10T22:26:56.8592741+00:00" endTime="2026-12-10T22:26:57.0374992+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a974dea-2b97-46b3-afba-19998a1d12de">
+      <Output>
+        <StdOut>face-image-left: landmarks span x 62.5..195.8, y 47.3..209.9 of the 256-pixel patch&#xD;
+face-centre: landmarks span x 65.3..192.1, y 45.0..210.2 of the 256-pixel patch&#xD;
+face-image-right: landmarks span x 64.2..190.7, y 47.0..210.4 of the 256-pixel patch</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="555e1b38-b170-4d3d-8423-ec83adf785da" testId="281fd64b-f35a-94c1-2175-a0c19375375c" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.NoseOffsetFollowsTheHeadTurn" computerName="runnervmadfh8" duration="00:00:00.1919732" startTime="2026-12-10T22:26:51.3911877+00:00" endTime="2026-12-10T22:26:51.5833006+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="555e1b38-b170-4d3d-8423-ec83adf785da">
+      <Output>
+        <StdOut>VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00&#xD;
+VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1e194420-53bf-4ce3-8bfe-da34259e4f10" testId="c773f191-5054-abd4-f778-72b34b5ed9dc" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.BytesBetweenRowsAreIgnored" computerName="runnervmadfh8" duration="00:00:00.0773401" startTime="2026-12-10T22:26:54.3385846+00:00" endTime="2026-12-10T22:26:54.4160453+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e194420-53bf-4ce3-8bfe-da34259e4f10" />
+    <UnitTestResult executionId="6aa3d3af-25cc-4b4b-b623-e38eeba016d7" testId="f2f77208-618a-83e6-70b8-cdb2c184b75b" testName="LookLeap.Vision.Tests.ModelStoreTests.TheEmbeddedModelsHaveTheExpectedChecksums" computerName="runnervmadfh8" duration="00:00:00.0096597" startTime="2026-12-10T22:26:45.7627914+00:00" endTime="2026-12-10T22:26:45.7727218+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6aa3d3af-25cc-4b4b-b623-e38eeba016d7" />
+    <UnitTestResult executionId="379c01b9-9c25-4b3d-ad3e-0cbe672be27f" testId="d5a8a1af-bb9c-57df-30d8-f14f5977372c" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.FindsTheFaceInEveryPicture" computerName="runnervmadfh8" duration="00:00:00.1303892" startTime="2026-12-10T22:26:51.6034075+00:00" endTime="2026-12-10T22:26:51.7339856+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="379c01b9-9c25-4b3d-ad3e-0cbe672be27f">
+      <Output>
+        <StdOut>VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00&#xD;
+VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7395e15e-390f-4a6d-87e7-a9889eed4bdd" testId="008481f2-0611-eec6-1fac-3c792d294b00" testName="LookLeap.Vision.Tests.GeometryTests.AHeadFacingTheCameraMeasuresZeroSideways" computerName="runnervmadfh8" duration="00:00:00.0999674" startTime="2026-12-10T22:26:45.5930064+00:00" endTime="2026-12-10T22:26:45.7210892+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7395e15e-390f-4a6d-87e7-a9889eed4bdd" />
+    <UnitTestResult executionId="d2c6b2e0-6847-4596-a49e-a4bf7a4ce2d8" testId="0b0c322a-8cd7-5177-d8d9-db74cea0e160" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.ALargerFrameGivesTheSameAnswer" computerName="runnervmadfh8" duration="00:00:00.4482784" startTime="2026-12-10T22:26:47.8279514+00:00" endTime="2026-12-10T22:26:48.2763765+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2c6b2e0-6847-4596-a49e-a4bf7a4ce2d8">
+      <Output>
+        <StdOut>VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00&#xD;
+VISION face-image-left@1280x960 yaw=-0.589 pitch=-0.085 noseX=-0.376 noseY=-0.808 eyeX=-0.080 eyeY=+0.033 quality=1.00&#xD;
+VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-centre@1280x960 yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00&#xD;
+VISION face-image-right@1280x960 yaw=+0.628 pitch=-0.126 noseX=+0.473 noseY=-0.859 eyeX=+0.083 eyeY=+0.060 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="95599d36-71bd-4365-abfd-da3c55123b3d" testId="a2c3ce2a-5b41-b620-86ca-0cb663bd5dee" testName="LookLeap.Vision.Tests.GeometryTests.AFaceTooSmallToMeasureIsRefused" computerName="runnervmadfh8" duration="00:00:00.0004089" startTime="2026-12-10T22:26:45.7351273+00:00" endTime="2026-12-10T22:26:45.7357046+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95599d36-71bd-4365-abfd-da3c55123b3d" />
+    <UnitTestResult executionId="b2bc0cc1-fb9d-44ab-89cc-aba0402c44b6" testId="625b3f02-cd58-68aa-67d0-9ff1f414fbe1" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.AFrameAllocatesVeryLittle" computerName="runnervmadfh8" duration="00:00:00.5328162" startTime="2026-12-10T22:26:53.5674797+00:00" endTime="2026-12-10T22:26:54.1003652+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2bc0cc1-fb9d-44ab-89cc-aba0402c44b6">
+      <Output>
+        <StdOut>VISION bytes allocated per frame (tracking)=401</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="68b9a3f8-4bf1-43f9-83c0-6ae82aae49f0" testId="d475e93c-9696-2e1f-7f7b-e0f157eb1fa8" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.AMirroredPictureGivesMirroredAnswers" computerName="runnervmadfh8" duration="00:00:00.2565712" startTime="2026-12-10T22:26:53.3104912+00:00" endTime="2026-12-10T22:26:53.5671452+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68b9a3f8-4bf1-43f9-83c0-6ae82aae49f0">
+      <Output>
+        <StdOut>VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00&#xD;
+VISION face-image-left-mirrored yaw=+0.578 pitch=-0.092 noseX=+0.425 noseY=-0.829 eyeX=+0.066 eyeY=+0.054 quality=1.00&#xD;
+VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-centre-mirrored yaw=-0.033 pitch=-0.151 noseX=-0.025 noseY=-0.760 eyeX=+0.001 eyeY=+0.060 quality=1.00&#xD;
+VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00&#xD;
+VISION face-image-right-mirrored yaw=-0.647 pitch=-0.092 noseX=-0.455 noseY=-0.877 eyeX=-0.109 eyeY=+0.044 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b2ac1d89-6793-4524-8b21-5d7cb33c6b72" testId="ac8c4db1-b300-3323-e55c-6745b81f93f4" testName="LookLeap.Vision.Tests.BlinkFootageTests.OpenEyesInTheStillPicturesGiveASensibleReading" computerName="runnervmadfh8" duration="00:00:00.2808056" startTime="2026-12-10T22:26:54.7649035+00:00" endTime="2026-12-10T22:26:55.0458634+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2ac1d89-6793-4524-8b21-5d7cb33c6b72">
+      <Output>
+        <StdOut>BLINK still face-image-left: openness=0.290&#xD;
+BLINK still face-centre: openness=0.302&#xD;
+BLINK still face-image-right: openness=0.327</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="13716886-9427-4443-8419-8bd671fb041a" testId="c09cf57c-ce15-7817-d750-121c77ab6c4a" testName="LookLeap.Vision.Tests.ModelStoreTests.TheLandmarkModelIsStoredInPartsOfAtMost600Kilobytes" computerName="runnervmadfh8" duration="00:00:00.0283335" startTime="2026-12-10T22:26:45.7730501+00:00" endTime="2026-12-10T22:26:45.8016548+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="13716886-9427-4443-8419-8bd671fb041a" />
+    <UnitTestResult executionId="a4381e74-eda9-4888-a913-86edb23bc906" testId="4c4f3f60-1dbb-633c-2cbf-5a08c2b7c75d" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.ADisposedAnalyzerSaysSo" computerName="runnervmadfh8" duration="00:00:00.1060779" startTime="2026-12-10T22:26:53.2039517+00:00" endTime="2026-12-10T22:26:53.3102015+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4381e74-eda9-4888-a913-86edb23bc906" />
+    <UnitTestResult executionId="3b4eac0f-2b38-426c-8a2e-e7816581904d" testId="4011c4e9-84e9-994c-b3a6-f1a036ee730b" testName="LookLeap.Vision.Tests.GeometryTests.NoseAndEyeValuesDoNotDependOnSizeOrOnATiltedCamera" computerName="runnervmadfh8" duration="00:00:00.0005151" startTime="2026-12-10T22:26:45.7500123+00:00" endTime="2026-12-10T22:26:45.7506567+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b4eac0f-2b38-426c-8a2e-e7816581904d" />
+    <UnitTestResult executionId="832f06a8-9b51-4621-b6a8-03f02a7c4112" testId="b58221f1-46f1-ef7a-f381-74c889dbbf55" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.AFaceThatLeavesIsGoneAndIsFoundAgainWhenItReturns" computerName="runnervmadfh8" duration="00:00:00.1016011" startTime="2026-12-10T22:26:54.6501188+00:00" endTime="2026-12-10T22:26:54.7519540+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="832f06a8-9b51-4621-b6a8-03f02a7c4112" />
+    <UnitTestResult executionId="95e57410-8cf3-4d50-9643-4845b3882ba9" testId="2efd12d5-5288-e0ae-0a8a-c78ace6b927c" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.TheLargestFaceWinsAtTheRegularCheck" computerName="runnervmadfh8" duration="00:00:00.7909336" startTime="2026-12-10T22:26:50.5996056+00:00" endTime="2026-12-10T22:26:51.3907397+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95e57410-8cf3-4d50-9643-4845b3882ba9">
+      <Output>
+        <StdOut>VISION two-faces-after-check yaw=-0.584 pitch=-0.089 noseX=-0.369 noseY=-0.817 eyeX=-0.081 eyeY=+0.038 quality=1.00 faces=2</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="79219f61-f3e7-4079-9d37-a53ef9fefece" testId="e0ec9963-f6ee-12b1-325f-415703fa6444" testName="LookLeap.Vision.Tests.FrameGateTests.AFrameItCannotJudgeCountsAsChanged" computerName="runnervmadfh8" duration="00:00:00.0074827" startTime="2026-12-10T22:26:46.6016718+00:00" endTime="2026-12-10T22:26:46.6093531+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79219f61-f3e7-4079-9d37-a53ef9fefece" />
+    <UnitTestResult executionId="d5be03ac-74b1-49d3-a785-6dc11a3973d7" testId="5a8b91a2-d1fa-6455-427f-14c1b81d5eff" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.RejectsABufferThatDoesNotMatchItsSize" computerName="runnervmadfh8" duration="00:00:00.0009361" startTime="2026-12-10T22:26:53.2027349+00:00" endTime="2026-12-10T22:26:53.2037754+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5be03ac-74b1-49d3-a785-6dc11a3973d7" />
+    <UnitTestResult executionId="1e888cd9-2b68-481d-8390-5253760d5030" testId="99e60338-1388-be07-08d1-3825ae7f0924" testName="LookLeap.Vision.Tests.InferenceRuntimeTests.TheInferenceRuntimeCannotUploadTelemetry" computerName="runnervmadfh8" duration="00:00:00.5371504" startTime="2026-12-10T22:26:46.9547541+00:00" endTime="2026-12-10T22:26:47.4922779+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e888cd9-2b68-481d-8390-5253760d5030" />
+    <UnitTestResult executionId="77bbf753-0549-48a3-a373-524be7b71170" testId="e2cc0e9f-228a-cbf0-ae33-239939c53861" testName="LookLeap.Vision.Tests.FaceDetectorTests.OverlapIsIntersectionOverUnion" computerName="runnervmadfh8" duration="00:00:00.0007667" startTime="2026-12-10T22:26:46.5976673+00:00" endTime="2026-12-10T22:26:46.5985781+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="77bbf753-0549-48a3-a373-524be7b71170" />
+    <UnitTestResult executionId="d7e571d0-4683-4430-910e-64a107d97d3b" testId="d12a8b26-2843-dd28-1964-3799847c8f1f" testName="LookLeap.Vision.Tests.FaceDetectorTests.TheDetectorPutsBoxAndLandmarksOnTheFace" computerName="runnervmadfh8" duration="00:00:00.1317246" startTime="2026-12-10T22:26:46.4635033+00:00" endTime="2026-12-10T22:26:46.5969751+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7e571d0-4683-4430-910e-64a107d97d3b">
+      <Output>
+        <StdOut>face-image-left: score 0.925, box 210,49 173x249, eyes 235,144 and 304,141, nose 248,190&#xD;
+face-centre: score 0.939, box 259,98 136x193, eyes 294,171 and 363,172, nose 328,209&#xD;
+face-image-right: score 0.928, box 270,83 154x220, eyes 352,164 and 412,167, nose 402,208</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="aa4b7178-43b0-4617-9f1b-c5258624a4ae" testId="127ce238-7dac-fa3d-af4d-948b1433a570" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.YawFollowsTheHeadTurn" computerName="runnervmadfh8" duration="00:00:00.1307853" startTime="2026-12-10T22:26:54.1006245+00:00" endTime="2026-12-10T22:26:54.2314826+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa4b7178-43b0-4617-9f1b-c5258624a4ae">
+      <Output>
+        <StdOut>VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00&#xD;
+VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="442a9518-7df3-48d5-99cb-b4d5ea3b9e6a" testId="ac1f4560-5f23-689c-2585-409c11d1e81f" testName="LookLeap.Vision.Tests.FrameGateTests.GridComparison" computerName="runnervmadfh8" duration="00:00:00.0017636" startTime="2026-12-10T22:26:46.9520958+00:00" endTime="2026-12-10T22:26:46.9540095+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="442a9518-7df3-48d5-99cb-b4d5ea3b9e6a" />
+    <UnitTestResult executionId="57bec7fb-f667-41df-893a-9457f2bb13ee" testId="6e2181b5-6dbb-1a14-b01d-43a914bb69c9" testName="LookLeap.Vision.Tests.FrameGateTests.TheGateWorksWithTheBoxTheAnalyzerReports" computerName="runnervmadfh8" duration="00:00:00.2271067" startTime="2026-12-10T22:26:46.7168841+00:00" endTime="2026-12-10T22:26:46.9442240+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57bec7fb-f667-41df-893a-9457f2bb13ee" />
+    <UnitTestResult executionId="1012713a-d63f-4bc4-b86c-868188a94554" testId="31a874c3-e100-e6fd-2344-7695b756b193" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.AnAllGreyFrameHasNoFace" computerName="runnervmadfh8" duration="00:00:00.0147820" startTime="2026-12-10T22:26:51.5880319+00:00" endTime="2026-12-10T22:26:51.6030326+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1012713a-d63f-4bc4-b86c-868188a94554" />
+    <UnitTestResult executionId="6118b4c6-c690-4024-b581-67053652fd22" testId="f044620e-1f73-be7a-07cf-3feb8b579fba" testName="LookLeap.Vision.Tests.BlinkFootageTests.ClosedEyesReadClearlyLowerThanOpenEyes(name: &quot;glasses&quot;)" computerName="runnervmadfh8" duration="00:00:01.0235418" startTime="2026-12-10T22:26:55.0461581+00:00" endTime="2026-12-10T22:26:56.0697649+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6118b4c6-c690-4024-b581-67053652fd22">
+      <Output>
+        <StdOut>BLINK glasses: frames=48 measured=48 open min=0.286 mean=0.291 | closed max=0.076 mean=0.045&#xD;
+BLINK glasses trace: 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.30 0.28 0.04 0.04 0.03 0.04 0.04 0.04 0.04 0.06 0.09 0.17 0.20 0.22 0.22 0.22 0.04 0.04 0.04 0.05 0.05 0.08 0.07 0.04 0.04 0.04 0.04 0.05 0.04 0.06 0.12 0.16 0.20 0.21</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f41adfe9-0a4d-430e-b6a1-71c527e4d5d6" testId="f8911982-94c9-5716-610a-b44bb28ae4fe" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.TheDetectorRunsOnlyOnTheFirstAndEveryThirtiethFrame" computerName="runnervmadfh8" duration="00:00:01.4679945" startTime="2026-12-10T22:26:51.7343320+00:00" endTime="2026-12-10T22:26:53.2024047+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f41adfe9-0a4d-430e-b6a1-71c527e4d5d6">
+      <Output>
+        <StdOut>VISION yaw range over 61 frames of a still picture=0.0026</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5bfd0bbc-b234-4cb4-84f6-1003bbfbaf9e" testId="79b65fc2-2566-45d4-fec8-286b42da60e2" testName="LookLeap.Vision.Tests.GeometryTests.ThePatchForTheNextFrameSurroundsTheLandmarks" computerName="runnervmadfh8" duration="00:00:00.0059834" startTime="2026-12-10T22:26:45.7518973+00:00" endTime="2026-12-10T22:26:45.7580194+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5bfd0bbc-b234-4cb4-84f6-1003bbfbaf9e" />
+    <UnitTestResult executionId="a370e37d-2f62-4e3d-8683-ee6d0a96b6b0" testId="34bb2f31-24e2-1ed8-9b1b-a2b811f3e8cc" testName="LookLeap.Vision.Tests.FrameGateTests.AnOldReferenceIsNotTrusted" computerName="runnervmadfh8" duration="00:00:00.0023505" startTime="2026-12-10T22:26:46.5989961+00:00" endTime="2026-12-10T22:26:46.6014643+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a370e37d-2f62-4e3d-8683-ee6d0a96b6b0" />
+    <UnitTestResult executionId="28bb1b78-be99-4784-ad19-db473f7b5a67" testId="00169a3f-3669-2391-c8a2-164a84a7926d" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.ASmallerFrameGivesTheSameAnswer" computerName="runnervmadfh8" duration="00:00:00.2266078" startTime="2026-12-10T22:26:54.4163181+00:00" endTime="2026-12-10T22:26:54.6430006+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28bb1b78-be99-4784-ad19-db473f7b5a67">
+      <Output>
+        <StdOut>VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00&#xD;
+VISION face-image-left@320x240 yaw=-0.587 pitch=-0.095 noseX=-0.363 noseY=-0.821 eyeX=-0.087 eyeY=+0.039 quality=1.00&#xD;
+VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-centre@320x240 yaw=+0.005 pitch=-0.148 noseX=+0.010 noseY=-0.727 eyeX=-0.005 eyeY=+0.069 quality=1.00&#xD;
+VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00&#xD;
+VISION face-image-right@320x240 yaw=+0.630 pitch=-0.133 noseX=+0.463 noseY=-0.880 eyeX=+0.070 eyeY=+0.062 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c270035e-33a0-40be-8db8-4667341cf03b" testId="c6d55d6f-1e1d-8f8f-8b46-d64d35eb9b81" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.ATiltedHeadIsMeasuredAlongItsOwnEyeLine" computerName="runnervmadfh8" duration="00:00:00.2184694" startTime="2026-12-10T22:26:50.3806748+00:00" endTime="2026-12-10T22:26:50.5992728+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c270035e-33a0-40be-8db8-4667341cf03b">
+      <Output>
+        <StdOut>VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-centre-tilted-25 yaw=+0.068 pitch=-0.131 noseX=+0.015 noseY=-0.754 eyeX=+0.001 eyeY=+0.063 quality=1.00&#xD;
+VISION face-centre-tilted+25 yaw=-0.065 pitch=-0.130 noseX=+0.010 noseY=-0.724 eyeX=-0.016 eyeY=+0.056 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="af01d49b-88dd-49b7-b8b7-21c49393130a" testId="4bb413a4-980e-97d8-9fbd-7e6d3ee7fcff" testName="LookLeap.Vision.Tests.FrameGateTests.TheFaceIsWatchedMoreCloselyThanTheRest" computerName="runnervmadfh8" duration="00:00:00.0019442" startTime="2026-12-10T22:26:46.6096768+00:00" endTime="2026-12-10T22:26:46.6120464+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af01d49b-88dd-49b7-b8b7-21c49393130a" />
+    <UnitTestResult executionId="4942efe0-b15c-4b25-80c5-b116a0793cd6" testId="11e8323d-9d24-7e17-71f8-2d4c4f8fddc3" testName="LookLeap.Vision.Tests.GeometryTests.YawAndNoseXFollowAHeadTurningSideways" computerName="runnervmadfh8" duration="00:00:00.0075026" startTime="2026-12-10T22:26:45.7420509+00:00" endTime="2026-12-10T22:26:45.7497129+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4942efe0-b15c-4b25-80c5-b116a0793cd6" />
+    <UnitTestResult executionId="5366bbee-c06e-40e0-bae5-c61f0e62988c" testId="be406a05-2b60-7d6c-c285-592ee46bf7e6" testName="LookLeap.Vision.Tests.BlinkFootageTests.ClosedEyesReadClearlyLowerThanOpenEyes(name: &quot;plain&quot;)" computerName="runnervmadfh8" duration="00:00:00.7886649" startTime="2026-12-10T22:26:56.0699474+00:00" endTime="2026-12-10T22:26:56.8586867+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5366bbee-c06e-40e0-bae5-c61f0e62988c">
+      <Output>
+        <StdOut>BLINK plain: frames=48 measured=48 open min=0.207 mean=0.247 | closed max=0.096 mean=0.070&#xD;
+BLINK plain trace: 0.25 0.25 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.07 0.06 0.08 0.15 0.22 0.23 0.23 0.07 0.06 0.06 0.07 0.17 0.21 0.23 0.24 0.25 0.25 0.25 0.25 0.26 0.26 0.26 0.26 0.25 0.07 0.07 0.07 0.10 0.15 0.21 0.22 0.23 0.24 0.24</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6beaf9a1-0f2b-451b-84b5-8eb8ff579d2c" testId="35fe3d2c-d6ef-d1de-a2b9-a6b23be8fae9" testName="LookLeap.Vision.Tests.GeometryTests.EyeValuesFollowTheIrises" computerName="runnervmadfh8" duration="00:00:00.0051835" startTime="2026-12-10T22:26:45.7364339+00:00" endTime="2026-12-10T22:26:45.7417727+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6beaf9a1-0f2b-451b-84b5-8eb8ff579d2c" />
+    <UnitTestResult executionId="b940985d-b624-49d1-94c8-2f00fea5a361" testId="4a641139-5584-67bd-eeb9-377eeabca00c" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.TrackingRecoversWhenTheFaceJumps" computerName="runnervmadfh8" duration="00:00:00.3239653" startTime="2026-12-10T22:26:48.2767164+00:00" endTime="2026-12-10T22:26:48.6007990+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b940985d-b624-49d1-94c8-2f00fea5a361">
+      <Output>
+        <StdOut>VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00&#xD;
+VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00&#xD;
+VISION sequence-1-face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION sequence-2-face-centre yaw=+0.008 pitch=-0.149 noseX=+0.011 noseY=-0.737 eyeX=+0.006 eyeY=+0.059 quality=1.00&#xD;
+VISION sequence-3-face-image-left yaw=-0.609 pitch=-0.085 noseX=-0.407 noseY=-0.835 eyeX=-0.117 eyeY=+0.052 quality=1.00&#xD;
+VISION sequence-4-face-image-left yaw=-0.585 pitch=-0.091 noseX=-0.376 noseY=-0.824 eyeX=-0.108 eyeY=+0.040 quality=1.00&#xD;
+VISION sequence-5-face-image-right yaw=+0.607 pitch=-0.117 noseX=+0.469 noseY=-0.799 eyeX=+0.102 eyeY=+0.060 quality=1.00&#xD;
+VISION sequence-6-face-image-right yaw=+0.640 pitch=-0.126 noseX=+0.505 noseY=-0.865 eyeX=+0.101 eyeY=+0.063 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ddb2c0b5-bcd5-4bbb-b157-8f32a87d4da0" testId="d58b2156-0e77-6b52-4063-def6dd74284c" testName="LookLeap.Vision.Tests.FrameGateTests.AnyRealMovementIsAnalysed" computerName="runnervmadfh8" duration="00:00:00.0039351" startTime="2026-12-10T22:26:46.9475475+00:00" endTime="2026-12-10T22:26:46.9517340+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ddb2c0b5-bcd5-4bbb-b157-8f32a87d4da0" />
+    <UnitTestResult executionId="038e7f0c-b23a-4ec8-9f5e-5e87d9a811f6" testId="780e01ab-eaff-cfde-3017-a2dddd59c3f9" testName="LookLeap.Vision.Tests.ModelStoreTests.ACorruptedByteIsRejected" computerName="runnervmadfh8" duration="00:00:00.5967479" startTime="2026-12-10T22:26:45.8488350+00:00" endTime="2026-12-10T22:26:46.4459262+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="038e7f0c-b23a-4ec8-9f5e-5e87d9a811f6" />
+    <UnitTestResult executionId="2fb724ea-4bca-4785-9bae-3e752fca35fc" testId="2f1b9b43-159f-2432-c5dd-726f4eab7719" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.AnalysisIsFastEnough" computerName="runnervmadfh8" duration="00:00:01.7783117" startTime="2026-12-10T22:26:48.6011305+00:00" endTime="2026-12-10T22:26:50.3795118+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fb724ea-4bca-4785-9bae-3e752fca35fc">
+      <Output>
+        <StdOut>VISION ms per frame (tracking)=31.01&#xD;
+VISION ms per frame (with detection)=51.56</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="82126e83-5f34-4492-bc9b-a3c904fc16b6" testId="a896bae7-d4bb-3444-a9d0-99982c28f454" testName="LookLeap.Vision.Tests.GeometryTests.PitchAndNoseYFollowAHeadTiltingUpAndDown" computerName="runnervmadfh8" duration="00:00:00.0007575" startTime="2026-12-10T22:26:45.7508513+00:00" endTime="2026-12-10T22:26:45.7517050+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82126e83-5f34-4492-bc9b-a3c904fc16b6" />
+    <UnitTestResult executionId="a2f527d5-0319-4501-aa98-b36d6820d8e7" testId="e03cdc14-14d1-4b77-f7c1-56e37231ed47" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.ResetForgetsTheTrackedFace" computerName="runnervmadfh8" duration="00:00:00.1064815" startTime="2026-12-10T22:26:54.2317148+00:00" endTime="2026-12-10T22:26:54.3383272+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2f527d5-0319-4501-aa98-b36d6820d8e7" />
+    <UnitTestResult executionId="aa27c3a4-0d1b-4347-b726-4f04af46f855" testId="2b599958-bcaa-6bb2-19be-d69c999f5f24" testName="LookLeap.Vision.Tests.FrameGateTests.TheSameSceneIsNotAnalysedTwice" computerName="runnervmadfh8" duration="00:00:00.1040024" startTime="2026-12-10T22:26:46.6122965+00:00" endTime="2026-12-10T22:26:46.7165305+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa27c3a4-0d1b-4347-b726-4f04af46f855" />
+    <UnitTestResult executionId="801a68b6-1568-4f8b-9107-e0b62398d0f8" testId="bebe66a9-9100-8b91-0142-a9c866b69d95" testName="LookLeap.Vision.Tests.ModelStoreTests.NoModelFileLiesNextToTheLibrary" computerName="runnervmadfh8" duration="00:00:00.0157734" startTime="2026-12-10T22:26:46.4464536+00:00" endTime="2026-12-10T22:26:46.4624572+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="801a68b6-1568-4f8b-9107-e0b62398d0f8" />
+    <UnitTestResult executionId="2120f03e-438f-44ab-a74d-e3f04ab8e000" testId="6f2d1849-7ea7-43c2-1d38-81ce36c0e8d8" testName="LookLeap.Vision.Tests.FaceAnalyzerTests.TheOtherValuesArePlausible" computerName="runnervmadfh8" duration="00:00:00.1833486" startTime="2026-12-10T22:26:47.6439875+00:00" endTime="2026-12-10T22:26:47.8274882+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2120f03e-438f-44ab-a74d-e3f04ab8e000">
+      <Output>
+        <StdOut>VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00&#xD;
+VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00&#xD;
+VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="LookLeap.Vision.Tests.ModelStoreTests.TheEmbeddedModelsHaveTheExpectedChecksums" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="f2f77208-618a-83e6-70b8-cdb2c184b75b">
+      <Execution id="6aa3d3af-25cc-4b4b-b623-e38eeba016d7" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.ModelStoreTests" name="TheEmbeddedModelsHaveTheExpectedChecksums" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.BlinkFootageTests.OpenEyesInTheStillPicturesGiveASensibleReading" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="ac8c4db1-b300-3323-e55c-6745b81f93f4">
+      <Execution id="b2ac1d89-6793-4524-8b21-5d7cb33c6b72" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.BlinkFootageTests" name="OpenEyesInTheStillPicturesGiveASensibleReading" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.GeometryTests.AFaceTooSmallToMeasureIsRefused" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="a2c3ce2a-5b41-b620-86ca-0cb663bd5dee">
+      <Execution id="95599d36-71bd-4365-abfd-da3c55123b3d" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.GeometryTests" name="AFaceTooSmallToMeasureIsRefused" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.AFaceThatLeavesIsGoneAndIsFoundAgainWhenItReturns" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="b58221f1-46f1-ef7a-f381-74c889dbbf55">
+      <Execution id="832f06a8-9b51-4621-b6a8-03f02a7c4112" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="AFaceThatLeavesIsGoneAndIsFoundAgainWhenItReturns" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.BytesBetweenRowsAreIgnored" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="c773f191-5054-abd4-f778-72b34b5ed9dc">
+      <Execution id="1e194420-53bf-4ce3-8bfe-da34259e4f10" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="BytesBetweenRowsAreIgnored" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.ATiltedHeadIsMeasuredAlongItsOwnEyeLine" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="c6d55d6f-1e1d-8f8f-8b46-d64d35eb9b81">
+      <Execution id="c270035e-33a0-40be-8db8-4667341cf03b" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="ATiltedHeadIsMeasuredAlongItsOwnEyeLine" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.GeometryTests.PitchAndNoseYFollowAHeadTiltingUpAndDown" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="a896bae7-d4bb-3444-a9d0-99982c28f454">
+      <Execution id="82126e83-5f34-4492-bc9b-a3c904fc16b6" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.GeometryTests" name="PitchAndNoseYFollowAHeadTiltingUpAndDown" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FrameGateTests.TheSameSceneIsNotAnalysedTwice" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="2b599958-bcaa-6bb2-19be-d69c999f5f24">
+      <Execution id="aa27c3a4-0d1b-4347-b726-4f04af46f855" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FrameGateTests" name="TheSameSceneIsNotAnalysedTwice" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.AnAllGreyFrameHasNoFace" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="31a874c3-e100-e6fd-2344-7695b756b193">
+      <Execution id="1012713a-d63f-4bc4-b86c-868188a94554" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="AnAllGreyFrameHasNoFace" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.GeometryTests.EyeValuesFollowTheIrises" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="35fe3d2c-d6ef-d1de-a2b9-a6b23be8fae9">
+      <Execution id="6beaf9a1-0f2b-451b-84b5-8eb8ff579d2c" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.GeometryTests" name="EyeValuesFollowTheIrises" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.GeometryTests.YawAndNoseXFollowAHeadTurningSideways" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="11e8323d-9d24-7e17-71f8-2d4c4f8fddc3">
+      <Execution id="4942efe0-b15c-4b25-80c5-b116a0793cd6" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.GeometryTests" name="YawAndNoseXFollowAHeadTurningSideways" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.InferenceRuntimeTests.TheInferenceRuntimeCannotUploadTelemetry" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="99e60338-1388-be07-08d1-3825ae7f0924">
+      <Execution id="1e888cd9-2b68-481d-8390-5253760d5030" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.InferenceRuntimeTests" name="TheInferenceRuntimeCannotUploadTelemetry" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FrameGateTests.AnyRealMovementIsAnalysed" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="d58b2156-0e77-6b52-4063-def6dd74284c">
+      <Execution id="ddb2c0b5-bcd5-4bbb-b157-8f32a87d4da0" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FrameGateTests" name="AnyRealMovementIsAnalysed" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.ModelStoreTests.TheLandmarkModelIsStoredInPartsOfAtMost600Kilobytes" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="c09cf57c-ce15-7817-d750-121c77ab6c4a">
+      <Execution id="13716886-9427-4443-8419-8bd671fb041a" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.ModelStoreTests" name="TheLandmarkModelIsStoredInPartsOfAtMost600Kilobytes" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.AFrameAllocatesVeryLittle" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="625b3f02-cd58-68aa-67d0-9ff1f414fbe1">
+      <Execution id="b2bc0cc1-fb9d-44ab-89cc-aba0402c44b6" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="AFrameAllocatesVeryLittle" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.ModelStoreTests.NoModelFileLiesNextToTheLibrary" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="bebe66a9-9100-8b91-0142-a9c866b69d95">
+      <Execution id="801a68b6-1568-4f8b-9107-e0b62398d0f8" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.ModelStoreTests" name="NoModelFileLiesNextToTheLibrary" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FrameGateTests.GridComparison" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="ac1f4560-5f23-689c-2585-409c11d1e81f">
+      <Execution id="442a9518-7df3-48d5-99cb-b4d5ea3b9e6a" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FrameGateTests" name="GridComparison" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.BlinkFootageTests.ClosedEyesReadClearlyLowerThanOpenEyes(name: &quot;plain&quot;)" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="be406a05-2b60-7d6c-c285-592ee46bf7e6">
+      <Execution id="5366bbee-c06e-40e0-bae5-c61f0e62988c" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.BlinkFootageTests" name="ClosedEyesReadClearlyLowerThanOpenEyes" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.TrackingRecoversWhenTheFaceJumps" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="4a641139-5584-67bd-eeb9-377eeabca00c">
+      <Execution id="b940985d-b624-49d1-94c8-2f00fea5a361" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="TrackingRecoversWhenTheFaceJumps" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FrameGateTests.TheFaceIsWatchedMoreCloselyThanTheRest" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="4bb413a4-980e-97d8-9fbd-7e6d3ee7fcff">
+      <Execution id="af01d49b-88dd-49b7-b8b7-21c49393130a" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FrameGateTests" name="TheFaceIsWatchedMoreCloselyThanTheRest" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.FindsTheFaceInEveryPicture" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="d5a8a1af-bb9c-57df-30d8-f14f5977372c">
+      <Execution id="379c01b9-9c25-4b3d-ad3e-0cbe672be27f" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="FindsTheFaceInEveryPicture" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FrameGateTests.AFrameItCannotJudgeCountsAsChanged" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="e0ec9963-f6ee-12b1-325f-415703fa6444">
+      <Execution id="79219f61-f3e7-4079-9d37-a53ef9fefece" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FrameGateTests" name="AFrameItCannotJudgeCountsAsChanged" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.ADisposedAnalyzerSaysSo" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="4c4f3f60-1dbb-633c-2cbf-5a08c2b7c75d">
+      <Execution id="a4381e74-eda9-4888-a913-86edb23bc906" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="ADisposedAnalyzerSaysSo" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.TheOtherValuesArePlausible" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="6f2d1849-7ea7-43c2-1d38-81ce36c0e8d8">
+      <Execution id="2120f03e-438f-44ab-a74d-e3f04ab8e000" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="TheOtherValuesArePlausible" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.TheLargestFaceWinsAtTheRegularCheck" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="2efd12d5-5288-e0ae-0a8a-c78ace6b927c">
+      <Execution id="95e57410-8cf3-4d50-9643-4845b3882ba9" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="TheLargestFaceWinsAtTheRegularCheck" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.TheDetectorRunsOnlyOnTheFirstAndEveryThirtiethFrame" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="f8911982-94c9-5716-610a-b44bb28ae4fe">
+      <Execution id="f41adfe9-0a4d-430e-b6a1-71c527e4d5d6" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="TheDetectorRunsOnlyOnTheFirstAndEveryThirtiethFrame" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.BlinkFootageTests.ClosedEyesReadClearlyLowerThanOpenEyes(name: &quot;glasses&quot;)" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="f044620e-1f73-be7a-07cf-3feb8b579fba">
+      <Execution id="6118b4c6-c690-4024-b581-67053652fd22" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.BlinkFootageTests" name="ClosedEyesReadClearlyLowerThanOpenEyes" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.CrossCheckTests.TheNetworkIsShownAWellFramedFace" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="f9383bc2-0a78-3b78-6e7c-3f9e1cfbd4a2">
+      <Execution id="9a974dea-2b97-46b3-afba-19998a1d12de" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.CrossCheckTests" name="TheNetworkIsShownAWellFramedFace" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.GeometryTests.ThePatchForTheNextFrameSurroundsTheLandmarks" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="79b65fc2-2566-45d4-fec8-286b42da60e2">
+      <Execution id="5bfd0bbc-b234-4cb4-84f6-1003bbfbaf9e" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.GeometryTests" name="ThePatchForTheNextFrameSurroundsTheLandmarks" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.ASmallerFrameGivesTheSameAnswer" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="00169a3f-3669-2391-c8a2-164a84a7926d">
+      <Execution id="28bb1b78-be99-4784-ad19-db473f7b5a67" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="ASmallerFrameGivesTheSameAnswer" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceDetectorTests.TheDetectorPutsBoxAndLandmarksOnTheFace" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="d12a8b26-2843-dd28-1964-3799847c8f1f">
+      <Execution id="d7e571d0-4683-4430-910e-64a107d97d3b" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceDetectorTests" name="TheDetectorPutsBoxAndLandmarksOnTheFace" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.ResetForgetsTheTrackedFace" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="e03cdc14-14d1-4b77-f7c1-56e37231ed47">
+      <Execution id="a2f527d5-0319-4501-aa98-b36d6820d8e7" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="ResetForgetsTheTrackedFace" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.AnalysisIsFastEnough" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="2f1b9b43-159f-2432-c5dd-726f4eab7719">
+      <Execution id="2fb724ea-4bca-4785-9bae-3e752fca35fc" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="AnalysisIsFastEnough" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FrameGateTests.TheGateWorksWithTheBoxTheAnalyzerReports" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="6e2181b5-6dbb-1a14-b01d-43a914bb69c9">
+      <Execution id="57bec7fb-f667-41df-893a-9457f2bb13ee" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FrameGateTests" name="TheGateWorksWithTheBoxTheAnalyzerReports" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.GeometryTests.NoseAndEyeValuesDoNotDependOnSizeOrOnATiltedCamera" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="4011c4e9-84e9-994c-b3a6-f1a036ee730b">
+      <Execution id="3b4eac0f-2b38-426c-8a2e-e7816581904d" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.GeometryTests" name="NoseAndEyeValuesDoNotDependOnSizeOrOnATiltedCamera" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.AMirroredPictureGivesMirroredAnswers" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="d475e93c-9696-2e1f-7f7b-e0f157eb1fa8">
+      <Execution id="68b9a3f8-4bf1-43f9-83c0-6ae82aae49f0" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="AMirroredPictureGivesMirroredAnswers" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.RejectsABufferThatDoesNotMatchItsSize" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="5a8b91a2-d1fa-6455-427f-14c1b81d5eff">
+      <Execution id="d5be03ac-74b1-49d3-a785-6dc11a3973d7" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="RejectsABufferThatDoesNotMatchItsSize" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.YawFollowsTheHeadTurn" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="127ce238-7dac-fa3d-af4d-948b1433a570">
+      <Execution id="aa4b7178-43b0-4617-9f1b-c5258624a4ae" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="YawFollowsTheHeadTurn" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FrameGateTests.AnOldReferenceIsNotTrusted" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="34bb2f31-24e2-1ed8-9b1b-a2b811f3e8cc">
+      <Execution id="a370e37d-2f62-4e3d-8683-ee6d0a96b6b0" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FrameGateTests" name="AnOldReferenceIsNotTrusted" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.ALargerFrameGivesTheSameAnswer" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="0b0c322a-8cd7-5177-d8d9-db74cea0e160">
+      <Execution id="d2c6b2e0-6847-4596-a49e-a4bf7a4ce2d8" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="ALargerFrameGivesTheSameAnswer" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceDetectorTests.OverlapIsIntersectionOverUnion" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="e2cc0e9f-228a-cbf0-ae33-239939c53861">
+      <Execution id="77bbf753-0549-48a3-a373-524be7b71170" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceDetectorTests" name="OverlapIsIntersectionOverUnion" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.ModelStoreTests.ACorruptedByteIsRejected" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="780e01ab-eaff-cfde-3017-a2dddd59c3f9">
+      <Execution id="038e7f0c-b23a-4ec8-9f5e-5e87d9a811f6" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.ModelStoreTests" name="ACorruptedByteIsRejected" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.GeometryTests.AHeadFacingTheCameraMeasuresZeroSideways" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="008481f2-0611-eec6-1fac-3c792d294b00">
+      <Execution id="7395e15e-390f-4a6d-87e7-a9889eed4bdd" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.GeometryTests" name="AHeadFacingTheCameraMeasuresZeroSideways" />
+    </UnitTest>
+    <UnitTest name="LookLeap.Vision.Tests.FaceAnalyzerTests.NoseOffsetFollowsTheHeadTurn" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.vision.tests\bin\release\net10.0\lookleap.vision.tests.dll" id="281fd64b-f35a-94c1-2175-a0c19375375c">
+      <Execution id="555e1b38-b170-4d3d-8423-ec83adf785da" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.Vision.Tests.FaceAnalyzerTests" name="NoseOffsetFollowsTheHeadTurn" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f9383bc2-0a78-3b78-6e7c-3f9e1cfbd4a2" executionId="9a974dea-2b97-46b3-afba-19998a1d12de" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="281fd64b-f35a-94c1-2175-a0c19375375c" executionId="555e1b38-b170-4d3d-8423-ec83adf785da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c773f191-5054-abd4-f778-72b34b5ed9dc" executionId="1e194420-53bf-4ce3-8bfe-da34259e4f10" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f2f77208-618a-83e6-70b8-cdb2c184b75b" executionId="6aa3d3af-25cc-4b4b-b623-e38eeba016d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d5a8a1af-bb9c-57df-30d8-f14f5977372c" executionId="379c01b9-9c25-4b3d-ad3e-0cbe672be27f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="008481f2-0611-eec6-1fac-3c792d294b00" executionId="7395e15e-390f-4a6d-87e7-a9889eed4bdd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b0c322a-8cd7-5177-d8d9-db74cea0e160" executionId="d2c6b2e0-6847-4596-a49e-a4bf7a4ce2d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a2c3ce2a-5b41-b620-86ca-0cb663bd5dee" executionId="95599d36-71bd-4365-abfd-da3c55123b3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="625b3f02-cd58-68aa-67d0-9ff1f414fbe1" executionId="b2bc0cc1-fb9d-44ab-89cc-aba0402c44b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d475e93c-9696-2e1f-7f7b-e0f157eb1fa8" executionId="68b9a3f8-4bf1-43f9-83c0-6ae82aae49f0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac8c4db1-b300-3323-e55c-6745b81f93f4" executionId="b2ac1d89-6793-4524-8b21-5d7cb33c6b72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c09cf57c-ce15-7817-d750-121c77ab6c4a" executionId="13716886-9427-4443-8419-8bd671fb041a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c4f3f60-1dbb-633c-2cbf-5a08c2b7c75d" executionId="a4381e74-eda9-4888-a913-86edb23bc906" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4011c4e9-84e9-994c-b3a6-f1a036ee730b" executionId="3b4eac0f-2b38-426c-8a2e-e7816581904d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b58221f1-46f1-ef7a-f381-74c889dbbf55" executionId="832f06a8-9b51-4621-b6a8-03f02a7c4112" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2efd12d5-5288-e0ae-0a8a-c78ace6b927c" executionId="95e57410-8cf3-4d50-9643-4845b3882ba9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e0ec9963-f6ee-12b1-325f-415703fa6444" executionId="79219f61-f3e7-4079-9d37-a53ef9fefece" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5a8b91a2-d1fa-6455-427f-14c1b81d5eff" executionId="d5be03ac-74b1-49d3-a785-6dc11a3973d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="99e60338-1388-be07-08d1-3825ae7f0924" executionId="1e888cd9-2b68-481d-8390-5253760d5030" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2cc0e9f-228a-cbf0-ae33-239939c53861" executionId="77bbf753-0549-48a3-a373-524be7b71170" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d12a8b26-2843-dd28-1964-3799847c8f1f" executionId="d7e571d0-4683-4430-910e-64a107d97d3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="127ce238-7dac-fa3d-af4d-948b1433a570" executionId="aa4b7178-43b0-4617-9f1b-c5258624a4ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac1f4560-5f23-689c-2585-409c11d1e81f" executionId="442a9518-7df3-48d5-99cb-b4d5ea3b9e6a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e2181b5-6dbb-1a14-b01d-43a914bb69c9" executionId="57bec7fb-f667-41df-893a-9457f2bb13ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31a874c3-e100-e6fd-2344-7695b756b193" executionId="1012713a-d63f-4bc4-b86c-868188a94554" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f044620e-1f73-be7a-07cf-3feb8b579fba" executionId="6118b4c6-c690-4024-b581-67053652fd22" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f8911982-94c9-5716-610a-b44bb28ae4fe" executionId="f41adfe9-0a4d-430e-b6a1-71c527e4d5d6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="79b65fc2-2566-45d4-fec8-286b42da60e2" executionId="5bfd0bbc-b234-4cb4-84f6-1003bbfbaf9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="34bb2f31-24e2-1ed8-9b1b-a2b811f3e8cc" executionId="a370e37d-2f62-4e3d-8683-ee6d0a96b6b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00169a3f-3669-2391-c8a2-164a84a7926d" executionId="28bb1b78-be99-4784-ad19-db473f7b5a67" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6d55d6f-1e1d-8f8f-8b46-d64d35eb9b81" executionId="c270035e-33a0-40be-8db8-4667341cf03b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bb413a4-980e-97d8-9fbd-7e6d3ee7fcff" executionId="af01d49b-88dd-49b7-b8b7-21c49393130a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11e8323d-9d24-7e17-71f8-2d4c4f8fddc3" executionId="4942efe0-b15c-4b25-80c5-b116a0793cd6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="be406a05-2b60-7d6c-c285-592ee46bf7e6" executionId="5366bbee-c06e-40e0-bae5-c61f0e62988c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="35fe3d2c-d6ef-d1de-a2b9-a6b23be8fae9" executionId="6beaf9a1-0f2b-451b-84b5-8eb8ff579d2c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a641139-5584-67bd-eeb9-377eeabca00c" executionId="b940985d-b624-49d1-94c8-2f00fea5a361" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d58b2156-0e77-6b52-4063-def6dd74284c" executionId="ddb2c0b5-bcd5-4bbb-b157-8f32a87d4da0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="780e01ab-eaff-cfde-3017-a2dddd59c3f9" executionId="038e7f0c-b23a-4ec8-9f5e-5e87d9a811f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2f1b9b43-159f-2432-c5dd-726f4eab7719" executionId="2fb724ea-4bca-4785-9bae-3e752fca35fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a896bae7-d4bb-3444-a9d0-99982c28f454" executionId="82126e83-5f34-4492-bc9b-a3c904fc16b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e03cdc14-14d1-4b77-f7c1-56e37231ed47" executionId="a2f527d5-0319-4501-aa98-b36d6820d8e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b599958-bcaa-6bb2-19be-d69c999f5f24" executionId="aa27c3a4-0d1b-4347-b726-4f04af46f855" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bebe66a9-9100-8b91-0142-a9c866b69d95" executionId="801a68b6-1568-4f8b-9107-e0b62398d0f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f2d1849-7ea7-43c2-1d38-81ce36c0e8d8" executionId="2120f03e-438f-44ab-a74d-e3f04ab8e000" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="44" executed="44" passed="44" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.18]   Discovering: LookLeap.Vision.Tests&#xD;
+[xUnit.net 00:00:00.76]   Discovered:  LookLeap.Vision.Tests&#xD;
+[xUnit.net 00:00:00.82]   Starting:    LookLeap.Vision.Tests&#xD;
+[xUnit.net 00:00:12.33]   Finished:    LookLeap.Vision.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

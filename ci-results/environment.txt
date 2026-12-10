@@ -1,0 +1,24 @@
+run: 48662094290  commit: 8682fef4fa3f4c8b9b0d7798f44dd0805e4ef4dd  trigger: 1
+machine: win25-vs2026 20261129.326.1
+windows: Microsoft Windows NT 10.0.26100.0
+powershell: 7.6.10
+app version (VERSION file): 0.2.0
+--- dotnet
+11.0.100
+8.0.134 [C:\Program Files\dotnet\sdk]
+8.0.206 [C:\Program Files\dotnet\sdk]
+8.0.319 [C:\Program Files\dotnet\sdk]
+8.0.428 [C:\Program Files\dotnet\sdk]
+9.0.124 [C:\Program Files\dotnet\sdk]
+9.0.205 [C:\Program Files\dotnet\sdk]
+9.0.321 [C:\Program Files\dotnet\sdk]
+10.0.115 [C:\Program Files\dotnet\sdk]
+10.0.204 [C:\Program Files\dotnet\sdk]
+10.0.303 [C:\Program Files\dotnet\sdk]
+10.0.404 [C:\Program Files\dotnet\sdk]
+10.0.405 [C:\Program Files\dotnet\sdk]
+11.0.100 [C:\Program Files\dotnet\sdk]
+--- displays
+\\.\DISPLAY1: 1024x768 at 0,0 primary=True
+--- Inno Setup
+iscc on the path: C:\ProgramData\Chocolatey\bin\ISCC.exe
