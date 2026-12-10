@@ -55,6 +55,11 @@ public sealed class FaceAnalyzer : IDisposable
         // operating system's telemetry channel unless told not to. Nothing about a
         // LookLeap session is anybody else's business, so tell it not to, before any
         // session exists.
+        // Newer releases of the runtime also carry an uploader that this variable
+        // switches off, provided it is set before the runtime starts. The release
+        // pinned here has no uploader (a test checks that), so this line is a second
+        // lock on the same door, in case the pin is ever moved.
+        Environment.SetEnvironmentVariable("ORT_DISABLE_TELEMETRY", "1");
         OrtEnv.Instance().DisableTelemetryEvents();
 
         // One thread, on the caller's own: this runs many times a second in a tray
