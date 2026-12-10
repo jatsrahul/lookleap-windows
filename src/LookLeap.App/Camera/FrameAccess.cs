@@ -19,6 +19,9 @@ internal static unsafe class FrameAccess
     /// <summary>Set once the direct way has failed; from then on frames are copied.</summary>
     private static volatile bool _copyInstead;
 
+    /// <summary>True once frames are being copied because the direct way failed (for tests and the self-test).</summary>
+    internal static bool CopiesInstead => _copyInstead;
+
     /// <summary>
     /// Hands the pixels of <paramref name="bitmap"/> to <paramref name="use"/>
     /// as BGRA with rows from top to bottom. The memory is only valid during
