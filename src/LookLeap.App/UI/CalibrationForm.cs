@@ -210,13 +210,17 @@ internal sealed class CalibrationForm : Form
                     g.DrawEllipse(ring, centre.X - ringRadius, centre.Y - ringRadius, ringRadius * 2, ringRadius * 2);
                 }
                 // An arc that fills, clockwise from the top, while frames are collected.
-                if (dot.Fill > 0)
+                // Windows' drawing library refuses an arc that is too short to
+                // have a shape (seen on the first run on a real Windows machine:
+                // "An object could not be created ..." from this very call, when
+                // the first frame had just been collected). Below two degrees
+                // nothing would be visible anyway, so the arc starts from there.
+                var sweep = 360f * (float)Math.Clamp(dot.Fill, 0, 1);
+                if (sweep >= 2f)
                 {
                     var arcRadius = s.F(24);
                     using var arc = new Pen(Color.FromArgb(0x22, 0xB8, 0xCF), s.F(5)) { StartCap = LineCap.Round, EndCap = LineCap.Round };
-                    g.DrawArc(
-                        arc, centre.X - arcRadius, centre.Y - arcRadius, arcRadius * 2, arcRadius * 2,
-                        -90f, 360f * (float)Math.Min(dot.Fill, 1));
+                    g.DrawArc(arc, centre.X - arcRadius, centre.Y - arcRadius, arcRadius * 2, arcRadius * 2, -90f, sweep);
                 }
                 var dotRadius = s.F(11);
                 g.FillEllipse(Brushes.White, centre.X - dotRadius, centre.Y - dotRadius, dotRadius * 2, dotRadius * 2);
