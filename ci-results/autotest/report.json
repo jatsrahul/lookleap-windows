@@ -1,5 +1,5 @@
 {
-  "analysisMillisecondsPerFrame": 13.026,
+  "analysisMillisecondsPerFrame": 15.684,
   "appVersion": "0.2.0",
   "calibration": {
     "accuracy": 1,
@@ -33,7 +33,7 @@
       "name": "Right half"
     }
   ],
-  "durationSeconds": 55.657,
+  "durationSeconds": 55.941,
   "exitCode": 0,
   "pictures": [
     "panel-before.png",
@@ -51,7 +51,7 @@
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.226,
+      "firstJumpDelay": 0.227,
       "frames": 46,
       "index": 1,
       "judged": true,
@@ -63,7 +63,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.226,
+          "seconds": 0.227,
           "sentTo": [
             256,
             384
@@ -77,7 +77,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 0.515,
+      "firstJumpDelay": 0.758,
       "frames": 25,
       "index": 2,
       "judged": true,
@@ -89,7 +89,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 0.515,
+          "seconds": 0.758,
           "sentTo": [
             768,
             384
@@ -103,7 +103,7 @@
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.921,
+      "firstJumpDelay": 0.933,
       "frames": 26,
       "index": 3,
       "judged": true,
@@ -115,7 +115,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.921,
+          "seconds": 0.933,
           "sentTo": [
             256,
             384
@@ -141,7 +141,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 0.615,
+      "firstJumpDelay": 0.614,
       "frames": 26,
       "index": 5,
       "judged": true,
@@ -153,7 +153,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 0.615,
+          "seconds": 0.614,
           "sentTo": [
             768,
             384
@@ -167,7 +167,7 @@
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.314,
+      "firstJumpDelay": 0.317,
       "frames": 21,
       "index": 6,
       "judged": true,
@@ -179,7 +179,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.314,
+          "seconds": 0.317,
           "sentTo": [
             256,
             384
@@ -253,7 +253,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 0.616,
+      "firstJumpDelay": 0.521,
       "frames": 23,
       "index": 12,
       "judged": true,
@@ -265,7 +265,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 0.616,
+          "seconds": 0.521,
           "sentTo": [
             768,
             384

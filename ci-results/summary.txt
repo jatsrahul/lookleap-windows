@@ -7,7 +7,7 @@ launch: success
 end-to-end: success
 panel: success
 installer: success
-test cases passed: 208
+test cases passed: 211
 test cases failed: 0
 test cases skipped: 0
 --- end-to-end summary
@@ -15,7 +15,7 @@ LookLeap end-to-end run: PASS
 LookLeap 0.2.0 on Windows 11 (build 26100), .NET 10.0.15
 Calibration: Excellent, 100% (features: head)
 SCENARIO look at screen 1 and stay: expect=1 jumps=[1@0.2s] end=1 PASS
-SCENARIO turn to screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
+SCENARIO turn to screen 2: expect=2 jumps=[2@0.8s] end=2 PASS
 SCENARIO turn back to screen 1: expect=1 jumps=[1@0.9s] end=1 PASS
 SCENARIO look down at a phone: nothing may move: expect=stay jumps=[] end=1 PASS
 SCENARIO up from the phone to screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
@@ -25,7 +25,7 @@ SCENARIO still on screen 1: expect=stay jumps=[] end=1 PASS
 SCENARIO straight at the camera, between the screens (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO a smaller turn to the left than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO a smaller turn to the right than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
-SCENARIO finish on screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
+SCENARIO finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
 Totals: 6 jumps · 0 undone
-One analysis took 13 ms; the run took 56 s
+One analysis took 16 ms; the run took 56 s
 Pictures: panel-before.png, calibration-intro.png, calibration-dot-left.png, calibration-dot-right.png, calibration-result.png, live-preview.png, panel-after.png, panel-whole.png

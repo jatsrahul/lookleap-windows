@@ -1,162 +1,183 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TestRun id="091b8df9-fda7-49a8-b3e9-30349ab37c8e" name="runneradmin@runnervm97w80 2026-12-10 22:34:41" runUser="runnervm97w80\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
-  <Times creation="2026-12-10T22:34:41.0289124+00:00" queuing="2026-12-10T22:34:41.0289128+00:00" start="2026-12-10T22:34:37.2265280+00:00" finish="2026-12-10T22:34:41.3884597+00:00" />
-  <TestSettings name="default" id="62162b75-0a08-4503-82c7-cd95d4367a49">
-    <Deployment runDeploymentRoot="runneradmin_runnervm97w80_2026-12-10_22_34_41" />
+<TestRun id="55028cd5-a2cd-41f7-a098-f365e4870e30" name="runneradmin@runnervm97w80 2026-12-10 22:45:55" runUser="runnervm97w80\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T22:45:55.2929625+00:00" queuing="2026-12-10T22:45:55.2929628+00:00" start="2026-12-10T22:45:51.9972312+00:00" finish="2026-12-10T22:45:56.7692197+00:00" />
+  <TestSettings name="default" id="5ced8407-8ab9-4e8e-bfd8-0191f6ae14b1">
+    <Deployment runDeploymentRoot="runneradmin_runnervm97w80_2026-12-10_22_45_55" />
   </TestSettings>
   <Results>
-    <UnitTestResult executionId="b84b382c-b9df-4ea7-ba3d-680fbb9da998" testId="6744edc9-168b-6b0c-6e59-faa1d9194d4f" testName="LookLeap.WindowsTests.UpdateRuleTests.TheUpdateCheckLooksInOnePlaceOnly" computerName="runnervm97w80" duration="00:00:00.0004352" startTime="2026-12-10T22:34:41.0101491+00:00" endTime="2026-12-10T22:34:41.0107385+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b84b382c-b9df-4ea7-ba3d-680fbb9da998" />
-    <UnitTestResult executionId="652ac07a-0a8f-4501-a7e3-ecfbd231c9ac" testId="eade5cb8-755f-0a56-703f-3b59a9050013" testName="LookLeap.WindowsTests.UpdateRuleTests.TheChecksumIsSha256AsPublished" computerName="runnervm97w80" duration="00:00:00.0021337" startTime="2026-12-10T22:34:40.9981057+00:00" endTime="2026-12-10T22:34:41.0003920+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="652ac07a-0a8f-4501-a7e3-ecfbd231c9ac" />
-    <UnitTestResult executionId="5f6fb87d-0841-450b-9ca4-fe3d7fa14873" testId="629cdf6a-5d91-b22c-a1c0-2d216a1cb788" testName="LookLeap.WindowsTests.UpdateRuleTests.AReleaseIsReadAndOnlyItsOwnFilesAreOffered" computerName="runnervm97w80" duration="00:00:00.0125135" startTime="2026-12-10T22:34:41.0166329+00:00" endTime="2026-12-10T22:34:41.0293297+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f6fb87d-0841-450b-9ca4-fe3d7fa14873" />
-    <UnitTestResult executionId="ad0b81d2-6469-4903-95d6-b3594c570f5c" testId="9ca18487-c5cb-8edf-2f36-748e88a1f88c" testName="LookLeap.WindowsTests.UpdateRuleTests.AnUpdateMustBeThisAppAtTheClaimedVersion" computerName="runnervm97w80" duration="00:00:00.0041583" startTime="2026-12-10T22:34:41.0110224+00:00" endTime="2026-12-10T22:34:41.0153383+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ad0b81d2-6469-4903-95d6-b3594c570f5c" />
-    <UnitTestResult executionId="d0f87f09-93eb-4c1f-bcb4-2dc6f4d94978" testId="0c3f3330-3487-500c-e746-9d5ff46de5a4" testName="LookLeap.WindowsTests.UpdateRuleTests.ADownloadIsAcceptedOnlyFromThisProjectsReleases" computerName="runnervm97w80" duration="00:00:00.0017503" startTime="2026-12-10T22:34:41.0006878+00:00" endTime="2026-12-10T22:34:41.0025912+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0f87f09-93eb-4c1f-bcb4-2dc6f4d94978" />
-    <UnitTestResult executionId="ebe5e55c-b4db-477b-8422-ab121554c3f4" testId="956a2c4f-8656-cb38-96e5-ebb87d778135" testName="LookLeap.WindowsTests.DisplayTests.TheDisplayArrangementIsReadable" computerName="runnervm97w80" duration="00:00:00.0105634" startTime="2026-12-10T22:34:40.9810057+00:00" endTime="2026-12-10T22:34:40.9917937+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ebe5e55c-b4db-477b-8422-ab121554c3f4" />
-    <UnitTestResult executionId="7c478d26-4a2a-4946-b2d8-984a5caaa49d" testId="4577d5ae-7dd5-95d6-6cdd-b55e862216ab" testName="LookLeap.WindowsTests.HandActivityTests.AJumpMadeByTheAppIsNotTakenForTheHand" computerName="runnervm97w80" duration="00:00:00.1283806" startTime="2026-12-10T22:34:41.0365569+00:00" endTime="2026-12-10T22:34:41.1652051+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c478d26-4a2a-4946-b2d8-984a5caaa49d" />
-    <UnitTestResult executionId="fa40c5e9-87d0-43e6-9f58-1c86b2af6387" testId="73b9e2b3-e1f0-ab05-3684-48fe5f876a41" testName="LookLeap.WindowsTests.SettingsTests.SettingsAndCalibrationSurviveARoundTripInATemporaryFolder" computerName="runnervm97w80" duration="00:00:00.1085241" startTime="2026-12-10T22:34:41.1750985+00:00" endTime="2026-12-10T22:34:41.2839929+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa40c5e9-87d0-43e6-9f58-1c86b2af6387" />
-    <UnitTestResult executionId="facddf8e-df37-4c85-a7fd-d297a282b6c4" testId="31070cd4-25d4-e762-4fa0-c7f0d70698d4" testName="LookLeap.WindowsTests.HandActivityTests.TheInputCountersAreReadable" computerName="runnervm97w80" duration="00:00:00.0060446" startTime="2026-12-10T22:34:41.0300496+00:00" endTime="2026-12-10T22:34:41.0362716+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="facddf8e-df37-4c85-a7fd-d297a282b6c4" />
-    <UnitTestResult executionId="adc15fe5-9525-455a-83b2-323d733d2714" testId="61ffa28f-06dd-558f-9eed-b9bba6bb8a64" testName="LookLeap.WindowsTests.UpdateRuleTests.ACheckIsDueOnceADay" computerName="runnervm97w80" duration="00:00:00.0004315" startTime="2026-12-10T22:34:41.0157158+00:00" endTime="2026-12-10T22:34:41.0163097+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="adc15fe5-9525-455a-83b2-323d733d2714" />
-    <UnitTestResult executionId="ae09a2c1-8884-49ae-82c6-2ebbec08a1ff" testId="9341253c-5a8f-21b9-9008-91a78f5689b6" testName="LookLeap.WindowsTests.SelfTestTests.TheEyeIsDrawnInItsThreeStates" computerName="runnervm97w80" duration="00:00:00.0267021" startTime="2026-12-10T22:34:40.9499537+00:00" endTime="2026-12-10T22:34:40.9768432+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ae09a2c1-8884-49ae-82c6-2ebbec08a1ff" />
-    <UnitTestResult executionId="b2fd18fc-64ec-4106-b389-076999e607de" testId="66d973d9-486d-d5db-ac71-fc0399da9338" testName="LookLeap.WindowsTests.SelfTestTests.TheSelfTestPasses" computerName="runnervm97w80" duration="00:00:00.8238661" startTime="2026-12-10T22:34:40.1253130+00:00" endTime="2026-12-10T22:34:40.9494896+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2fd18fc-64ec-4106-b389-076999e607de" />
-    <UnitTestResult executionId="4f3190d0-46a6-4c54-bb6f-7d91c201ccff" testId="edd85b56-9d84-7ad0-c511-8b964c6051aa" testName="LookLeap.WindowsTests.HandActivityTests.SessionAndPowerStateCanBeRead" computerName="runnervm97w80" duration="00:00:00.0057488" startTime="2026-12-10T22:34:41.1656729+00:00" endTime="2026-12-10T22:34:41.1715791+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f3190d0-46a6-4c54-bb6f-7d91c201ccff" />
-    <UnitTestResult executionId="9b1e46ce-fbea-4fce-9d3b-aeea52440227" testId="2b0e4235-9725-31cc-cfc7-484a4f9f9767" testName="LookLeap.WindowsTests.SettingsTests.TheUsualPlaceIsTheUsersOwnSettingsFolder" computerName="runnervm97w80" duration="00:00:00.0010246" startTime="2026-12-10T22:34:41.1725561+00:00" endTime="2026-12-10T22:34:41.1747294+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9b1e46ce-fbea-4fce-9d3b-aeea52440227" />
-    <UnitTestResult executionId="6a66c31f-a5c4-4334-b808-d38e8143e6a3" testId="98248f46-4521-6d0b-6c5b-d2655f90db3a" testName="LookLeap.WindowsTests.DisplayTests.ScalingOfADisplayIsReadable" computerName="runnervm97w80" duration="00:00:00.0028378" startTime="2026-12-10T22:34:40.9776512+00:00" endTime="2026-12-10T22:34:40.9806714+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a66c31f-a5c4-4334-b808-d38e8143e6a3" />
-    <UnitTestResult executionId="a83119a3-2440-40a2-ab4e-a9a598c16517" testId="5983b341-6124-07d6-1631-f66e44ad13cd" testName="LookLeap.WindowsTests.SelfTestTests.TheBuiltInSamplePictureAndTheIconCanBeRead" computerName="runnervm97w80" duration="00:00:00.0528720" startTime="2026-12-10T22:34:40.0708810+00:00" endTime="2026-12-10T22:34:40.1240527+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a83119a3-2440-40a2-ab4e-a9a598c16517" />
-    <UnitTestResult executionId="d72082ec-5ce1-4464-8923-db9fec46c327" testId="2df6055d-4d08-e1c6-924e-2a5f80e5b3db" testName="LookLeap.WindowsTests.CursorTests.MovesTheCursorAndReadsItBackAtTwoPoints" computerName="runnervm97w80" duration="00:00:00.1723225" startTime="2026-12-10T22:34:39.8512482+00:00" endTime="2026-12-10T22:34:40.0442031+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d72082ec-5ce1-4464-8923-db9fec46c327" />
-    <UnitTestResult executionId="e16ac2ec-87a0-4ffd-8766-c0b29798bbaa" testId="0f954f42-d993-ed59-f965-9e08832a0410" testName="LookLeap.WindowsTests.DisplayTests.TheSplitTestLayoutIsTheTwoHalvesOfThePrimaryDisplay" computerName="runnervm97w80" duration="00:00:00.0051350" startTime="2026-12-10T22:34:40.9921902+00:00" endTime="2026-12-10T22:34:40.9974881+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e16ac2ec-87a0-4ffd-8766-c0b29798bbaa" />
+    <UnitTestResult executionId="ee38dc34-6a21-4e86-acc9-ca2bdcf76e25" testId="66d973d9-486d-d5db-ac71-fc0399da9338" testName="LookLeap.WindowsTests.SelfTestTests.TheSelfTestPasses" computerName="runnervm97w80" duration="00:00:00.8652063" startTime="2026-12-10T22:45:55.7446462+00:00" endTime="2026-12-10T22:45:56.6100747+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee38dc34-6a21-4e86-acc9-ca2bdcf76e25" />
+    <UnitTestResult executionId="940af827-92f7-426c-a9a8-5d31f3bd7908" testId="4577d5ae-7dd5-95d6-6cdd-b55e862216ab" testName="LookLeap.WindowsTests.HandActivityTests.AJumpMadeByTheAppIsNotTakenForTheHand" computerName="runnervm97w80" duration="00:00:00.1247008" startTime="2026-12-10T22:45:55.4265196+00:00" endTime="2026-12-10T22:45:55.5514885+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="940af827-92f7-426c-a9a8-5d31f3bd7908" />
+    <UnitTestResult executionId="48d790fd-9a90-43c3-8395-345b09309a2d" testId="0f954f42-d993-ed59-f965-9e08832a0410" testName="LookLeap.WindowsTests.DisplayTests.TheSplitTestLayoutIsTheTwoHalvesOfThePrimaryDisplay" computerName="runnervm97w80" duration="00:00:00.0048912" startTime="2026-12-10T22:45:55.3067875+00:00" endTime="2026-12-10T22:45:55.3118382+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48d790fd-9a90-43c3-8395-345b09309a2d" />
+    <UnitTestResult executionId="2b3cec32-3ffe-45c6-9f34-62a14ce968ea" testId="5e7d8ecf-1741-083e-3215-8e49d56f4472" testName="LookLeap.WindowsTests.CameraFrameTests.ABgraFrameIsReadPixelForPixel" computerName="runnervm97w80" duration="00:00:00.0078755" startTime="2026-12-10T22:45:54.9441413+00:00" endTime="2026-12-10T22:45:54.9523422+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2b3cec32-3ffe-45c6-9f34-62a14ce968ea" />
+    <UnitTestResult executionId="0c1fce6f-1160-408d-a012-91312d476211" testId="956a2c4f-8656-cb38-96e5-ebb87d778135" testName="LookLeap.WindowsTests.DisplayTests.TheDisplayArrangementIsReadable" computerName="runnervm97w80" duration="00:00:00.0149880" startTime="2026-12-10T22:45:55.2912664+00:00" endTime="2026-12-10T22:45:55.3064636+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c1fce6f-1160-408d-a012-91312d476211" />
+    <UnitTestResult executionId="f463c9dc-aa5b-4ac7-8b65-84a8b45a7a5b" testId="5983b341-6124-07d6-1631-f66e44ad13cd" testName="LookLeap.WindowsTests.SelfTestTests.TheBuiltInSamplePictureAndTheIconCanBeRead" computerName="runnervm97w80" duration="00:00:00.1791458" startTime="2026-12-10T22:45:55.5647596+00:00" endTime="2026-12-10T22:45:55.7442015+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f463c9dc-aa5b-4ac7-8b65-84a8b45a7a5b" />
+    <UnitTestResult executionId="4d0adb32-1cb7-4dd8-b185-af1d388fb774" testId="6744edc9-168b-6b0c-6e59-faa1d9194d4f" testName="LookLeap.WindowsTests.UpdateRuleTests.TheUpdateCheckLooksInOnePlaceOnly" computerName="runnervm97w80" duration="00:00:00.0005880" startTime="2026-12-10T22:45:55.2593725+00:00" endTime="2026-12-10T22:45:55.2601235+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d0adb32-1cb7-4dd8-b185-af1d388fb774" />
+    <UnitTestResult executionId="56023a2a-58c7-4183-a2ca-61eb291c9d2e" testId="2b0e4235-9725-31cc-cfc7-484a4f9f9767" testName="LookLeap.WindowsTests.SettingsTests.TheUsualPlaceIsTheUsersOwnSettingsFolder" computerName="runnervm97w80" duration="00:00:00.0043321" startTime="2026-12-10T22:45:55.3129079+00:00" endTime="2026-12-10T22:45:55.3184636+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56023a2a-58c7-4183-a2ca-61eb291c9d2e" />
+    <UnitTestResult executionId="166081e3-12fd-43b4-8c5e-f682a1caa316" testId="0e04990d-d665-a26f-aa02-e5eea60a117d" testName="LookLeap.WindowsTests.CameraFrameTests.ACameraThatIsNotThereIsReportedNotCrashedOn" computerName="runnervm97w80" duration="00:00:00.1381617" startTime="2026-12-10T22:45:54.9540261+00:00" endTime="2026-12-10T22:45:55.0924509+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="166081e3-12fd-43b4-8c5e-f682a1caa316" />
+    <UnitTestResult executionId="3e969771-b75b-4979-9abc-daa4c0885bd6" testId="edd85b56-9d84-7ad0-c511-8b964c6051aa" testName="LookLeap.WindowsTests.HandActivityTests.SessionAndPowerStateCanBeRead" computerName="runnervm97w80" duration="00:00:00.0102913" startTime="2026-12-10T22:45:55.5519498+00:00" endTime="2026-12-10T22:45:55.5624855+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e969771-b75b-4979-9abc-daa4c0885bd6" />
+    <UnitTestResult executionId="b209bc56-412e-4ca9-8805-7d455bd49428" testId="98248f46-4521-6d0b-6c5b-d2655f90db3a" testName="LookLeap.WindowsTests.DisplayTests.ScalingOfADisplayIsReadable" computerName="runnervm97w80" duration="00:00:00.0030011" startTime="2026-12-10T22:45:55.2877739+00:00" endTime="2026-12-10T22:45:55.2909641+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b209bc56-412e-4ca9-8805-7d455bd49428" />
+    <UnitTestResult executionId="3edcce74-46b7-4dfd-a896-b570b4766e5e" testId="f70df088-ce81-fec3-8247-17000b5cf40a" testName="LookLeap.WindowsTests.CameraFrameTests.AnNv12FrameIsConvertedOnTheWay" computerName="runnervm97w80" duration="00:00:00.7968782" startTime="2026-12-10T22:45:54.1126110+00:00" endTime="2026-12-10T22:45:54.9278699+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3edcce74-46b7-4dfd-a896-b570b4766e5e" />
+    <UnitTestResult executionId="3b8bc7ae-413d-49ab-84f3-1fe853863f07" testId="73b9e2b3-e1f0-ab05-3684-48fe5f876a41" testName="LookLeap.WindowsTests.SettingsTests.SettingsAndCalibrationSurviveARoundTripInATemporaryFolder" computerName="runnervm97w80" duration="00:00:00.1000679" startTime="2026-12-10T22:45:55.3187720+00:00" endTime="2026-12-10T22:45:55.4192707+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b8bc7ae-413d-49ab-84f3-1fe853863f07" />
+    <UnitTestResult executionId="c1aa949d-2e86-48ae-b55f-2e776d42b826" testId="0c3f3330-3487-500c-e746-9d5ff46de5a4" testName="LookLeap.WindowsTests.UpdateRuleTests.ADownloadIsAcceptedOnlyFromThisProjectsReleases" computerName="runnervm97w80" duration="00:00:00.0035799" startTime="2026-12-10T22:45:55.2552673+00:00" endTime="2026-12-10T22:45:55.2590103+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1aa949d-2e86-48ae-b55f-2e776d42b826" />
+    <UnitTestResult executionId="c16d7d5a-247c-4769-830a-abb9dd6a9fa6" testId="9341253c-5a8f-21b9-9008-91a78f5689b6" testName="LookLeap.WindowsTests.SelfTestTests.TheEyeIsDrawnInItsThreeStates" computerName="runnervm97w80" duration="00:00:00.0533407" startTime="2026-12-10T22:45:56.6104451+00:00" endTime="2026-12-10T22:45:56.6639857+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c16d7d5a-247c-4769-830a-abb9dd6a9fa6" />
+    <UnitTestResult executionId="82ad4c9a-13db-442a-8c8d-c6a9df632bd7" testId="2df6055d-4d08-e1c6-924e-2a5f80e5b3db" testName="LookLeap.WindowsTests.CursorTests.MovesTheCursorAndReadsItBackAtTwoPoints" computerName="runnervm97w80" duration="00:00:00.1510160" startTime="2026-12-10T22:45:55.0995297+00:00" endTime="2026-12-10T22:45:55.2508675+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82ad4c9a-13db-442a-8c8d-c6a9df632bd7" />
+    <UnitTestResult executionId="3d260b1e-778c-4549-bfe3-35f9c3d978d5" testId="61ffa28f-06dd-558f-9eed-b9bba6bb8a64" testName="LookLeap.WindowsTests.UpdateRuleTests.ACheckIsDueOnceADay" computerName="runnervm97w80" duration="00:00:00.0010225" startTime="2026-12-10T22:45:55.2657201+00:00" endTime="2026-12-10T22:45:55.2669582+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d260b1e-778c-4549-bfe3-35f9c3d978d5" />
+    <UnitTestResult executionId="ef8ef302-f15b-4d64-bc92-4aac22753233" testId="eade5cb8-755f-0a56-703f-3b59a9050013" testName="LookLeap.WindowsTests.UpdateRuleTests.TheChecksumIsSha256AsPublished" computerName="runnervm97w80" duration="00:00:00.0029603" startTime="2026-12-10T22:45:55.2517236+00:00" endTime="2026-12-10T22:45:55.2549110+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef8ef302-f15b-4d64-bc92-4aac22753233" />
+    <UnitTestResult executionId="85052d07-ecec-4b9d-895a-9363264c3aec" testId="31070cd4-25d4-e762-4fa0-c7f0d70698d4" testName="LookLeap.WindowsTests.HandActivityTests.TheInputCountersAreReadable" computerName="runnervm97w80" duration="00:00:00.0058811" startTime="2026-12-10T22:45:55.4199607+00:00" endTime="2026-12-10T22:45:55.4260769+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85052d07-ecec-4b9d-895a-9363264c3aec" />
+    <UnitTestResult executionId="5b2c8bd2-fc14-4da0-8236-f3107ec9b7a4" testId="629cdf6a-5d91-b22c-a1c0-2d216a1cb788" testName="LookLeap.WindowsTests.UpdateRuleTests.AReleaseIsReadAndOnlyItsOwnFilesAreOffered" computerName="runnervm97w80" duration="00:00:00.0118601" startTime="2026-12-10T22:45:55.2750606+00:00" endTime="2026-12-10T22:45:55.2870998+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b2c8bd2-fc14-4da0-8236-f3107ec9b7a4" />
+    <UnitTestResult executionId="37d72b22-f4e3-49a8-b0f9-c33440544080" testId="9ca18487-c5cb-8edf-2f36-748e88a1f88c" testName="LookLeap.WindowsTests.UpdateRuleTests.AnUpdateMustBeThisAppAtTheClaimedVersion" computerName="runnervm97w80" duration="00:00:00.0047642" startTime="2026-12-10T22:45:55.2604813+00:00" endTime="2026-12-10T22:45:55.2654111+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37d72b22-f4e3-49a8-b0f9-c33440544080" />
   </Results>
   <TestDefinitions>
     <UnitTest name="LookLeap.WindowsTests.HandActivityTests.TheInputCountersAreReadable" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="31070cd4-25d4-e762-4fa0-c7f0d70698d4">
-      <Execution id="facddf8e-df37-4c85-a7fd-d297a282b6c4" />
+      <Execution id="85052d07-ecec-4b9d-895a-9363264c3aec" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.HandActivityTests" name="TheInputCountersAreReadable" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.UpdateRuleTests.ACheckIsDueOnceADay" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="61ffa28f-06dd-558f-9eed-b9bba6bb8a64">
-      <Execution id="adc15fe5-9525-455a-83b2-323d733d2714" />
+      <Execution id="3d260b1e-778c-4549-bfe3-35f9c3d978d5" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.UpdateRuleTests" name="ACheckIsDueOnceADay" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.SelfTestTests.TheSelfTestPasses" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="66d973d9-486d-d5db-ac71-fc0399da9338">
-      <Execution id="b2fd18fc-64ec-4106-b389-076999e607de" />
+      <Execution id="ee38dc34-6a21-4e86-acc9-ca2bdcf76e25" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.SelfTestTests" name="TheSelfTestPasses" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.CursorTests.MovesTheCursorAndReadsItBackAtTwoPoints" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="2df6055d-4d08-e1c6-924e-2a5f80e5b3db">
-      <Execution id="d72082ec-5ce1-4464-8923-db9fec46c327" />
+      <Execution id="82ad4c9a-13db-442a-8c8d-c6a9df632bd7" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.CursorTests" name="MovesTheCursorAndReadsItBackAtTwoPoints" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.UpdateRuleTests.AnUpdateMustBeThisAppAtTheClaimedVersion" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="9ca18487-c5cb-8edf-2f36-748e88a1f88c">
-      <Execution id="ad0b81d2-6469-4903-95d6-b3594c570f5c" />
+      <Execution id="37d72b22-f4e3-49a8-b0f9-c33440544080" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.UpdateRuleTests" name="AnUpdateMustBeThisAppAtTheClaimedVersion" />
     </UnitTest>
+    <UnitTest name="LookLeap.WindowsTests.CameraFrameTests.ABgraFrameIsReadPixelForPixel" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="5e7d8ecf-1741-083e-3215-8e49d56f4472">
+      <Execution id="2b3cec32-3ffe-45c6-9f34-62a14ce968ea" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.CameraFrameTests" name="ABgraFrameIsReadPixelForPixel" />
+    </UnitTest>
+    <UnitTest name="LookLeap.WindowsTests.CameraFrameTests.AnNv12FrameIsConvertedOnTheWay" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="f70df088-ce81-fec3-8247-17000b5cf40a">
+      <Execution id="3edcce74-46b7-4dfd-a896-b570b4766e5e" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.CameraFrameTests" name="AnNv12FrameIsConvertedOnTheWay" />
+    </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.UpdateRuleTests.ADownloadIsAcceptedOnlyFromThisProjectsReleases" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="0c3f3330-3487-500c-e746-9d5ff46de5a4">
-      <Execution id="d0f87f09-93eb-4c1f-bcb4-2dc6f4d94978" />
+      <Execution id="c1aa949d-2e86-48ae-b55f-2e776d42b826" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.UpdateRuleTests" name="ADownloadIsAcceptedOnlyFromThisProjectsReleases" />
     </UnitTest>
-    <UnitTest name="LookLeap.WindowsTests.HandActivityTests.AJumpMadeByTheAppIsNotTakenForTheHand" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="4577d5ae-7dd5-95d6-6cdd-b55e862216ab">
-      <Execution id="7c478d26-4a2a-4946-b2d8-984a5caaa49d" />
-      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.HandActivityTests" name="AJumpMadeByTheAppIsNotTakenForTheHand" />
-    </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.SelfTestTests.TheBuiltInSamplePictureAndTheIconCanBeRead" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="5983b341-6124-07d6-1631-f66e44ad13cd">
-      <Execution id="a83119a3-2440-40a2-ab4e-a9a598c16517" />
+      <Execution id="f463c9dc-aa5b-4ac7-8b65-84a8b45a7a5b" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.SelfTestTests" name="TheBuiltInSamplePictureAndTheIconCanBeRead" />
     </UnitTest>
+    <UnitTest name="LookLeap.WindowsTests.HandActivityTests.AJumpMadeByTheAppIsNotTakenForTheHand" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="4577d5ae-7dd5-95d6-6cdd-b55e862216ab">
+      <Execution id="940af827-92f7-426c-a9a8-5d31f3bd7908" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.HandActivityTests" name="AJumpMadeByTheAppIsNotTakenForTheHand" />
+    </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.SettingsTests.TheUsualPlaceIsTheUsersOwnSettingsFolder" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="2b0e4235-9725-31cc-cfc7-484a4f9f9767">
-      <Execution id="9b1e46ce-fbea-4fce-9d3b-aeea52440227" />
+      <Execution id="56023a2a-58c7-4183-a2ca-61eb291c9d2e" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.SettingsTests" name="TheUsualPlaceIsTheUsersOwnSettingsFolder" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.DisplayTests.ScalingOfADisplayIsReadable" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="98248f46-4521-6d0b-6c5b-d2655f90db3a">
-      <Execution id="6a66c31f-a5c4-4334-b808-d38e8143e6a3" />
+      <Execution id="b209bc56-412e-4ca9-8805-7d455bd49428" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.DisplayTests" name="ScalingOfADisplayIsReadable" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.SettingsTests.SettingsAndCalibrationSurviveARoundTripInATemporaryFolder" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="73b9e2b3-e1f0-ab05-3684-48fe5f876a41">
-      <Execution id="fa40c5e9-87d0-43e6-9f58-1c86b2af6387" />
+      <Execution id="3b8bc7ae-413d-49ab-84f3-1fe853863f07" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.SettingsTests" name="SettingsAndCalibrationSurviveARoundTripInATemporaryFolder" />
     </UnitTest>
-    <UnitTest name="LookLeap.WindowsTests.DisplayTests.TheSplitTestLayoutIsTheTwoHalvesOfThePrimaryDisplay" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="0f954f42-d993-ed59-f965-9e08832a0410">
-      <Execution id="e16ac2ec-87a0-4ffd-8766-c0b29798bbaa" />
-      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.DisplayTests" name="TheSplitTestLayoutIsTheTwoHalvesOfThePrimaryDisplay" />
-    </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.SelfTestTests.TheEyeIsDrawnInItsThreeStates" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="9341253c-5a8f-21b9-9008-91a78f5689b6">
-      <Execution id="ae09a2c1-8884-49ae-82c6-2ebbec08a1ff" />
+      <Execution id="c16d7d5a-247c-4769-830a-abb9dd6a9fa6" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.SelfTestTests" name="TheEyeIsDrawnInItsThreeStates" />
     </UnitTest>
+    <UnitTest name="LookLeap.WindowsTests.DisplayTests.TheSplitTestLayoutIsTheTwoHalvesOfThePrimaryDisplay" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="0f954f42-d993-ed59-f965-9e08832a0410">
+      <Execution id="48d790fd-9a90-43c3-8395-345b09309a2d" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.DisplayTests" name="TheSplitTestLayoutIsTheTwoHalvesOfThePrimaryDisplay" />
+    </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.UpdateRuleTests.TheUpdateCheckLooksInOnePlaceOnly" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="6744edc9-168b-6b0c-6e59-faa1d9194d4f">
-      <Execution id="b84b382c-b9df-4ea7-ba3d-680fbb9da998" />
+      <Execution id="4d0adb32-1cb7-4dd8-b185-af1d388fb774" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.UpdateRuleTests" name="TheUpdateCheckLooksInOnePlaceOnly" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.UpdateRuleTests.AReleaseIsReadAndOnlyItsOwnFilesAreOffered" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="629cdf6a-5d91-b22c-a1c0-2d216a1cb788">
-      <Execution id="5f6fb87d-0841-450b-9ca4-fe3d7fa14873" />
+      <Execution id="5b2c8bd2-fc14-4da0-8236-f3107ec9b7a4" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.UpdateRuleTests" name="AReleaseIsReadAndOnlyItsOwnFilesAreOffered" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.UpdateRuleTests.TheChecksumIsSha256AsPublished" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="eade5cb8-755f-0a56-703f-3b59a9050013">
-      <Execution id="652ac07a-0a8f-4501-a7e3-ecfbd231c9ac" />
+      <Execution id="ef8ef302-f15b-4d64-bc92-4aac22753233" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.UpdateRuleTests" name="TheChecksumIsSha256AsPublished" />
     </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.DisplayTests.TheDisplayArrangementIsReadable" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="956a2c4f-8656-cb38-96e5-ebb87d778135">
-      <Execution id="ebe5e55c-b4db-477b-8422-ab121554c3f4" />
+      <Execution id="0c1fce6f-1160-408d-a012-91312d476211" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.DisplayTests" name="TheDisplayArrangementIsReadable" />
     </UnitTest>
+    <UnitTest name="LookLeap.WindowsTests.CameraFrameTests.ACameraThatIsNotThereIsReportedNotCrashedOn" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="0e04990d-d665-a26f-aa02-e5eea60a117d">
+      <Execution id="166081e3-12fd-43b4-8c5e-f682a1caa316" />
+      <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.CameraFrameTests" name="ACameraThatIsNotThereIsReportedNotCrashedOn" />
+    </UnitTest>
     <UnitTest name="LookLeap.WindowsTests.HandActivityTests.SessionAndPowerStateCanBeRead" storage="d:\a\lookleap-windows\lookleap-windows\tests\lookleap.windows.tests\bin\release\net10.0-windows10.0.19041.0\lookleap.windows.tests.dll" id="edd85b56-9d84-7ad0-c511-8b964c6051aa">
-      <Execution id="4f3190d0-46a6-4c54-bb6f-7d91c201ccff" />
+      <Execution id="3e969771-b75b-4979-9abc-daa4c0885bd6" />
       <TestMethod codeBase="D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LookLeap.WindowsTests.HandActivityTests" name="SessionAndPowerStateCanBeRead" />
     </UnitTest>
   </TestDefinitions>
   <TestEntries>
-    <TestEntry testId="6744edc9-168b-6b0c-6e59-faa1d9194d4f" executionId="b84b382c-b9df-4ea7-ba3d-680fbb9da998" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="eade5cb8-755f-0a56-703f-3b59a9050013" executionId="652ac07a-0a8f-4501-a7e3-ecfbd231c9ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="629cdf6a-5d91-b22c-a1c0-2d216a1cb788" executionId="5f6fb87d-0841-450b-9ca4-fe3d7fa14873" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="9ca18487-c5cb-8edf-2f36-748e88a1f88c" executionId="ad0b81d2-6469-4903-95d6-b3594c570f5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="0c3f3330-3487-500c-e746-9d5ff46de5a4" executionId="d0f87f09-93eb-4c1f-bcb4-2dc6f4d94978" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="956a2c4f-8656-cb38-96e5-ebb87d778135" executionId="ebe5e55c-b4db-477b-8422-ab121554c3f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="4577d5ae-7dd5-95d6-6cdd-b55e862216ab" executionId="7c478d26-4a2a-4946-b2d8-984a5caaa49d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="73b9e2b3-e1f0-ab05-3684-48fe5f876a41" executionId="fa40c5e9-87d0-43e6-9f58-1c86b2af6387" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="31070cd4-25d4-e762-4fa0-c7f0d70698d4" executionId="facddf8e-df37-4c85-a7fd-d297a282b6c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="61ffa28f-06dd-558f-9eed-b9bba6bb8a64" executionId="adc15fe5-9525-455a-83b2-323d733d2714" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="9341253c-5a8f-21b9-9008-91a78f5689b6" executionId="ae09a2c1-8884-49ae-82c6-2ebbec08a1ff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="66d973d9-486d-d5db-ac71-fc0399da9338" executionId="b2fd18fc-64ec-4106-b389-076999e607de" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="edd85b56-9d84-7ad0-c511-8b964c6051aa" executionId="4f3190d0-46a6-4c54-bb6f-7d91c201ccff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="2b0e4235-9725-31cc-cfc7-484a4f9f9767" executionId="9b1e46ce-fbea-4fce-9d3b-aeea52440227" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="98248f46-4521-6d0b-6c5b-d2655f90db3a" executionId="6a66c31f-a5c4-4334-b808-d38e8143e6a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="5983b341-6124-07d6-1631-f66e44ad13cd" executionId="a83119a3-2440-40a2-ab4e-a9a598c16517" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="2df6055d-4d08-e1c6-924e-2a5f80e5b3db" executionId="d72082ec-5ce1-4464-8923-db9fec46c327" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="0f954f42-d993-ed59-f965-9e08832a0410" executionId="e16ac2ec-87a0-4ffd-8766-c0b29798bbaa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="66d973d9-486d-d5db-ac71-fc0399da9338" executionId="ee38dc34-6a21-4e86-acc9-ca2bdcf76e25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4577d5ae-7dd5-95d6-6cdd-b55e862216ab" executionId="940af827-92f7-426c-a9a8-5d31f3bd7908" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f954f42-d993-ed59-f965-9e08832a0410" executionId="48d790fd-9a90-43c3-8395-345b09309a2d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e7d8ecf-1741-083e-3215-8e49d56f4472" executionId="2b3cec32-3ffe-45c6-9f34-62a14ce968ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="956a2c4f-8656-cb38-96e5-ebb87d778135" executionId="0c1fce6f-1160-408d-a012-91312d476211" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5983b341-6124-07d6-1631-f66e44ad13cd" executionId="f463c9dc-aa5b-4ac7-8b65-84a8b45a7a5b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6744edc9-168b-6b0c-6e59-faa1d9194d4f" executionId="4d0adb32-1cb7-4dd8-b185-af1d388fb774" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b0e4235-9725-31cc-cfc7-484a4f9f9767" executionId="56023a2a-58c7-4183-a2ca-61eb291c9d2e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0e04990d-d665-a26f-aa02-e5eea60a117d" executionId="166081e3-12fd-43b4-8c5e-f682a1caa316" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="edd85b56-9d84-7ad0-c511-8b964c6051aa" executionId="3e969771-b75b-4979-9abc-daa4c0885bd6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="98248f46-4521-6d0b-6c5b-d2655f90db3a" executionId="b209bc56-412e-4ca9-8805-7d455bd49428" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f70df088-ce81-fec3-8247-17000b5cf40a" executionId="3edcce74-46b7-4dfd-a896-b570b4766e5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73b9e2b3-e1f0-ab05-3684-48fe5f876a41" executionId="3b8bc7ae-413d-49ab-84f3-1fe853863f07" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0c3f3330-3487-500c-e746-9d5ff46de5a4" executionId="c1aa949d-2e86-48ae-b55f-2e776d42b826" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9341253c-5a8f-21b9-9008-91a78f5689b6" executionId="c16d7d5a-247c-4769-830a-abb9dd6a9fa6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2df6055d-4d08-e1c6-924e-2a5f80e5b3db" executionId="82ad4c9a-13db-442a-8c8d-c6a9df632bd7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="61ffa28f-06dd-558f-9eed-b9bba6bb8a64" executionId="3d260b1e-778c-4549-bfe3-35f9c3d978d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eade5cb8-755f-0a56-703f-3b59a9050013" executionId="ef8ef302-f15b-4d64-bc92-4aac22753233" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31070cd4-25d4-e762-4fa0-c7f0d70698d4" executionId="85052d07-ecec-4b9d-895a-9363264c3aec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="629cdf6a-5d91-b22c-a1c0-2d216a1cb788" executionId="5b2c8bd2-fc14-4da0-8236-f3107ec9b7a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9ca18487-c5cb-8edf-2f36-748e88a1f88c" executionId="37d72b22-f4e3-49a8-b0f9-c33440544080" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
   </TestEntries>
   <TestLists>
     <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
     <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
   </TestLists>
   <ResultSummary outcome="Completed">
-    <Counters total="18" executed="18" passed="18" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Counters total="21" executed="21" passed="21" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
     <Output>
       <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)&#xD;
-[xUnit.net 00:00:00.20]   Discovering: LookLeap.Windows.Tests&#xD;
-[xUnit.net 00:00:01.42]   Discovered:  LookLeap.Windows.Tests&#xD;
-[xUnit.net 00:00:01.46]   Starting:    LookLeap.Windows.Tests&#xD;
+[xUnit.net 00:00:00.35]   Discovering: LookLeap.Windows.Tests&#xD;
+[xUnit.net 00:00:01.29]   Discovered:  LookLeap.Windows.Tests&#xD;
+[xUnit.net 00:00:01.33]   Starting:    LookLeap.Windows.Tests&#xD;
+WINDOWS camera frame NV12 64x48: grey came out between 130 and 130&#xD;
+WINDOWS camera frame BGRA 64x48 stride 256: wrong pixels=0, copied instead of read in place=False&#xD;
+WINDOWS camera that is not there: Other "The camera could not be opened: Element not found. (0x80070490)"&#xD;
 WINDOWS cursor sent to 549,407 landed at 549,407 second attempt=False&#xD;
 WINDOWS cursor sent to 256,230 landed at 256,230 second attempt=False&#xD;
+WINDOWS scaling of the primary display: 1.00&#xD;
+WINDOWS display Display 1: 1024x768 at 0,0 id=\\.\DISPLAY1@0,0,1024x768&#xD;
+WINDOWS seconds since any input: 304.5&#xD;
+WINDOWS session pause: None; on battery: False; battery saver: False; remote session: False; camera switches: Granted&#xD;
 WINDOWS self-test report:&#xD;
 {&#xD;
   "cameraPermission": "granted",&#xD;
   "cameras": [],&#xD;
   "cursorLandedWithinPixels": 0,&#xD;
-  "cursorMoveMicroseconds": 44.6,&#xD;
+  "cursorMoveMicroseconds": 62.4,&#xD;
   "cursorNeededSecondAttempt": false,&#xD;
   "failures": [],&#xD;
   "onBattery": false,&#xD;
   "remoteSession": false,&#xD;
-  "restingAnalysesPerSecondOnThisPC": 11.1,&#xD;
+  "restingAnalysesPerSecondOnThisPC": 10.5,&#xD;
   "screens": [&#xD;
     "Display 1: 1024x768 at 0,0 (primary)"&#xD;
   ],&#xD;
   "stateFile": "C:\\Users\\runneradmin\\AppData\\Roaming\\LookLeap\\state.json",&#xD;
   "version": "0.2.0",&#xD;
-  "visionEmptyFrameMilliseconds": 17.333,&#xD;
-  "visionMillisecondsPerFrame": 17.5,&#xD;
+  "visionEmptyFrameMilliseconds": 16.377,&#xD;
+  "visionMillisecondsPerFrame": 19.1,&#xD;
   "visionSampleFaceYawDegrees": 0,&#xD;
   "windows": "Windows 11 (build 26100), .NET 10.0.16"&#xD;
 }&#xD;
-WINDOWS scaling of the primary display: 1.00&#xD;
-WINDOWS display Display 1: 1024x768 at 0,0 id=\\.\DISPLAY1@0,0,1024x768&#xD;
-WINDOWS seconds since any input: 213.5&#xD;
-WINDOWS session pause: None; on battery: False; battery saver: False; remote session: False; camera switches: Granted&#xD;
-[xUnit.net 00:00:02.97]   Finished:    LookLeap.Windows.Tests&#xD;
+[xUnit.net 00:00:03.94]   Finished:    LookLeap.Windows.Tests&#xD;
 </StdOut>
     </Output>
   </ResultSummary>
