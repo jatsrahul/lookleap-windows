@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The recorded head-turn footage through the real face analysis and the
+       real engine, without any window or the real cursor, plus the parts of
+       the app that have no Windows call in them. Runs on Linux and Windows,
+       so a vision or engine regression shows up in seconds on any machine. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>LookLeap.ScenarioTests</RootNamespace>
+    <AssemblyName>LookLeap.Scenario.Tests</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Show what the tests print (the SCENARIO lines) in the output of a plain `dotnet test`. -->
+    <VSTestLogger Condition="'$(VSTestLogger)' == ''">console%3Bverbosity=detailed</VSTestLogger>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <!-- Public-domain JPEG decoder, used by the tests only: the app reads pictures with Windows itself. -->
+    <PackageReference Include="StbImageSharp" Version="2.30.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/LookLeap.Core/LookLeap.Core.csproj" />
+    <ProjectReference Include="../../src/LookLeap.Vision/LookLeap.Vision.csproj" />
+  </ItemGroup>
+
+  <!-- The app's own source files that have no Windows call in them are
+       compiled into this test program as they stand, so the tests exercise
+       the very code the app runs (the script reader and judge, the frame
+       path with its rate limit, the hand-activity logic, the update script). -->
+  <ItemGroup>
+    <Compile Include="../../src/LookLeap.App/Shared/*.cs" Link="App/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../Fixtures/clips/**/*" Link="Fixtures/clips/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/LookLeap.App/Assets/sample-face.jpg" Link="Fixtures/sample-face.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>
