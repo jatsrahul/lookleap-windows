@@ -1,7 +1,7 @@
 === LookLeap.Windows.Tests
   Determining projects to restore...
-  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.App\LookLeap.App.csproj (in 1.7 sec).
-  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\LookLeap.Windows.Tests.csproj (in 1.76 sec).
+  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\LookLeap.Windows.Tests.csproj (in 1.51 sec).
+  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.App\LookLeap.App.csproj (in 1.46 sec).
   2 of 4 projects are up-to-date for restore.
   LookLeap.Vision -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\bin\Release\net10.0\LookLeap.Vision.dll
   LookLeap.Core -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Core\bin\Release\net10.0\LookLeap.Core.dll
@@ -11,30 +11,17 @@ Test run for D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests
 A total of 1 test files matched the specified pattern.
 D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Windows.Tests\bin\Release\net10.0-windows10.0.19041.0\LookLeap.Windows.Tests.dll
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.14]   Discovering: LookLeap.Windows.Tests
-[xUnit.net 00:00:01.70]   Discovered:  LookLeap.Windows.Tests
-[xUnit.net 00:00:01.73]   Starting:    LookLeap.Windows.Tests
-WINDOWS scaling of the primary display: 1.00
-WINDOWS display Display 1: 1024x768 at 0,0 id=\\.\DISPLAY1@0,0,1024x768
-  Passed LookLeap.WindowsTests.UpdateRuleTests.TheChecksumIsSha256AsPublished [10 ms]
-  Passed LookLeap.WindowsTests.UpdateRuleTests.ADownloadIsAcceptedOnlyFromThisProjectsReleases [3 ms]
-  Passed LookLeap.WindowsTests.UpdateRuleTests.TheUpdateCheckLooksInOnePlaceOnly [< 1 ms]
-  Passed LookLeap.WindowsTests.UpdateRuleTests.AnUpdateMustBeThisAppAtTheClaimedVersion [4 ms]
-  Passed LookLeap.WindowsTests.UpdateRuleTests.ACheckIsDueOnceADay [< 1 ms]
-  Passed LookLeap.WindowsTests.UpdateRuleTests.AReleaseIsReadAndOnlyItsOwnFilesAreOffered [10 ms]
-  Passed LookLeap.WindowsTests.DisplayTests.ScalingOfADisplayIsReadable [5 ms]
-  Passed LookLeap.WindowsTests.DisplayTests.TheDisplayArrangementIsReadable [32 ms]
-  Passed LookLeap.WindowsTests.DisplayTests.TheSplitTestLayoutIsTheTwoHalvesOfThePrimaryDisplay [4 ms]
+[xUnit.net 00:00:00.20]   Discovering: LookLeap.Windows.Tests
+[xUnit.net 00:00:01.42]   Discovered:  LookLeap.Windows.Tests
+[xUnit.net 00:00:01.46]   Starting:    LookLeap.Windows.Tests
 WINDOWS cursor sent to 549,407 landed at 549,407 second attempt=False
 WINDOWS cursor sent to 256,230 landed at 256,230 second attempt=False
-WINDOWS seconds since any input: 289.4
-WINDOWS session pause: None; on battery: False; battery saver: False; remote session: False; camera switches: Granted
 WINDOWS self-test report:
 {
   "cameraPermission": "granted",
   "cameras": [],
   "cursorLandedWithinPixels": 0,
-  "cursorMoveMicroseconds": 77.9,
+  "cursorMoveMicroseconds": 44.6,
   "cursorNeededSecondAttempt": false,
   "failures": [],
   "onBattery": false,
@@ -45,24 +32,37 @@ WINDOWS self-test report:
   ],
   "stateFile": "C:\\Users\\runneradmin\\AppData\\Roaming\\LookLeap\\state.json",
   "version": "0.2.0",
-  "visionEmptyFrameMilliseconds": 12.789,
-  "visionMillisecondsPerFrame": 12.2,
+  "visionEmptyFrameMilliseconds": 17.333,
+  "visionMillisecondsPerFrame": 17.5,
   "visionSampleFaceYawDegrees": 0,
   "windows": "Windows 11 (build 26100), .NET 10.0.16"
 }
-[xUnit.net 00:00:03.35]   Finished:    LookLeap.Windows.Tests
-  Passed LookLeap.WindowsTests.CursorTests.MovesTheCursorAndReadsItBackAtTwoPoints [142 ms]
-  Passed LookLeap.WindowsTests.HandActivityTests.TheInputCountersAreReadable [4 ms]
-  Passed LookLeap.WindowsTests.HandActivityTests.AJumpMadeByTheAppIsNotTakenForTheHand [139 ms]
-  Passed LookLeap.WindowsTests.HandActivityTests.SessionAndPowerStateCanBeRead [7 ms]
-  Passed LookLeap.WindowsTests.SelfTestTests.TheBuiltInSamplePictureAndTheIconCanBeRead [41 ms]
-  Passed LookLeap.WindowsTests.SelfTestTests.TheSelfTestPasses [1 s]
-  Passed LookLeap.WindowsTests.SelfTestTests.TheEyeIsDrawnInItsThreeStates [22 ms]
-  Passed LookLeap.WindowsTests.SettingsTests.TheUsualPlaceIsTheUsersOwnSettingsFolder [< 1 ms]
-  Passed LookLeap.WindowsTests.SettingsTests.SettingsAndCalibrationSurviveARoundTripInATemporaryFolder [62 ms]
+WINDOWS scaling of the primary display: 1.00
+WINDOWS display Display 1: 1024x768 at 0,0 id=\\.\DISPLAY1@0,0,1024x768
+  Passed LookLeap.WindowsTests.CursorTests.MovesTheCursorAndReadsItBackAtTwoPoints [172 ms]
+  Passed LookLeap.WindowsTests.SelfTestTests.TheBuiltInSamplePictureAndTheIconCanBeRead [52 ms]
+  Passed LookLeap.WindowsTests.SelfTestTests.TheSelfTestPasses [823 ms]
+  Passed LookLeap.WindowsTests.SelfTestTests.TheEyeIsDrawnInItsThreeStates [26 ms]
+  Passed LookLeap.WindowsTests.DisplayTests.ScalingOfADisplayIsReadable [2 ms]
+  Passed LookLeap.WindowsTests.DisplayTests.TheDisplayArrangementIsReadable [10 ms]
+  Passed LookLeap.WindowsTests.DisplayTests.TheSplitTestLayoutIsTheTwoHalvesOfThePrimaryDisplay [5 ms]
+  Passed LookLeap.WindowsTests.UpdateRuleTests.TheChecksumIsSha256AsPublished [2 ms]
+  Passed LookLeap.WindowsTests.UpdateRuleTests.ADownloadIsAcceptedOnlyFromThisProjectsReleases [1 ms]
+WINDOWS seconds since any input: 213.5
+WINDOWS session pause: None; on battery: False; battery saver: False; remote session: False; camera switches: Granted
+[xUnit.net 00:00:02.97]   Finished:    LookLeap.Windows.Tests
+  Passed LookLeap.WindowsTests.UpdateRuleTests.TheUpdateCheckLooksInOnePlaceOnly [< 1 ms]
+  Passed LookLeap.WindowsTests.UpdateRuleTests.AnUpdateMustBeThisAppAtTheClaimedVersion [4 ms]
+  Passed LookLeap.WindowsTests.UpdateRuleTests.ACheckIsDueOnceADay [< 1 ms]
+  Passed LookLeap.WindowsTests.UpdateRuleTests.AReleaseIsReadAndOnlyItsOwnFilesAreOffered [12 ms]
+  Passed LookLeap.WindowsTests.HandActivityTests.TheInputCountersAreReadable [6 ms]
+  Passed LookLeap.WindowsTests.HandActivityTests.AJumpMadeByTheAppIsNotTakenForTheHand [128 ms]
+  Passed LookLeap.WindowsTests.HandActivityTests.SessionAndPowerStateCanBeRead [5 ms]
+  Passed LookLeap.WindowsTests.SettingsTests.TheUsualPlaceIsTheUsersOwnSettingsFolder [1 ms]
+  Passed LookLeap.WindowsTests.SettingsTests.SettingsAndCalibrationSurviveARoundTripInATemporaryFolder [108 ms]
 Results File: D:\a\lookleap-windows\lookleap-windows\ci-results\test-results\LookLeap.Windows.Tests.trx
 
 Test Run Successful.
 Total tests: 18
      Passed: 18
- Total time: 4.1381 Seconds
+ Total time: 4.1437 Seconds

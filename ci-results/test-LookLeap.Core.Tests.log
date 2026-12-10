@@ -1,17 +1,186 @@
 === LookLeap.Core.Tests
   Determining projects to restore...
-  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Core\LookLeap.Core.csproj (in 119 ms).
-  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Core.Tests\LookLeap.Core.Tests.csproj (in 4.7 sec).
+  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Core\LookLeap.Core.csproj (in 132 ms).
+  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Core.Tests\LookLeap.Core.Tests.csproj (in 3.22 sec).
   LookLeap.Core -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Core\bin\Release\net10.0\LookLeap.Core.dll
   LookLeap.Core.Tests -> D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Core.Tests\bin\Release\net10.0\LookLeap.Core.Tests.dll
 Test run for D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Core.Tests\bin\Release\net10.0\LookLeap.Core.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Core.Tests\bin\Release\net10.0\LookLeap.Core.Tests.dll
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.21]   Discovering: LookLeap.Core.Tests
-[xUnit.net 00:00:02.35]   Discovered:  LookLeap.Core.Tests
-[xUnit.net 00:00:02.40]   Starting:    LookLeap.Core.Tests
-  Passed LookLeap.Core.Tests.LearningSimulationTests.LearningFromTheMouseDoesNotRepairDisplaysSideBySide [1 s]
+[xUnit.net 00:00:00.27]   Discovering: LookLeap.Core.Tests
+[xUnit.net 00:00:02.76]   Discovered:  LookLeap.Core.Tests
+[xUnit.net 00:00:02.85]   Starting:    LookLeap.Core.Tests
+  Passed LookLeap.Core.Tests.SettingsTests.TypingGraceFollowsWindowFocus [12 ms]
+  Passed LookLeap.Core.Tests.SettingsTests.MissingAndUnknownKeysFallBackToDefaults [39 ms]
+  Passed LookLeap.Core.Tests.SettingsTests.BadValuesFallBackToDefaults [< 1 ms]
+  Passed LookLeap.Core.Tests.EngineTests.JumpsAfterTheDwellAndComesBackToWhereTheCursorWas [103 ms]
+  Passed LookLeap.Core.Tests.EngineTests.OneScreenMeansNothingToDo [4 ms]
+  Passed LookLeap.Core.Tests.EngineTests.AnalysisSpeedsUpWhileALookIsPending [< 1 ms]
+  Passed LookLeap.Core.Tests.EngineTests.NoCalibrationOrAnotherArrangementAsksForCalibration [2 ms]
+  Passed LookLeap.Core.Tests.EngineTests.NoFaceReportsNoFaceAndSlowsDown [< 1 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.OneDotPerScreenFallsBackToNearestDot [5 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.APoseThatComesInStepsIsLeftOut [104 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.CalibrationLeavesOutEyesThatAreAllNoise [13 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.DotsOnOneLineFallBackToNearestDot [< 1 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.ModelSurvivesJSON [41 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.FarFromEveryScreenCountsAsAway [10 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.TheMiddleOfAScreenIsClearlyThatScreen [< 1 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.DistanceGrowsWithTheOvershoot [< 1 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.FeaturesWithoutSignalAreLeftOut [12 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.FitNeedsTwoScreens [1 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.CornersAndEdgesBelongToTheScreen [< 1 ms]
+  Passed LookLeap.Core.Tests.GazeModelTests.TheBezelIsNobodys [< 1 ms]
+  Passed LookLeap.Core.Tests.StateFileTests.OneProfileThatCannotBeReadMeansNoProfilesButTheSettingsStay [27 ms]
+  Passed LookLeap.Core.Tests.StateFileTests.ReadsAStateFileWrittenByTheMacApp [16 ms]
+  Passed LookLeap.Core.Tests.StateFileTests.SettingsThatCannotBeReadAreTheDefaultsButTheProfilesStay [3 ms]
+  Passed LookLeap.Core.Tests.StateFileTests.RoundTrip [6 ms]
+  Passed LookLeap.Core.Tests.StateFileTests.ADamagedFileGivesDefaults [3 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.ADisplayThatWasMovedIsNotACrossing [1 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.ThreeSecondsIsTheLimitForUndoing [2 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.EveryJumpIsCountedAndIsNotAManualCrossing [< 1 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpIsNotJudgedAfterTheDisplaysChanged [11 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.AfterAResetTheCursorMayBeAnywhere [< 1 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpIsConfirmedWhenTheCursorIsStillThereAfterThreeSeconds [< 1 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.ResetStatsStartsFromZero [4 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpTheAppDidNotCarryOutDoesNotExcuseALaterCrossing [< 1 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.StatsSurviveJSON [1 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpTakenStraightBackByHandIsUndone [2 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpTheEngineItselfReversedIsNeitherUndoneNorConfirmed [2 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.AClickOnTheNewDisplayConfirmsTheJumpAtOnce [5 ms]
+  Passed LookLeap.Core.Tests.JumpStatsTests.CarryingTheCursorAcrossByHandIsAManualCrossing [< 1 ms]
+  Passed LookLeap.Core.Tests.SimulationTests.CameraOffCentre [346 ms]
+  Standard Output Messages:
+ SIM camera_off_centre          grade=excellent set=head           followed=129/129 (100.0%) stray/h=0.0 transit=0 glanceJumps=0 p50=385ms p95=599ms
+
+
+  Passed LookLeap.Core.Tests.SimulationTests.ThreeScreens [458 ms]
+  Standard Output Messages:
+ SIM three_screens              grade=excellent set=head           followed=126/129 (97.7%) stray/h=0.0 transit=6 glanceJumps=0 p50=437ms p95=791ms
+
+
+  Passed LookLeap.Core.Tests.SimulationTests.PersonWhoMovesMostlyTheirEyes [346 ms]
+  Standard Output Messages:
+ SIM eyes_do_most               grade=excellent set=head           followed=123/128 (96.1%) stray/h=0.0 transit=0 glanceJumps=0 p50=407ms p95=1109ms
+
+
+  Passed LookLeap.Core.Tests.SimulationTests.LaptopBelowMonitor [405 ms]
+  Standard Output Messages:
+ SIM laptop_below_monitor       grade=excellent set=head           followed=129/129 (100.0%) stray/h=0.0 transit=1 glanceJumps=0 p50=436ms p95=668ms
+
+
+  Passed LookLeap.Core.Tests.SimulationTests.RelaxedSettingIsSlowerButNotWorse [121 ms]
+  Standard Output Messages:
+ SIM relaxed_setting            grade=excellent set=head           followed=125/127 (98.4%) stray/h=0.0 transit=0 glanceJumps=0 p50=769ms p95=1043ms
+
+
+  Passed LookLeap.Core.Tests.SimulationTests.PoseInCoarseSteps [353 ms]
+  Standard Output Messages:
+ SIM pose_in_steps              grade=excellent set=head           followed=126/129 (97.7%) stray/h=12.0 transit=7 glanceJumps=0 p50=452ms p95=970ms
+
+
+  Passed LookLeap.Core.Tests.SimulationTests.DifferentSeedsAgree [542 ms]
+  Standard Output Messages:
+ SIM three_screens_seed1        grade=excellent set=head           followed=75/77 (97.4%) stray/h=0.0 transit=5 glanceJumps=0 p50=429ms p95=622ms
+ SIM three_screens_seed2        grade=excellent set=head           followed=75/77 (97.4%) stray/h=0.0 transit=7 glanceJumps=0 p50=399ms p95=688ms
+ SIM three_screens_seed3        grade=excellent set=head           followed=69/71 (97.2%) stray/h=0.0 transit=3 glanceJumps=0 p50=441ms p95=966ms
+
+
+  Passed LookLeap.Core.Tests.SimulationTests.TwoSideBySide [283 ms]
+  Standard Output Messages:
+ SIM two_side_by_side           grade=excellent set=head           followed=127/128 (99.2%) stray/h=0.0 transit=0 glanceJumps=0 p50=390ms p95=653ms
+
+
+  Passed LookLeap.Core.Tests.SimulationTests.NoisyEyesBehindGlasses [377 ms]
+  Standard Output Messages:
+ SIM glasses_noisy_eyes         grade=excellent set=head           followed=127/128 (99.2%) stray/h=0.0 transit=0 glanceJumps=0 p50=390ms p95=653ms
+
+
+  Passed LookLeap.Core.Tests.GeometryTests.NegativeCoordinatesForAScreenLeftOfThePrimary [< 1 ms]
+  Passed LookLeap.Core.Tests.GeometryTests.PointInAGapGoesToTheNearestScreen [< 1 ms]
+  Passed LookLeap.Core.Tests.GeometryTests.SharedEdgeBelongsToOneScreen [< 1 ms]
+  Passed LookLeap.Core.Tests.GeometryTests.ClampKeepsThePointInside [2 ms]
+  Passed LookLeap.Core.Tests.GeometryTests.SignatureIgnoresOrderButNotArrangement [8 ms]
+  Passed LookLeap.Core.Tests.PowerPolicyTests.CameraGoesOffWhenTheUserLeavesAndBackOnAtTheFirstKeystroke [6 ms]
+  Passed LookLeap.Core.Tests.PowerPolicyTests.CalibrationAndPreviewNeedTheCameraEvenWhenSwitchedOff [< 1 ms]
+  Passed LookLeap.Core.Tests.PowerPolicyTests.BatteryPauseIsOptIn [< 1 ms]
+  Passed LookLeap.Core.Tests.PowerPolicyTests.CameraRunsOnlyWhenAJumpIsPossible [< 1 ms]
+  Passed LookLeap.Core.Tests.UpdateTests.OnlyThisRepositorysReleaseDownloadsAreTrusted [1 ms]
+  Passed LookLeap.Core.Tests.UpdateTests.ChecksAtMostOnceADay [< 1 ms]
+  Passed LookLeap.Core.Tests.UpdateTests.IgnoresDraftsPrereleasesAndForeignDownloads [11 ms]
+  Passed LookLeap.Core.Tests.UpdateTests.ReadsALatestReleaseAnswer [9 ms]
+  Passed LookLeap.Core.Tests.UpdateTests.TheAddressIsNotTidiedUpBeforeItIsJudged [2 ms]
+  Passed LookLeap.Core.Tests.UpdateTests.TheArchiveNameCanBeChosen [< 1 ms]
+  Passed LookLeap.Core.Tests.UpdateTests.ChecksumFile [1 ms]
+  Passed LookLeap.Core.Tests.UpdateTests.VersionsParseAndCompare [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.ABlinkDoesNotRestartTheDwell [5 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.ALongGapForgetsTheLook [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.ChangingTargetRestartsTheDwell [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.TheBezelIsIgnored [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.TheMouseAlwaysWins [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.TypingGraceOnlyWhenAskedFor [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.CarryingOnToAThirdScreenIsNotDelayed [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.AShortGlanceDoesNothing [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.LookingAwayNeverJumps [7 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.NoJumpDuringADrag [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.ALookMustLastTheDwell [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.OffScreenFramesNeverSupportAJump [< 1 ms]
+  Passed LookLeap.Core.Tests.SwitchDeciderTests.CooldownStopsPingPong [< 1 ms]
+  Passed LookLeap.Core.Tests.SimulationTests.OneFrameInFiveLost [314 ms]
+  Standard Output Messages:
+ SIM frames_lost_20pct          grade=excellent set=head           followed=129/130 (99.2%) stray/h=0.0 transit=1 glanceJumps=0 p50=426ms p95=784ms
+
+
+  Passed LookLeap.Core.Tests.LearningTests.TheLearnedProfileIsHandedOutOnlyInTheStepThatLearnedIt [4 ms]
+  Passed LookLeap.Core.Tests.LearningTests.AtMostThirtyLearnedDotsPerDisplayAndTheOldestGoFirst [10 ms]
+  Passed LookLeap.Core.Tests.LearningTests.MeasurementsCountFromHalfASecondToTwoAndAHalfSeconds [2 ms]
+  Passed LookLeap.Core.Tests.LearningTests.NothingIsLearnedWithoutACalibrationForTheseDisplays [2 ms]
+  Passed LookLeap.Core.Tests.LearningTests.WorkingOnADisplayReachedByHandAddsADot [4 ms]
+  Passed LookLeap.Core.Tests.LearningTests.TheCursorOnOneDisplayWhileWatchingTheOtherIsNotLearned [5 ms]
+  Passed LookLeap.Core.Tests.LearningTests.AMeasurementTheCalibrationLeftOutStaysOut [51 ms]
+  Passed LookLeap.Core.Tests.LearningTests.AtMostOneLearnedDotInTenSeconds [3 ms]
+  Passed LookLeap.Core.Tests.LearningTests.NothingIsLearnedWithinThreeSecondsOfAJump [3 ms]
+  Passed LookLeap.Core.Tests.LearningTests.TheSettingIsOnByDefaultAndReadTolerantly [< 1 ms]
+  Passed LookLeap.Core.Tests.LearningTests.LeavingTheDisplayAbandonsTheAttempt [4 ms]
+  Passed LookLeap.Core.Tests.LearningTests.NothingIsLearnedWhileAMouseButtonIsDown [3 ms]
+  Passed LookLeap.Core.Tests.LearningTests.NothingIsLearnedWhenSwitchedOff [< 1 ms]
+  Passed LookLeap.Core.Tests.LearningTests.ARefitThatFailsKeepsTheOldModel [1 ms]
+  Passed LookLeap.Core.Tests.LearningTests.SwitchingOffHalfWayDropsWhatWasGathered [< 1 ms]
+  Passed LookLeap.Core.Tests.LearningTests.FewerThanFiveFramesAreNotEnough [1 ms]
+  Passed LookLeap.Core.Tests.LearningTests.TheMeasurementsMustLieWithinAThirdOfTheScreenFromIt [56 ms]
+  Passed LookLeap.Core.Tests.LearningTests.TheHandsMustHaveBeenAtWorkInTheLastTwoSeconds [3 ms]
+  Passed LookLeap.Core.Tests.LearningTests.ProfilesSavedBeforeLearningStillLoad [11 ms]
+  Passed LookLeap.Core.Tests.LearningTests.WithoutCrossingsByHandTheSwitchChangesNothing [5 ms]
+  Passed LookLeap.Core.Tests.LearningTests.AJumpEndsTheGathering [< 1 ms]
+  Passed LookLeap.Core.Tests.CursorMemoryTests.AnEdgePositionIsPulledInside [< 1 ms]
+  Passed LookLeap.Core.Tests.CursorMemoryTests.PositionFollowsAScreenThatMoved [< 1 ms]
+  Passed LookLeap.Core.Tests.CursorMemoryTests.FirstVisitLandsInTheCentre [6 ms]
+  Passed LookLeap.Core.Tests.CursorMemoryTests.ReturnsToTheLastPositionOnEachScreen [< 1 ms]
+  Passed LookLeap.Core.Tests.OneEuroFilterTests.ALongGapStartsAfresh [< 1 ms]
+  Passed LookLeap.Core.Tests.OneEuroFilterTests.SmoothsJitterAndFollowsATurn [< 1 ms]
+  Passed LookLeap.Core.Tests.CalibrationTests.SummaryIgnoresABlink [2 ms]
+  Passed LookLeap.Core.Tests.CalibrationTests.Grades [3 ms]
+  Passed LookLeap.Core.Tests.CalibrationTests.TrainingRejectsScreensThatLookAlike [55 ms]
+  Passed LookLeap.Core.Tests.CalibrationTests.TrainingNeedsEveryDot [1 ms]
+  Passed LookLeap.Core.Tests.CalibrationTests.NonFiniteSamplesAreIgnored [< 1 ms]
+  Passed LookLeap.Core.Tests.CalibrationTests.PlanWalksLeftToRightWithFiveDotsPerScreen [1 ms]
+  Passed LookLeap.Core.Tests.GoldenReplayTests.AnswersAsTheMacEngineDid(desk: "three_screens") [196 ms]
+  Standard Output Messages:
+ GOLDEN three_screens: 1254 steps, 122.2 s, 6 jumps, 0 learned dots; 2508 of 2508 distances identical to the last bit, largest difference 0
+
+
+  Passed LookLeap.Core.Tests.GoldenReplayTests.AnswersAsTheMacEngineDid(desk: "two_side_by_side") [205 ms]
+  Standard Output Messages:
+ GOLDEN two_side_by_side: 1275 steps, 123.0 s, 10 jumps, 0 learned dots; 2550 of 2550 distances identical to the last bit, largest difference 0
+
+
+  Passed LookLeap.Core.Tests.GoldenReplayTests.AnswersAsTheMacEngineDidWhileLearning [84 ms]
+  Standard Output Messages:
+ GOLDEN changed_posture: 1357 steps, 121.3 s, 10 jumps, 1 learned dots; 2426 of 2426 distances identical to the last bit, largest difference 0
+
+
+[xUnit.net 00:00:09.43]   Finished:    LookLeap.Core.Tests
+  Passed LookLeap.Core.Tests.LearningSimulationTests.LearningFromTheMouseDoesNotRepairDisplaysSideBySide [2 s]
   Standard Output Messages:
  SIM two_side_by_side_learning_on grade=excellent set=head           followed=123/131 (93.9%) stray/h=4.0 transit=0 glanceJumps=0 p50=381ms p95=696ms lastThird=38/43 (88.4%) byHand=8 learned=5
  SIM two_side_by_side_learning_off grade=excellent set=head           followed=123/130 (94.6%) stray/h=6.0 transit=3 glanceJumps=0 p50=367ms p95=680ms lastThird=39/43 (90.7%) byHand=7 learned=0
@@ -21,179 +190,10 @@ D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Core.Tests\bin\Release\net
  SIM camera_off_centre_learning_off grade=excellent set=head           followed=119/133 (89.5%) stray/h=14.0 transit=9 glanceJumps=0 p50=385ms p95=730ms lastThird=37/47 (78.7%) byHand=14 learned=0
 
 
-  Passed LookLeap.Core.Tests.LearningSimulationTests.LearningFromTheMouseFollowsAChangeOfPosture [180 ms]
+  Passed LookLeap.Core.Tests.LearningSimulationTests.LearningFromTheMouseFollowsAChangeOfPosture [454 ms]
   Standard Output Messages:
  SIM laptop_below_monitor_learning_on grade=excellent set=head           followed=126/129 (97.7%) stray/h=0.0 transit=0 glanceJumps=0 p50=442ms p95=640ms lastThird=43/43 (100.0%) byHand=3 learned=2
  SIM laptop_below_monitor_learning_off grade=excellent set=head           followed=121/129 (93.8%) stray/h=0.0 transit=0 glanceJumps=0 p50=441ms p95=648ms lastThird=38/43 (88.4%) byHand=8 learned=0
-
-
-  Passed LookLeap.Core.Tests.CalibrationTests.SummaryIgnoresABlink [2 ms]
-  Passed LookLeap.Core.Tests.CalibrationTests.Grades [2 ms]
-  Passed LookLeap.Core.Tests.CalibrationTests.TrainingRejectsScreensThatLookAlike [5 ms]
-  Passed LookLeap.Core.Tests.CalibrationTests.TrainingNeedsEveryDot [< 1 ms]
-  Passed LookLeap.Core.Tests.CalibrationTests.NonFiniteSamplesAreIgnored [< 1 ms]
-  Passed LookLeap.Core.Tests.CalibrationTests.PlanWalksLeftToRightWithFiveDotsPerScreen [8 ms]
-  Passed LookLeap.Core.Tests.EngineTests.JumpsAfterTheDwellAndComesBackToWhereTheCursorWas [7 ms]
-  Passed LookLeap.Core.Tests.EngineTests.OneScreenMeansNothingToDo [3 ms]
-  Passed LookLeap.Core.Tests.EngineTests.AnalysisSpeedsUpWhileALookIsPending [< 1 ms]
-  Passed LookLeap.Core.Tests.EngineTests.NoCalibrationOrAnotherArrangementAsksForCalibration [1 ms]
-  Passed LookLeap.Core.Tests.EngineTests.NoFaceReportsNoFaceAndSlowsDown [< 1 ms]
-  Passed LookLeap.Core.Tests.SettingsTests.TypingGraceFollowsWindowFocus [< 1 ms]
-  Passed LookLeap.Core.Tests.SettingsTests.MissingAndUnknownKeysFallBackToDefaults [9 ms]
-  Passed LookLeap.Core.Tests.SettingsTests.BadValuesFallBackToDefaults [< 1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.TheLearnedProfileIsHandedOutOnlyInTheStepThatLearnedIt [2 ms]
-  Passed LookLeap.Core.Tests.LearningTests.AtMostThirtyLearnedDotsPerDisplayAndTheOldestGoFirst [8 ms]
-  Passed LookLeap.Core.Tests.LearningTests.MeasurementsCountFromHalfASecondToTwoAndAHalfSeconds [2 ms]
-  Passed LookLeap.Core.Tests.LearningTests.NothingIsLearnedWithoutACalibrationForTheseDisplays [1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.WorkingOnADisplayReachedByHandAddsADot [8 ms]
-  Passed LookLeap.Core.Tests.LearningTests.TheCursorOnOneDisplayWhileWatchingTheOtherIsNotLearned [< 1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.AMeasurementTheCalibrationLeftOutStaysOut [6 ms]
-  Passed LookLeap.Core.Tests.LearningTests.AtMostOneLearnedDotInTenSeconds [1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.NothingIsLearnedWithinThreeSecondsOfAJump [1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.TheSettingIsOnByDefaultAndReadTolerantly [2 ms]
-  Passed LookLeap.Core.Tests.LearningTests.LeavingTheDisplayAbandonsTheAttempt [2 ms]
-  Passed LookLeap.Core.Tests.LearningTests.NothingIsLearnedWhileAMouseButtonIsDown [2 ms]
-  Passed LookLeap.Core.Tests.LearningTests.NothingIsLearnedWhenSwitchedOff [< 1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.ARefitThatFailsKeepsTheOldModel [3 ms]
-  Passed LookLeap.Core.Tests.LearningTests.SwitchingOffHalfWayDropsWhatWasGathered [< 1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.FewerThanFiveFramesAreNotEnough [< 1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.TheMeasurementsMustLieWithinAThirdOfTheScreenFromIt [< 1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.TheHandsMustHaveBeenAtWorkInTheLastTwoSeconds [1 ms]
-  Passed LookLeap.Core.Tests.LearningTests.ProfilesSavedBeforeLearningStillLoad [12 ms]
-  Passed LookLeap.Core.Tests.LearningTests.WithoutCrossingsByHandTheSwitchChangesNothing [6 ms]
-  Passed LookLeap.Core.Tests.LearningTests.AJumpEndsTheGathering [< 1 ms]
-  Passed LookLeap.Core.Tests.CursorMemoryTests.AnEdgePositionIsPulledInside [< 1 ms]
-  Passed LookLeap.Core.Tests.CursorMemoryTests.PositionFollowsAScreenThatMoved [< 1 ms]
-  Passed LookLeap.Core.Tests.CursorMemoryTests.FirstVisitLandsInTheCentre [< 1 ms]
-  Passed LookLeap.Core.Tests.CursorMemoryTests.ReturnsToTheLastPositionOnEachScreen [< 1 ms]
-  Passed LookLeap.Core.Tests.StateFileTests.OneProfileThatCannotBeReadMeansNoProfilesButTheSettingsStay [6 ms]
-  Passed LookLeap.Core.Tests.StateFileTests.ReadsAStateFileWrittenByTheMacApp [4 ms]
-  Passed LookLeap.Core.Tests.StateFileTests.SettingsThatCannotBeReadAreTheDefaultsButTheProfilesStay [1 ms]
-  Passed LookLeap.Core.Tests.StateFileTests.RoundTrip [4 ms]
-  Passed LookLeap.Core.Tests.StateFileTests.ADamagedFileGivesDefaults [3 ms]
-  Passed LookLeap.Core.Tests.OneEuroFilterTests.ALongGapStartsAfresh [< 1 ms]
-  Passed LookLeap.Core.Tests.OneEuroFilterTests.SmoothsJitterAndFollowsATurn [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.ADisplayThatWasMovedIsNotACrossing [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.ThreeSecondsIsTheLimitForUndoing [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.EveryJumpIsCountedAndIsNotAManualCrossing [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpIsNotJudgedAfterTheDisplaysChanged [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.AfterAResetTheCursorMayBeAnywhere [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpIsConfirmedWhenTheCursorIsStillThereAfterThreeSeconds [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.ResetStatsStartsFromZero [1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpTheAppDidNotCarryOutDoesNotExcuseALaterCrossing [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.StatsSurviveJSON [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpTakenStraightBackByHandIsUndone [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.AJumpTheEngineItselfReversedIsNeitherUndoneNorConfirmed [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.AClickOnTheNewDisplayConfirmsTheJumpAtOnce [< 1 ms]
-  Passed LookLeap.Core.Tests.JumpStatsTests.CarryingTheCursorAcrossByHandIsAManualCrossing [< 1 ms]
-  Passed LookLeap.Core.Tests.PowerPolicyTests.CameraGoesOffWhenTheUserLeavesAndBackOnAtTheFirstKeystroke [3 ms]
-  Passed LookLeap.Core.Tests.PowerPolicyTests.CalibrationAndPreviewNeedTheCameraEvenWhenSwitchedOff [< 1 ms]
-  Passed LookLeap.Core.Tests.PowerPolicyTests.BatteryPauseIsOptIn [< 1 ms]
-  Passed LookLeap.Core.Tests.PowerPolicyTests.CameraRunsOnlyWhenAJumpIsPossible [< 1 ms]
-  Passed LookLeap.Core.Tests.SimulationTests.CameraOffCentre [103 ms]
-  Standard Output Messages:
- SIM camera_off_centre          grade=excellent set=head           followed=129/129 (100.0%) stray/h=0.0 transit=0 glanceJumps=0 p50=385ms p95=599ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.ThreeScreens [144 ms]
-  Standard Output Messages:
- SIM three_screens              grade=excellent set=head           followed=126/129 (97.7%) stray/h=0.0 transit=6 glanceJumps=0 p50=437ms p95=791ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.PersonWhoMovesMostlyTheirEyes [127 ms]
-  Standard Output Messages:
- SIM eyes_do_most               grade=excellent set=head           followed=123/128 (96.1%) stray/h=0.0 transit=0 glanceJumps=0 p50=407ms p95=1109ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.LaptopBelowMonitor [112 ms]
-  Standard Output Messages:
- SIM laptop_below_monitor       grade=excellent set=head           followed=129/129 (100.0%) stray/h=0.0 transit=1 glanceJumps=0 p50=436ms p95=668ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.RelaxedSettingIsSlowerButNotWorse [74 ms]
-  Standard Output Messages:
- SIM relaxed_setting            grade=excellent set=head           followed=125/127 (98.4%) stray/h=0.0 transit=0 glanceJumps=0 p50=769ms p95=1043ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.PoseInCoarseSteps [142 ms]
-  Standard Output Messages:
- SIM pose_in_steps              grade=excellent set=head           followed=126/129 (97.7%) stray/h=12.0 transit=7 glanceJumps=0 p50=452ms p95=970ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.DifferentSeedsAgree [242 ms]
-  Standard Output Messages:
- SIM three_screens_seed1        grade=excellent set=head           followed=75/77 (97.4%) stray/h=0.0 transit=5 glanceJumps=0 p50=429ms p95=622ms
- SIM three_screens_seed2        grade=excellent set=head           followed=75/77 (97.4%) stray/h=0.0 transit=7 glanceJumps=0 p50=399ms p95=688ms
- SIM three_screens_seed3        grade=excellent set=head           followed=69/71 (97.2%) stray/h=0.0 transit=3 glanceJumps=0 p50=441ms p95=966ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.TwoSideBySide [90 ms]
-  Standard Output Messages:
- SIM two_side_by_side           grade=excellent set=head           followed=127/128 (99.2%) stray/h=0.0 transit=0 glanceJumps=0 p50=390ms p95=653ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.NoisyEyesBehindGlasses [103 ms]
-  Standard Output Messages:
- SIM glasses_noisy_eyes         grade=excellent set=head           followed=127/128 (99.2%) stray/h=0.0 transit=0 glanceJumps=0 p50=390ms p95=653ms
-
-
-  Passed LookLeap.Core.Tests.SimulationTests.OneFrameInFiveLost [97 ms]
-  Standard Output Messages:
- SIM frames_lost_20pct          grade=excellent set=head           followed=129/130 (99.2%) stray/h=0.0 transit=1 glanceJumps=0 p50=426ms p95=784ms
-
-
-  Passed LookLeap.Core.Tests.UpdateTests.OnlyThisRepositorysReleaseDownloadsAreTrusted [1 ms]
-  Passed LookLeap.Core.Tests.UpdateTests.ChecksAtMostOnceADay [< 1 ms]
-  Passed LookLeap.Core.Tests.UpdateTests.IgnoresDraftsPrereleasesAndForeignDownloads [6 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.ABlinkDoesNotRestartTheDwell [2 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.ALongGapForgetsTheLook [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.ChangingTargetRestartsTheDwell [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.TheBezelIsIgnored [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.TheMouseAlwaysWins [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.TypingGraceOnlyWhenAskedFor [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.CarryingOnToAThirdScreenIsNotDelayed [1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.AShortGlanceDoesNothing [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.LookingAwayNeverJumps [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.NoJumpDuringADrag [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.ALookMustLastTheDwell [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.OffScreenFramesNeverSupportAJump [< 1 ms]
-  Passed LookLeap.Core.Tests.SwitchDeciderTests.CooldownStopsPingPong [< 1 ms]
-  Passed LookLeap.Core.Tests.GeometryTests.NegativeCoordinatesForAScreenLeftOfThePrimary [< 1 ms]
-  Passed LookLeap.Core.Tests.GeometryTests.PointInAGapGoesToTheNearestScreen [< 1 ms]
-  Passed LookLeap.Core.Tests.GeometryTests.SharedEdgeBelongsToOneScreen [< 1 ms]
-  Passed LookLeap.Core.Tests.GeometryTests.ClampKeepsThePointInside [< 1 ms]
-  Passed LookLeap.Core.Tests.GeometryTests.SignatureIgnoresOrderButNotArrangement [< 1 ms]
-  Passed LookLeap.Core.Tests.UpdateTests.ReadsALatestReleaseAnswer [16 ms]
-  Passed LookLeap.Core.Tests.UpdateTests.TheAddressIsNotTidiedUpBeforeItIsJudged [< 1 ms]
-  Passed LookLeap.Core.Tests.UpdateTests.TheArchiveNameCanBeChosen [< 1 ms]
-  Passed LookLeap.Core.Tests.UpdateTests.ChecksumFile [< 1 ms]
-  Passed LookLeap.Core.Tests.UpdateTests.VersionsParseAndCompare [1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.OneDotPerScreenFallsBackToNearestDot [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.APoseThatComesInStepsIsLeftOut [8 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.CalibrationLeavesOutEyesThatAreAllNoise [19 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.DotsOnOneLineFallBackToNearestDot [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.ModelSurvivesJSON [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.FarFromEveryScreenCountsAsAway [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.TheMiddleOfAScreenIsClearlyThatScreen [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.DistanceGrowsWithTheOvershoot [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.FeaturesWithoutSignalAreLeftOut [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.FitNeedsTwoScreens [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.CornersAndEdgesBelongToTheScreen [< 1 ms]
-  Passed LookLeap.Core.Tests.GazeModelTests.TheBezelIsNobodys [< 1 ms]
-  Passed LookLeap.Core.Tests.GoldenReplayTests.AnswersAsTheMacEngineDid(desk: "three_screens") [81 ms]
-  Standard Output Messages:
- GOLDEN three_screens: 1254 steps, 122.2 s, 6 jumps, 0 learned dots; 2508 of 2508 distances identical to the last bit, largest difference 0
-
-
-  Passed LookLeap.Core.Tests.GoldenReplayTests.AnswersAsTheMacEngineDid(desk: "two_side_by_side") [76 ms]
-  Standard Output Messages:
- GOLDEN two_side_by_side: 1275 steps, 123.0 s, 10 jumps, 0 learned dots; 2550 of 2550 distances identical to the last bit, largest difference 0
-
-
-[xUnit.net 00:00:05.41]   Finished:    LookLeap.Core.Tests
-  Passed LookLeap.Core.Tests.GoldenReplayTests.AnswersAsTheMacEngineDidWhileLearning [44 ms]
-  Standard Output Messages:
- GOLDEN changed_posture: 1357 steps, 121.3 s, 10 jumps, 1 learned dots; 2426 of 2426 distances identical to the last bit, largest difference 0
 
 
 Results File: D:\a\lookleap-windows\lookleap-windows\ci-results\test-results\LookLeap.Core.Tests.trx
@@ -201,4 +201,4 @@ Results File: D:\a\lookleap-windows\lookleap-windows\ci-results\test-results\Loo
 Test Run Successful.
 Total tests: 116
      Passed: 116
- Total time: 6.3064 Seconds
+ Total time: 10.4491 Seconds

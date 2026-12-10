@@ -1,1 +1,1 @@
-alive after 8 s: process 4084, memory in use 81 MB, processor time 0.5 s
+alive after 8 s: process 8944, memory in use 81 MB, processor time 0.6 s

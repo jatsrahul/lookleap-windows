@@ -1,6 +1,6 @@
 === LookLeap.Scenario.Tests
   Determining projects to restore...
-  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Scenario.Tests\LookLeap.Scenario.Tests.csproj (in 256 ms).
+  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Scenario.Tests\LookLeap.Scenario.Tests.csproj (in 290 ms).
   2 of 3 projects are up-to-date for restore.
   LookLeap.Core -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Core\bin\Release\net10.0\LookLeap.Core.dll
   LookLeap.Vision -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\bin\Release\net10.0\LookLeap.Vision.dll
@@ -9,24 +9,16 @@ Test run for D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Scenario.Test
 A total of 1 test files matched the specified pattern.
 D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Scenario.Tests\bin\Release\net10.0\LookLeap.Scenario.Tests.dll
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.15]   Discovering: LookLeap.Scenario.Tests
-[xUnit.net 00:00:02.23]   Discovered:  LookLeap.Scenario.Tests
-[xUnit.net 00:00:02.26]   Starting:    LookLeap.Scenario.Tests
-  Passed LookLeap.ScenarioTests.DeveloperSwitchTests.SwitchesAreReadFromTheCommandLine [10 ms]
+[xUnit.net 00:00:00.19]   Discovering: LookLeap.Scenario.Tests
+[xUnit.net 00:00:01.10]   Discovered:  LookLeap.Scenario.Tests
+[xUnit.net 00:00:01.15]   Starting:    LookLeap.Scenario.Tests
+  Passed LookLeap.ScenarioTests.PanelTextTests.TheWordsOfTheControlPanel [32 ms]
+  Passed LookLeap.ScenarioTests.PanelTextTests.AReportIsWrittenAsSortedJson [27 ms]
+  Passed LookLeap.ScenarioTests.DeveloperSwitchTests.SwitchesAreReadFromTheCommandLine [2 ms]
   Passed LookLeap.ScenarioTests.DeveloperSwitchTests.AWrongCommandLineIsNamed [< 1 ms]
-  Passed LookLeap.ScenarioTests.HandTrackerTests.TheHandKeepsTheCursorFromJumping [5 ms]
-  Passed LookLeap.ScenarioTests.HandTrackerTests.TheAppsOwnJumpIsNotTheHand [< 1 ms]
-  Passed LookLeap.ScenarioTests.HandTrackerTests.ACursorThatMovedWithInputIsTheHand [< 1 ms]
-  Passed LookLeap.ScenarioTests.HandTrackerTests.ACursorMovedByAProgramIsNotTheHand [< 1 ms]
-  Passed LookLeap.ScenarioTests.HandTrackerTests.InputWithoutCursorMovementIsTyping [< 1 ms]
-  Passed LookLeap.ScenarioTests.HandTrackerTests.AMovementWhileTheCameraWasOffIsDatedByTheLastInput [< 1 ms]
-  Passed LookLeap.ScenarioTests.CameraConsentTests.AnAnswerForThisVeryProgramCounts [5 ms]
+SAMPLE yaw=0.001 pitch=-0.153 presence=1.00
 SCENARIO calibration screen 1: clip A 11-47, 37 frames, a face in 37
-  Passed LookLeap.ScenarioTests.CameraConsentTests.TheSwitchesAreReadAsWindowsStoresThem [< 1 ms]
-  Passed LookLeap.ScenarioTests.CameraConsentTests.AnOrganisationsPolicyIsToldApartFromTheUsersOwnSwitch [< 1 ms]
-  Passed LookLeap.ScenarioTests.SwapScriptTests.TheScriptDoesItsFourJobsInOrder [12 ms]
-  Passed LookLeap.ScenarioTests.SwapScriptTests.FoldersAreHandedOverQuotedAndOddNamesAreRefused [1 ms]
-  Passed LookLeap.ScenarioTests.SwapScriptTests.TheScriptIsPlainTextWithWindowsLineEndings [3 ms]
+  Passed LookLeap.ScenarioTests.SamplePictureTests.TheBuiltInSamplePictureShowsAFaceLookingAhead [381 ms]
 SCENARIO calibration screen 2: clip B 61-73, 13 frames, a face in 13
 SCENARIO calibration: grade=Excellent accuracy=1.000 features=head
 SCENARIO (frame path) look at screen 1 and stay: expect=1 jumps=[1@0.3s] end=1 PASS
@@ -65,10 +57,10 @@ SCENARIO (frame path) frames analysed=233 answered without analysis=66
 SCENARIO calibration screen 1: clip A 11-47, 37 frames, a face in 37
 SCENARIO calibration screen 2: clip B 61-73, 13 frames, a face in 13
 SCENARIO calibration: grade=Excellent accuracy=1.000 features=head
-  Passed LookLeap.ScenarioTests.ScenarioTests.Judging [2 ms]
-  Passed LookLeap.ScenarioTests.ScenarioTests.TheScriptIsReadAsWritten [17 ms]
-  Passed LookLeap.ScenarioTests.ScenarioTests.ASplitLayoutIsTwoHalvesSideBySide [15 ms]
 SCENARIO look at screen 1 and stay: expect=1 jumps=[1@0.2s] end=1 PASS
+  Passed LookLeap.ScenarioTests.ScenarioTests.Judging [3 ms]
+  Passed LookLeap.ScenarioTests.ScenarioTests.TheScriptIsReadAsWritten [15 ms]
+  Passed LookLeap.ScenarioTests.ScenarioTests.ASplitLayoutIsTwoHalvesSideBySide [7 ms]
 SCENARIO turn to screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
 SCENARIO turn back to screen 1: expect=1 jumps=[1@0.8s] end=1 PASS
 SCENARIO look down at a phone: nothing may move: expect=stay jumps=[] end=1 PASS
@@ -99,22 +91,30 @@ SCENARIO finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
  SCENARIO finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
 
 
-  Passed LookLeap.ScenarioTests.ScenarioTests.RepeatLastGoesRoundTheLastSixFrames [3 ms]
-  Passed LookLeap.ScenarioTests.ScenarioTests.SharesCoverEverythingOnce [2 ms]
+  Passed LookLeap.ScenarioTests.ScenarioTests.RepeatLastGoesRoundTheLastSixFrames [4 ms]
+  Passed LookLeap.ScenarioTests.ScenarioTests.SharesCoverEverythingOnce [3 ms]
   Passed LookLeap.ScenarioTests.ScenarioTests.AScriptWithMistakesIsRefused [1 ms]
+  Passed LookLeap.ScenarioTests.CameraConsentTests.AnAnswerForThisVeryProgramCounts [5 ms]
+  Passed LookLeap.ScenarioTests.CameraConsentTests.TheSwitchesAreReadAsWindowsStoresThem [< 1 ms]
+  Passed LookLeap.ScenarioTests.CameraConsentTests.AnOrganisationsPolicyIsToldApartFromTheUsersOwnSwitch [< 1 ms]
   Passed LookLeap.ScenarioTests.FramePathTests.ReuseOfTheLastAnswerOnlyWhileResting [< 1 ms]
-  Passed LookLeap.ScenarioTests.FramePathTests.ScalingAveragesAndKeepsAFlatColourFlat [63 ms]
-  Passed LookLeap.ScenarioTests.FramePathTests.ALargeFrameIsScaledDownAndStillShowsTheFace [244 ms]
-  Passed LookLeap.ScenarioTests.FramePathTests.TheSameSceneIsNotAnalysedTwiceAndEarlyFramesAreDropped [139 ms]
+  Passed LookLeap.ScenarioTests.FramePathTests.ScalingAveragesAndKeepsAFlatColourFlat [82 ms]
+  Passed LookLeap.ScenarioTests.FramePathTests.ALargeFrameIsScaledDownAndStillShowsTheFace [250 ms]
+  Passed LookLeap.ScenarioTests.FramePathTests.TheSameSceneIsNotAnalysedTwiceAndEarlyFramesAreDropped [182 ms]
   Passed LookLeap.ScenarioTests.FramePathTests.SlowAnalysisMeansFewerFramesNotMoreProcessor [< 1 ms]
-  Passed LookLeap.ScenarioTests.PanelTextTests.TheWordsOfTheControlPanel [5 ms]
-SAMPLE yaw=0.001 pitch=-0.153 presence=1.00
-[xUnit.net 00:00:13.63]   Finished:    LookLeap.Scenario.Tests
-  Passed LookLeap.ScenarioTests.PanelTextTests.AReportIsWrittenAsSortedJson [4 ms]
-  Passed LookLeap.ScenarioTests.SamplePictureTests.TheBuiltInSamplePictureShowsAFaceLookingAhead [107 ms]
+  Passed LookLeap.ScenarioTests.HandTrackerTests.TheHandKeepsTheCursorFromJumping [3 ms]
+  Passed LookLeap.ScenarioTests.HandTrackerTests.TheAppsOwnJumpIsNotTheHand [< 1 ms]
+  Passed LookLeap.ScenarioTests.HandTrackerTests.ACursorThatMovedWithInputIsTheHand [< 1 ms]
+  Passed LookLeap.ScenarioTests.HandTrackerTests.ACursorMovedByAProgramIsNotTheHand [< 1 ms]
+  Passed LookLeap.ScenarioTests.HandTrackerTests.InputWithoutCursorMovementIsTyping [< 1 ms]
+  Passed LookLeap.ScenarioTests.HandTrackerTests.AMovementWhileTheCameraWasOffIsDatedByTheLastInput [< 1 ms]
+  Passed LookLeap.ScenarioTests.SwapScriptTests.TheScriptDoesItsFourJobsInOrder [1 ms]
+[xUnit.net 00:00:11.47]   Finished:    LookLeap.Scenario.Tests
+  Passed LookLeap.ScenarioTests.SwapScriptTests.FoldersAreHandedOverQuotedAndOddNamesAreRefused [1 ms]
+  Passed LookLeap.ScenarioTests.SwapScriptTests.TheScriptIsPlainTextWithWindowsLineEndings [4 ms]
 Results File: D:\a\lookleap-windows\lookleap-windows\ci-results\test-results\LookLeap.Scenario.Tests.trx
 
 Test Run Successful.
 Total tests: 30
      Passed: 30
- Total time: 16.9656 Seconds
+ Total time: 14.2554 Seconds
