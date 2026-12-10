@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The decision engine of LookLeap: plain C#, no Windows calls and no
+       packages, so it builds and is tested on any machine with the .NET SDK.
+       It is a line-by-line port of the Swift target LookLeapCore of the Mac
+       app; the golden files in the test project hold the two to the same
+       answers. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LookLeap.Core</RootNamespace>
+    <AssemblyName>LookLeap.Core</AssemblyName>
+  </PropertyGroup>
+
+  <!-- The tests reach a few helpers that the app has no business calling. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="LookLeap.Core.Tests" />
+  </ItemGroup>
+
+</Project>
