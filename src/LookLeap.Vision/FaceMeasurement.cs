@@ -32,4 +32,13 @@ public readonly record struct FaceMeasurement(
     float BoxX,
     float BoxY,
     float BoxWidth,
-    float BoxHeight);
+    float BoxHeight)
+{
+    /// <summary>
+    /// How open the eyes are: eye height divided by eye width, averaged over both
+    /// eyes (about 0.3 open, below about 0.15 closed; it differs between people).
+    /// Null when it could not be measured. Not one of the six features: it is used
+    /// only to notice blinks.
+    /// </summary>
+    public double? EyeOpenness { get; init; }
+}

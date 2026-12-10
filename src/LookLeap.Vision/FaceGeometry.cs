@@ -163,6 +163,45 @@ internal static class FaceGeometry
         return true;
     }
 
+    // The six points of each eye that the usual "eye aspect ratio" is taken from:
+    // the two corners, and two pairs of points facing each other on the lids.
+    private static readonly int[] RightEyeRatio = [33, 133, 160, 144, 158, 153];
+    private static readonly int[] LeftEyeRatio = [362, 263, 385, 380, 387, 373];
+
+    /// <summary>
+    /// How open the eyes are: the height of each eye opening divided by its width,
+    /// averaged over both eyes. About 0.25 to 0.35 for open eyes and below about 0.15
+    /// for closed ones; the exact values differ from person to person, which is why
+    /// the engine compares the value with the same person's recent values and not
+    /// with a fixed number. Distances are taken in three dimensions so that turning
+    /// the head, which narrows the far eye in the picture, changes the value little.
+    /// Null when an eye is too small in the picture to measure.
+    /// </summary>
+    internal static double? EyeOpenness(ReadOnlySpan<float> points)
+    {
+        double right = OpeningRatio(points, RightEyeRatio);
+        double left = OpeningRatio(points, LeftEyeRatio);
+        if (!double.IsFinite(right) || !double.IsFinite(left)) return null;
+        return (right + left) / 2;
+    }
+
+    private static double OpeningRatio(ReadOnlySpan<float> points, int[] eye)
+    {
+        double width = Distance(points, eye[0], eye[1]);
+        // Narrower than two pixels: the lids cannot be told apart.
+        if (!(width > 2.0)) return double.NaN;
+        double height = (Distance(points, eye[2], eye[3]) + Distance(points, eye[4], eye[5])) / 2;
+        return height / width;
+    }
+
+    private static double Distance(ReadOnlySpan<float> points, int a, int b)
+    {
+        double dx = points[3 * a] - points[3 * b];
+        double dy = points[3 * a + 1] - points[3 * b + 1];
+        double dz = points[3 * a + 2] - points[3 * b + 2];
+        return Math.Sqrt(dx * dx + dy * dy + dz * dz);
+    }
+
     private static void Centre(ReadOnlySpan<float> points, int[] indices, out double x, out double y)
     {
         double sumX = 0, sumY = 0;

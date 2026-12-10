@@ -266,7 +266,10 @@ public sealed class FaceAnalyzer : IDisposable
             left / width,
             top / height,
             (right - left) / width,
-            (bottom - top) / height);
+            (bottom - top) / height)
+        {
+            EyeOpenness = FaceGeometry.EyeOpenness(_landmarker.Points),
+        };
     }
 
     /// <summary>Releases the two networks.</summary>
