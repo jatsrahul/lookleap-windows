@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Windows tray app. The engine (LookLeap.Core) and the face analysis
+       (LookLeap.Vision) are separate libraries without any Windows call;
+       this project adds the camera, the cursor, the displays and the windows. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>LookLeap.App</RootNamespace>
+    <AssemblyName>LookLeap</AssemblyName>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Lets the project be compiled on a Linux or Mac build machine too (it still only runs on Windows). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Two pieces of advice from the Windows Forms analyzer are not taken:
+         WFO0003 (also known as WFAC010): per-monitor DPI awareness is declared in app.manifest on
+         purpose, so that it is in force before any code runs (the self-test moves the cursor
+         before any window exists).
+         WFO1000: asks every property of a control to say how the visual designer should save it.
+         These controls are built in code only; no designer file exists. -->
+    <NoWarn>$(NoWarn);WFO0003;WFAC010;WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <!-- One number for everything: the top-level VERSION file. -->
+  <PropertyGroup>
+    <LookLeapVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../VERSION').Trim())</LookLeapVersion>
+    <Version>$(LookLeapVersion)</Version>
+    <AssemblyVersion>$(LookLeapVersion).0</AssemblyVersion>
+    <FileVersion>$(LookLeapVersion).0</FileVersion>
+    <!-- The product version is exactly the release number; the updater compares it with the release it downloaded. -->
+    <InformationalVersion>$(LookLeapVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>LookLeap</Product>
+    <AssemblyTitle>LookLeap</AssemblyTitle>
+    <Description>Look at another display and the mouse cursor is already there.</Description>
+    <Company>Rahul Jatania</Company>
+    <Copyright>Copyright (c) 2026 Rahul Jatania</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../LookLeap.Core/LookLeap.Core.csproj" />
+    <ProjectReference Include="../LookLeap.Vision/LookLeap.Vision.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Carried inside the program: the icon for windows, and a small computer-generated
+         face (not a photograph of a person) that the self-test analyses. -->
+    <EmbeddedResource Include="Assets/app.ico" LogicalName="LookLeap.App.Assets.app.ico" />
+    <EmbeddedResource Include="Assets/sample-face.jpg" LogicalName="LookLeap.App.Assets.sample-face.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LookLeap.Windows.Tests" />
+  </ItemGroup>
+
+</Project>

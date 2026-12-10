@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+artifacts/
+
+# The published app, the release archive and the installer
+publish/
+
+# Results the build workflow writes (it adds them to the repository on purpose, with "git add -f")
+ci-results/
+
+# Test results
+TestResults/
+*.trx
+
+# Editors and Windows
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
