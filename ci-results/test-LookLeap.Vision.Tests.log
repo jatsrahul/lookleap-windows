@@ -1,44 +1,46 @@
 === LookLeap.Vision.Tests
   Determining projects to restore...
-  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\LookLeap.Vision.Tests.csproj (in 6.55 sec).
-  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\LookLeap.Vision.csproj (in 6.54 sec).
+  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\LookLeap.Vision.csproj (in 3.81 sec).
+  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\LookLeap.Vision.Tests.csproj (in 3.81 sec).
   LookLeap.Vision -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\bin\Release\net10.0\LookLeap.Vision.dll
   LookLeap.Vision.Tests -> D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll
 Test run for D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\net10.0\LookLeap.Vision.Tests.dll
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.28]   Discovering: LookLeap.Vision.Tests
-[xUnit.net 00:00:02.70]   Discovered:  LookLeap.Vision.Tests
-[xUnit.net 00:00:02.77]   Starting:    LookLeap.Vision.Tests
-  Passed LookLeap.Vision.Tests.BlinkFootageTests.OpenEyesInTheStillPicturesGiveASensibleReading [1 s]
+[xUnit.net 00:00:00.11]   Discovering: LookLeap.Vision.Tests
+[xUnit.net 00:00:00.19]   Discovered:  LookLeap.Vision.Tests
+[xUnit.net 00:00:00.22]   Starting:    LookLeap.Vision.Tests
+  Passed LookLeap.Vision.Tests.CrossCheckTests.TheNetworkIsShownAWellFramedFace [447 ms]
   Standard Output Messages:
- BLINK still face-image-left: openness=0.290
- BLINK still face-centre: openness=0.302
- BLINK still face-image-right: openness=0.327
+ face-image-left: landmarks span x 62.5..195.8, y 47.3..209.9 of the 256-pixel patch
+ face-centre: landmarks span x 65.3..192.1, y 45.0..210.2 of the 256-pixel patch
+ face-image-right: landmarks span x 64.2..190.7, y 47.0..210.4 of the 256-pixel patch
 
 
-  Passed LookLeap.Vision.Tests.BlinkFootageTests.ClosedEyesReadClearlyLowerThanOpenEyes(name: "glasses") [2 s]
-  Standard Output Messages:
- BLINK glasses: frames=48 measured=48 open min=0.286 mean=0.291 | closed max=0.076 mean=0.045
- BLINK glasses trace: 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.30 0.28 0.04 0.04 0.03 0.04 0.04 0.04 0.04 0.06 0.09 0.17 0.20 0.22 0.22 0.22 0.04 0.04 0.04 0.05 0.05 0.08 0.07 0.04 0.04 0.04 0.04 0.05 0.04 0.06 0.12 0.16 0.20 0.21
-
-
-  Passed LookLeap.Vision.Tests.BlinkFootageTests.ClosedEyesReadClearlyLowerThanOpenEyes(name: "plain") [2 s]
-  Standard Output Messages:
- BLINK plain: frames=48 measured=48 open min=0.207 mean=0.247 | closed max=0.096 mean=0.070
- BLINK plain trace: 0.25 0.25 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.07 0.06 0.08 0.15 0.22 0.23 0.23 0.07 0.06 0.06 0.07 0.17 0.21 0.23 0.24 0.25 0.25 0.25 0.25 0.26 0.26 0.26 0.26 0.25 0.07 0.07 0.07 0.10 0.15 0.21 0.22 0.23 0.24 0.24
-
-
-  Passed LookLeap.Vision.Tests.InferenceRuntimeTests.TheInferenceRuntimeCannotUploadTelemetry [218 ms]
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.TheOtherValuesArePlausible [169 ms]
+  Passed LookLeap.Vision.Tests.FrameGateTests.AnOldReferenceIsNotTrusted [1 ms]
+  Passed LookLeap.Vision.Tests.FrameGateTests.AFrameItCannotJudgeCountsAsChanged [2 ms]
+  Passed LookLeap.Vision.Tests.FrameGateTests.TheFaceIsWatchedMoreCloselyThanTheRest [1 ms]
+  Passed LookLeap.Vision.Tests.FrameGateTests.TheSameSceneIsNotAnalysedTwice [76 ms]
+  Passed LookLeap.Vision.Tests.FrameGateTests.TheGateWorksWithTheBoxTheAnalyzerReports [147 ms]
+  Passed LookLeap.Vision.Tests.FrameGateTests.AnyRealMovementIsAnalysed [4 ms]
+  Passed LookLeap.Vision.Tests.FrameGateTests.GridComparison [2 ms]
+  Passed LookLeap.Vision.Tests.InferenceRuntimeTests.TheInferenceRuntimeCannotUploadTelemetry [126 ms]
+  Passed LookLeap.Vision.Tests.GeometryTests.AHeadFacingTheCameraMeasuresZeroSideways [4 ms]
+  Passed LookLeap.Vision.Tests.GeometryTests.AFaceTooSmallToMeasureIsRefused [< 1 ms]
+  Passed LookLeap.Vision.Tests.GeometryTests.EyeValuesFollowTheIrises [< 1 ms]
+  Passed LookLeap.Vision.Tests.GeometryTests.YawAndNoseXFollowAHeadTurningSideways [< 1 ms]
+  Passed LookLeap.Vision.Tests.GeometryTests.NoseAndEyeValuesDoNotDependOnSizeOrOnATiltedCamera [< 1 ms]
+  Passed LookLeap.Vision.Tests.GeometryTests.PitchAndNoseYFollowAHeadTiltingUpAndDown [< 1 ms]
+  Passed LookLeap.Vision.Tests.GeometryTests.ThePatchForTheNextFrameSurroundsTheLandmarks [2 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.TheOtherValuesArePlausible [110 ms]
   Standard Output Messages:
  VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00
  VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00
  VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ALargerFrameGivesTheSameAnswer [389 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ALargerFrameGivesTheSameAnswer [262 ms]
   Standard Output Messages:
  VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00
  VISION face-image-left@1280x960 yaw=-0.589 pitch=-0.085 noseX=-0.376 noseY=-0.808 eyeX=-0.080 eyeY=+0.033 quality=1.00
@@ -48,7 +50,7 @@ D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\n
  VISION face-image-right@1280x960 yaw=+0.628 pitch=-0.126 noseX=+0.473 noseY=-0.859 eyeX=+0.083 eyeY=+0.060 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.TrackingRecoversWhenTheFaceJumps [354 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.TrackingRecoversWhenTheFaceJumps [182 ms]
   Standard Output Messages:
  VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00
  VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00
@@ -61,47 +63,47 @@ D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\n
  VISION sequence-6-face-image-right yaw=+0.640 pitch=-0.126 noseX=+0.505 noseY=-0.865 eyeX=+0.101 eyeY=+0.063 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AnalysisIsFastEnough [1 s]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AnalysisIsFastEnough [936 ms]
   Standard Output Messages:
- VISION ms per frame (tracking)=27.39
- VISION ms per frame (with detection)=64.32
+ VISION ms per frame (tracking)=14.94
+ VISION ms per frame (with detection)=27.41
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ATiltedHeadIsMeasuredAlongItsOwnEyeLine [214 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ATiltedHeadIsMeasuredAlongItsOwnEyeLine [95 ms]
   Standard Output Messages:
  VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00
  VISION face-centre-tilted-25 yaw=+0.068 pitch=-0.131 noseX=+0.015 noseY=-0.754 eyeX=+0.001 eyeY=+0.063 quality=1.00
  VISION face-centre-tilted+25 yaw=-0.065 pitch=-0.130 noseX=+0.010 noseY=-0.724 eyeX=-0.016 eyeY=+0.056 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.TheLargestFaceWinsAtTheRegularCheck [821 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.TheLargestFaceWinsAtTheRegularCheck [438 ms]
   Standard Output Messages:
  VISION two-faces-after-check yaw=-0.584 pitch=-0.089 noseX=-0.369 noseY=-0.817 eyeX=-0.081 eyeY=+0.038 quality=1.00 faces=2
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.NoseOffsetFollowsTheHeadTurn [130 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.NoseOffsetFollowsTheHeadTurn [78 ms]
   Standard Output Messages:
  VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00
  VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00
  VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AnAllGreyFrameHasNoFace [6 ms]
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.FindsTheFaceInEveryPicture [196 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AnAllGreyFrameHasNoFace [4 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.FindsTheFaceInEveryPicture [97 ms]
   Standard Output Messages:
  VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00
  VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00
  VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.TheDetectorRunsOnlyOnTheFirstAndEveryThirtiethFrame [1 s]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.TheDetectorRunsOnlyOnTheFirstAndEveryThirtiethFrame [783 ms]
   Standard Output Messages:
  VISION yaw range over 61 frames of a still picture=0.0026
 
 
   Passed LookLeap.Vision.Tests.FaceAnalyzerTests.RejectsABufferThatDoesNotMatchItsSize [1 ms]
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ADisposedAnalyzerSaysSo [117 ms]
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AMirroredPictureGivesMirroredAnswers [337 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ADisposedAnalyzerSaysSo [62 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AMirroredPictureGivesMirroredAnswers [175 ms]
   Standard Output Messages:
  VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00
  VISION face-image-left-mirrored yaw=+0.578 pitch=-0.092 noseX=+0.425 noseY=-0.829 eyeX=+0.066 eyeY=+0.054 quality=1.00
@@ -111,21 +113,21 @@ D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\n
  VISION face-image-right-mirrored yaw=-0.647 pitch=-0.092 noseX=-0.455 noseY=-0.877 eyeX=-0.109 eyeY=+0.044 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AFrameAllocatesVeryLittle [611 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AFrameAllocatesVeryLittle [348 ms]
   Standard Output Messages:
  VISION bytes allocated per frame (tracking)=312
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.YawFollowsTheHeadTurn [130 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.YawFollowsTheHeadTurn [75 ms]
   Standard Output Messages:
  VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00
  VISION face-centre yaw=+0.005 pitch=-0.147 noseX=+0.009 noseY=-0.732 eyeX=+0.004 eyeY=+0.065 quality=1.00
  VISION face-image-right yaw=+0.630 pitch=-0.127 noseX=+0.476 noseY=-0.855 eyeX=+0.081 eyeY=+0.060 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ResetForgetsTheTrackedFace [105 ms]
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.BytesBetweenRowsAreIgnored [93 ms]
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ASmallerFrameGivesTheSameAnswer [381 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ResetForgetsTheTrackedFace [63 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.BytesBetweenRowsAreIgnored [54 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.ASmallerFrameGivesTheSameAnswer [150 ms]
   Standard Output Messages:
  VISION face-image-left yaw=-0.587 pitch=-0.088 noseX=-0.376 noseY=-0.808 eyeX=-0.079 eyeY=+0.035 quality=1.00
  VISION face-image-left@320x240 yaw=-0.587 pitch=-0.095 noseX=-0.363 noseY=-0.821 eyeX=-0.087 eyeY=+0.039 quality=1.00
@@ -135,44 +137,42 @@ D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Vision.Tests\bin\Release\n
  VISION face-image-right@320x240 yaw=+0.630 pitch=-0.133 noseX=+0.463 noseY=-0.880 eyeX=+0.070 eyeY=+0.062 quality=1.00
 
 
-  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AFaceThatLeavesIsGoneAndIsFoundAgainWhenItReturns [140 ms]
-  Passed LookLeap.Vision.Tests.CrossCheckTests.TheNetworkIsShownAWellFramedFace [346 ms]
+  Passed LookLeap.Vision.Tests.FaceAnalyzerTests.AFaceThatLeavesIsGoneAndIsFoundAgainWhenItReturns [65 ms]
+  Passed LookLeap.Vision.Tests.BlinkFootageTests.OpenEyesInTheStillPicturesGiveASensibleReading [183 ms]
   Standard Output Messages:
- face-image-left: landmarks span x 62.5..195.8, y 47.3..209.9 of the 256-pixel patch
- face-centre: landmarks span x 65.3..192.1, y 45.0..210.2 of the 256-pixel patch
- face-image-right: landmarks span x 64.2..190.7, y 47.0..210.4 of the 256-pixel patch
+ BLINK still face-image-left: openness=0.290
+ BLINK still face-centre: openness=0.302
+ BLINK still face-image-right: openness=0.327
 
 
-  Passed LookLeap.Vision.Tests.FaceDetectorTests.TheDetectorPutsBoxAndLandmarksOnTheFace [51 ms]
+[xUnit.net 00:00:07.14]   Finished:    LookLeap.Vision.Tests
+  Passed LookLeap.Vision.Tests.BlinkFootageTests.ClosedEyesReadClearlyLowerThanOpenEyes(name: "glasses") [865 ms]
+  Standard Output Messages:
+ BLINK glasses: frames=48 measured=48 open min=0.286 mean=0.291 | closed max=0.076 mean=0.045
+ BLINK glasses trace: 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.29 0.30 0.28 0.04 0.04 0.03 0.04 0.04 0.04 0.04 0.06 0.09 0.17 0.20 0.22 0.22 0.22 0.04 0.04 0.04 0.05 0.05 0.08 0.07 0.04 0.04 0.04 0.04 0.05 0.04 0.06 0.12 0.16 0.20 0.21
+
+
+  Passed LookLeap.Vision.Tests.BlinkFootageTests.ClosedEyesReadClearlyLowerThanOpenEyes(name: "plain") [737 ms]
+  Standard Output Messages:
+ BLINK plain: frames=48 measured=48 open min=0.207 mean=0.247 | closed max=0.096 mean=0.070
+ BLINK plain trace: 0.25 0.25 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.26 0.07 0.06 0.08 0.15 0.22 0.23 0.23 0.07 0.06 0.06 0.07 0.17 0.21 0.23 0.24 0.25 0.25 0.25 0.25 0.26 0.26 0.26 0.26 0.25 0.07 0.07 0.07 0.10 0.15 0.21 0.22 0.23 0.24 0.24
+
+
+  Passed LookLeap.Vision.Tests.FaceDetectorTests.TheDetectorPutsBoxAndLandmarksOnTheFace [26 ms]
   Standard Output Messages:
  face-image-left: score 0.925, box 210,49 173x249, eyes 235,144 and 304,141, nose 248,190
  face-centre: score 0.939, box 259,98 136x193, eyes 294,171 and 363,172, nose 328,209
  face-image-right: score 0.928, box 270,83 154x220, eyes 352,164 and 412,167, nose 402,208
 
 
-  Passed LookLeap.Vision.Tests.FaceDetectorTests.OverlapIsIntersectionOverUnion [1 ms]
-  Passed LookLeap.Vision.Tests.GeometryTests.AHeadFacingTheCameraMeasuresZeroSideways [4 ms]
-  Passed LookLeap.Vision.Tests.GeometryTests.AFaceTooSmallToMeasureIsRefused [< 1 ms]
-  Passed LookLeap.Vision.Tests.GeometryTests.EyeValuesFollowTheIrises [1 ms]
-  Passed LookLeap.Vision.Tests.GeometryTests.YawAndNoseXFollowAHeadTurningSideways [1 ms]
-  Passed LookLeap.Vision.Tests.GeometryTests.NoseAndEyeValuesDoNotDependOnSizeOrOnATiltedCamera [< 1 ms]
-  Passed LookLeap.Vision.Tests.GeometryTests.PitchAndNoseYFollowAHeadTiltingUpAndDown [1 ms]
-  Passed LookLeap.Vision.Tests.GeometryTests.ThePatchForTheNextFrameSurroundsTheLandmarks [4 ms]
-  Passed LookLeap.Vision.Tests.ModelStoreTests.TheEmbeddedModelsHaveTheExpectedChecksums [9 ms]
-  Passed LookLeap.Vision.Tests.ModelStoreTests.TheLandmarkModelIsStoredInPartsOfAtMost600Kilobytes [7 ms]
-  Passed LookLeap.Vision.Tests.ModelStoreTests.ACorruptedByteIsRejected [227 ms]
-  Passed LookLeap.Vision.Tests.ModelStoreTests.NoModelFileLiesNextToTheLibrary [5 ms]
-  Passed LookLeap.Vision.Tests.FrameGateTests.AnOldReferenceIsNotTrusted [3 ms]
-  Passed LookLeap.Vision.Tests.FrameGateTests.AFrameItCannotJudgeCountsAsChanged [9 ms]
-[xUnit.net 00:00:18.09]   Finished:    LookLeap.Vision.Tests
-  Passed LookLeap.Vision.Tests.FrameGateTests.TheFaceIsWatchedMoreCloselyThanTheRest [2 ms]
-  Passed LookLeap.Vision.Tests.FrameGateTests.TheSameSceneIsNotAnalysedTwice [107 ms]
-  Passed LookLeap.Vision.Tests.FrameGateTests.TheGateWorksWithTheBoxTheAnalyzerReports [183 ms]
-  Passed LookLeap.Vision.Tests.FrameGateTests.AnyRealMovementIsAnalysed [4 ms]
-  Passed LookLeap.Vision.Tests.FrameGateTests.GridComparison [1 ms]
+  Passed LookLeap.Vision.Tests.FaceDetectorTests.OverlapIsIntersectionOverUnion [< 1 ms]
+  Passed LookLeap.Vision.Tests.ModelStoreTests.TheEmbeddedModelsHaveTheExpectedChecksums [7 ms]
+  Passed LookLeap.Vision.Tests.ModelStoreTests.TheLandmarkModelIsStoredInPartsOfAtMost600Kilobytes [3 ms]
+  Passed LookLeap.Vision.Tests.ModelStoreTests.ACorruptedByteIsRejected [96 ms]
+  Passed LookLeap.Vision.Tests.ModelStoreTests.NoModelFileLiesNextToTheLibrary [2 ms]
 Results File: D:\a\lookleap-windows\lookleap-windows\ci-results\test-results\LookLeap.Vision.Tests.trx
 
 Test Run Successful.
 Total tests: 44
      Passed: 44
- Total time: 19.0594 Seconds
+ Total time: 7.6064 Seconds

@@ -1,6 +1,6 @@
 === LookLeap.Scenario.Tests
   Determining projects to restore...
-  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Scenario.Tests\LookLeap.Scenario.Tests.csproj (in 283 ms).
+  Restored D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Scenario.Tests\LookLeap.Scenario.Tests.csproj (in 186 ms).
   2 of 3 projects are up-to-date for restore.
   LookLeap.Core -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Core\bin\Release\net10.0\LookLeap.Core.dll
   LookLeap.Vision -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\bin\Release\net10.0\LookLeap.Vision.dll
@@ -9,33 +9,20 @@ Test run for D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Scenario.Test
 A total of 1 test files matched the specified pattern.
 D:\a\lookleap-windows\lookleap-windows\tests\LookLeap.Scenario.Tests\bin\Release\net10.0\LookLeap.Scenario.Tests.dll
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.17]   Discovering: LookLeap.Scenario.Tests
-[xUnit.net 00:00:01.03]   Discovered:  LookLeap.Scenario.Tests
-[xUnit.net 00:00:01.08]   Starting:    LookLeap.Scenario.Tests
-  Passed LookLeap.ScenarioTests.CameraConsentTests.AnAnswerForThisVeryProgramCounts [15 ms]
-  Passed LookLeap.ScenarioTests.CameraConsentTests.TheSwitchesAreReadAsWindowsStoresThem [< 1 ms]
-  Passed LookLeap.ScenarioTests.CameraConsentTests.AnOrganisationsPolicyIsToldApartFromTheUsersOwnSwitch [< 1 ms]
+[xUnit.net 00:00:00.12]   Discovering: LookLeap.Scenario.Tests
+[xUnit.net 00:00:00.17]   Discovered:  LookLeap.Scenario.Tests
+[xUnit.net 00:00:00.20]   Starting:    LookLeap.Scenario.Tests
 SAMPLE yaw=0.001 pitch=-0.153 presence=1.00
-  Passed LookLeap.ScenarioTests.PanelTextTests.TheWordsOfTheControlPanel [633 ms]
-  Passed LookLeap.ScenarioTests.PanelTextTests.AReportIsWrittenAsSortedJson [26 ms]
-  Passed LookLeap.ScenarioTests.SamplePictureTests.TheBuiltInSamplePictureShowsAFaceLookingAhead [500 ms]
-  Passed LookLeap.ScenarioTests.HandTrackerTests.TheHandKeepsTheCursorFromJumping [6 ms]
+  Passed LookLeap.ScenarioTests.HandTrackerTests.TheHandKeepsTheCursorFromJumping [11 ms]
   Passed LookLeap.ScenarioTests.HandTrackerTests.TheAppsOwnJumpIsNotTheHand [< 1 ms]
   Passed LookLeap.ScenarioTests.HandTrackerTests.ACursorThatMovedWithInputIsTheHand [< 1 ms]
   Passed LookLeap.ScenarioTests.HandTrackerTests.ACursorMovedByAProgramIsNotTheHand [< 1 ms]
   Passed LookLeap.ScenarioTests.HandTrackerTests.InputWithoutCursorMovementIsTyping [< 1 ms]
   Passed LookLeap.ScenarioTests.HandTrackerTests.AMovementWhileTheCameraWasOffIsDatedByTheLastInput [< 1 ms]
-  Passed LookLeap.ScenarioTests.FramePathTests.ReuseOfTheLastAnswerOnlyWhileResting [1 ms]
-  Passed LookLeap.ScenarioTests.FramePathTests.ScalingAveragesAndKeepsAFlatColourFlat [165 ms]
-  Passed LookLeap.ScenarioTests.FramePathTests.ALargeFrameIsScaledDownAndStillShowsTheFace [390 ms]
-  Passed LookLeap.ScenarioTests.FramePathTests.TheSameSceneIsNotAnalysedTwiceAndEarlyFramesAreDropped [191 ms]
-  Passed LookLeap.ScenarioTests.FramePathTests.SlowAnalysisMeansFewerFramesNotMoreProcessor [< 1 ms]
-  Passed LookLeap.ScenarioTests.DeveloperSwitchTests.SwitchesAreReadFromTheCommandLine [2 ms]
-  Passed LookLeap.ScenarioTests.DeveloperSwitchTests.AWrongCommandLineIsNamed [< 1 ms]
-  Passed LookLeap.ScenarioTests.SwapScriptTests.TheScriptDoesItsFourJobsInOrder [1 ms]
-  Passed LookLeap.ScenarioTests.SwapScriptTests.FoldersAreHandedOverQuotedAndOddNamesAreRefused [1 ms]
+  Passed LookLeap.ScenarioTests.SamplePictureTests.TheBuiltInSamplePictureShowsAFaceLookingAhead [339 ms]
+  Passed LookLeap.ScenarioTests.PanelTextTests.TheWordsOfTheControlPanel [12 ms]
+  Passed LookLeap.ScenarioTests.PanelTextTests.AReportIsWrittenAsSortedJson [19 ms]
 SCENARIO calibration screen 1: clip A 11-47, 37 frames, a face in 37
-  Passed LookLeap.ScenarioTests.SwapScriptTests.TheScriptIsPlainTextWithWindowsLineEndings [4 ms]
 SCENARIO calibration screen 2: clip B 61-73, 13 frames, a face in 13
 SCENARIO calibration: grade=Excellent accuracy=1.000 features=head
 SCENARIO (frame path) look at screen 1 and stay: expect=1 jumps=[1@0.3s] end=1 PASS
@@ -43,15 +30,15 @@ SCENARIO (frame path) turn to screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
 SCENARIO (frame path) turn back to screen 1: expect=1 jumps=[1@0.9s] end=1 PASS
 SCENARIO (frame path) look down at a phone: nothing may move: expect=stay jumps=[] end=1 PASS
 SCENARIO (frame path) up from the phone to screen 2: expect=2 jumps=[2@0.7s] end=2 PASS
-SCENARIO (frame path) to screen 1 again: expect=1 jumps=[1@0.4s] end=1 PASS
+SCENARIO (frame path) to screen 1 again: expect=1 jumps=[1@0.6s] end=1 PASS
 SCENARIO (frame path) one-frame glance at screen 2: nothing may move: expect=stay jumps=[] end=1 PASS
 SCENARIO (frame path) still on screen 1: expect=stay jumps=[] end=1 PASS
 SCENARIO (frame path) straight at the camera, between the screens (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO (frame path) a smaller turn to the left than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO (frame path) a smaller turn to the right than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
-SCENARIO (frame path) finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
-SCENARIO (frame path) frames analysed=233 answered without analysis=66
-  Passed LookLeap.ScenarioTests.ScenarioTests.TheFootageDrivesTheEngineThroughTheAppsFramePath [5 s]
+SCENARIO (frame path) finish on screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
+SCENARIO (frame path) frames analysed=236 answered without analysis=63
+  Passed LookLeap.ScenarioTests.ScenarioTests.TheFootageDrivesTheEngineThroughTheAppsFramePath [3 s]
   Standard Output Messages:
  SCENARIO calibration screen 1: clip A 11-47, 37 frames, a face in 37
  SCENARIO calibration screen 2: clip B 61-73, 13 frames, a face in 13
@@ -61,35 +48,35 @@ SCENARIO (frame path) frames analysed=233 answered without analysis=66
  SCENARIO (frame path) turn back to screen 1: expect=1 jumps=[1@0.9s] end=1 PASS
  SCENARIO (frame path) look down at a phone: nothing may move: expect=stay jumps=[] end=1 PASS
  SCENARIO (frame path) up from the phone to screen 2: expect=2 jumps=[2@0.7s] end=2 PASS
- SCENARIO (frame path) to screen 1 again: expect=1 jumps=[1@0.4s] end=1 PASS
+ SCENARIO (frame path) to screen 1 again: expect=1 jumps=[1@0.6s] end=1 PASS
  SCENARIO (frame path) one-frame glance at screen 2: nothing may move: expect=stay jumps=[] end=1 PASS
  SCENARIO (frame path) still on screen 1: expect=stay jumps=[] end=1 PASS
  SCENARIO (frame path) straight at the camera, between the screens (reported, not judged): expect=any jumps=[] end=1 PASS
  SCENARIO (frame path) a smaller turn to the left than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
  SCENARIO (frame path) a smaller turn to the right than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
- SCENARIO (frame path) finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
- SCENARIO (frame path) frames analysed=233 answered without analysis=66
+ SCENARIO (frame path) finish on screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
+ SCENARIO (frame path) frames analysed=236 answered without analysis=63
 
 
 SCENARIO calibration screen 1: clip A 11-47, 37 frames, a face in 37
 SCENARIO calibration screen 2: clip B 61-73, 13 frames, a face in 13
 SCENARIO calibration: grade=Excellent accuracy=1.000 features=head
-  Passed LookLeap.ScenarioTests.ScenarioTests.Judging [2 ms]
-  Passed LookLeap.ScenarioTests.ScenarioTests.TheScriptIsReadAsWritten [11 ms]
-  Passed LookLeap.ScenarioTests.ScenarioTests.ASplitLayoutIsTwoHalvesSideBySide [5 ms]
 SCENARIO look at screen 1 and stay: expect=1 jumps=[1@0.2s] end=1 PASS
+  Passed LookLeap.ScenarioTests.ScenarioTests.Judging [2 ms]
+  Passed LookLeap.ScenarioTests.ScenarioTests.TheScriptIsReadAsWritten [10 ms]
+  Passed LookLeap.ScenarioTests.ScenarioTests.ASplitLayoutIsTwoHalvesSideBySide [4 ms]
 SCENARIO turn to screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
 SCENARIO turn back to screen 1: expect=1 jumps=[1@0.8s] end=1 PASS
 SCENARIO look down at a phone: nothing may move: expect=stay jumps=[] end=1 PASS
 SCENARIO up from the phone to screen 2: expect=2 jumps=[2@0.7s] end=2 PASS
-SCENARIO to screen 1 again: expect=1 jumps=[1@0.4s] end=1 PASS
+SCENARIO to screen 1 again: expect=1 jumps=[1@0.6s] end=1 PASS
 SCENARIO one-frame glance at screen 2: nothing may move: expect=stay jumps=[] end=1 PASS
 SCENARIO still on screen 1: expect=stay jumps=[] end=1 PASS
 SCENARIO straight at the camera, between the screens (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO a smaller turn to the left than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO a smaller turn to the right than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
-SCENARIO finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
-  Passed LookLeap.ScenarioTests.ScenarioTests.TheFootageDrivesTheEngineThroughTheScenario [4 s]
+SCENARIO finish on screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
+  Passed LookLeap.ScenarioTests.ScenarioTests.TheFootageDrivesTheEngineThroughTheScenario [3 s]
   Standard Output Messages:
  SCENARIO calibration screen 1: clip A 11-47, 37 frames, a face in 37
  SCENARIO calibration screen 2: clip B 61-73, 13 frames, a face in 13
@@ -99,22 +86,55 @@ SCENARIO finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
  SCENARIO turn back to screen 1: expect=1 jumps=[1@0.8s] end=1 PASS
  SCENARIO look down at a phone: nothing may move: expect=stay jumps=[] end=1 PASS
  SCENARIO up from the phone to screen 2: expect=2 jumps=[2@0.7s] end=2 PASS
- SCENARIO to screen 1 again: expect=1 jumps=[1@0.4s] end=1 PASS
+ SCENARIO to screen 1 again: expect=1 jumps=[1@0.6s] end=1 PASS
  SCENARIO one-frame glance at screen 2: nothing may move: expect=stay jumps=[] end=1 PASS
  SCENARIO still on screen 1: expect=stay jumps=[] end=1 PASS
  SCENARIO straight at the camera, between the screens (reported, not judged): expect=any jumps=[] end=1 PASS
  SCENARIO a smaller turn to the left than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
  SCENARIO a smaller turn to the right than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
- SCENARIO finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
+ SCENARIO finish on screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
 
 
-[xUnit.net 00:00:13.26]   Finished:    LookLeap.Scenario.Tests
-  Passed LookLeap.ScenarioTests.ScenarioTests.RepeatLastGoesRoundTheLastSixFrames [4 ms]
+  Passed LookLeap.ScenarioTests.ScenarioTests.RepeatLastGoesRoundTheLastSixFrames [3 ms]
   Passed LookLeap.ScenarioTests.ScenarioTests.SharesCoverEverythingOnce [2 ms]
   Passed LookLeap.ScenarioTests.ScenarioTests.AScriptWithMistakesIsRefused [1 ms]
+  Passed LookLeap.ScenarioTests.SwapScriptTests.TheScriptDoesItsFourJobsInOrder [< 1 ms]
+  Passed LookLeap.ScenarioTests.SwapScriptTests.FoldersAreHandedOverQuotedAndOddNamesAreRefused [< 1 ms]
+  Passed LookLeap.ScenarioTests.SwapScriptTests.TheScriptIsPlainTextWithWindowsLineEndings [2 ms]
+  Passed LookLeap.ScenarioTests.SharedEyeTests.APageDownIsANegativeWheelMovement [< 1 ms]
+  Passed LookLeap.ScenarioTests.SharedEyeTests.WhileScrollingAKeyOrAMovedCursorIsSeen [< 1 ms]
+  Passed LookLeap.ScenarioTests.SharedEyeTests.FractionsAddUpToWholeLines [< 1 ms]
+  Passed LookLeap.ScenarioTests.SharedEyeTests.TheAppsOwnWheelEventsDoNotCountAsTheHand [< 1 ms]
+  Passed LookLeap.ScenarioTests.SharedEyeTests.ThePillStaysOnTheDisplay [3 ms]
+  Passed LookLeap.ScenarioTests.SharedEyeTests.TheWordsFollowTheState [< 1 ms]
+  Passed LookLeap.ScenarioTests.SharedEyeTests.AWindowKeepsItsPlaceAndShrinksOnlyWhenItMust [< 1 ms]
+  Passed LookLeap.ScenarioTests.SharedEyeTests.WithOnlyOwnEventsSeenThereWasNoInput [< 1 ms]
+  Passed LookLeap.ScenarioTests.CameraConsentTests.AnAnswerForThisVeryProgramCounts [4 ms]
+  Passed LookLeap.ScenarioTests.CameraConsentTests.TheSwitchesAreReadAsWindowsStoresThem [< 1 ms]
+  Passed LookLeap.ScenarioTests.CameraConsentTests.AnOrganisationsPolicyIsToldApartFromTheUsersOwnSwitch [< 1 ms]
+EYES look at screen 1 and stay: jumps=[1] end=1
+EYES turn to screen 2: jumps=[2] end=2
+EYES double blink: scroll mode started at frame 122, 1 sessions
+EYES looking down: 76 lines, still scrolling=True
+  Passed LookLeap.ScenarioTests.EyeJourneyTests.TheEyeFeaturesWorkOnTheFootage [7 s]
+  Standard Output Messages:
+ EYES look at screen 1 and stay: jumps=[1] end=1
+ EYES turn to screen 2: jumps=[2] end=2
+ EYES double blink: scroll mode started at frame 122, 1 sessions
+ EYES looking down: 76 lines, still scrolling=True
+
+
+[xUnit.net 00:00:15.98]   Finished:    LookLeap.Scenario.Tests
+  Passed LookLeap.ScenarioTests.FramePathTests.ReuseOfTheLastAnswerOnlyWhileResting [< 1 ms]
+  Passed LookLeap.ScenarioTests.FramePathTests.ScalingAveragesAndKeepsAFlatColourFlat [87 ms]
+  Passed LookLeap.ScenarioTests.FramePathTests.ALargeFrameIsScaledDownAndStillShowsTheFace [193 ms]
+  Passed LookLeap.ScenarioTests.FramePathTests.TheSameSceneIsNotAnalysedTwiceAndEarlyFramesAreDropped [102 ms]
+  Passed LookLeap.ScenarioTests.FramePathTests.SlowAnalysisMeansFewerFramesNotMoreProcessor [< 1 ms]
+  Passed LookLeap.ScenarioTests.DeveloperSwitchTests.SwitchesAreReadFromTheCommandLine [1 ms]
+  Passed LookLeap.ScenarioTests.DeveloperSwitchTests.AWrongCommandLineIsNamed [< 1 ms]
 Results File: D:\a\lookleap-windows\lookleap-windows\ci-results\test-results\LookLeap.Scenario.Tests.trx
 
 Test Run Successful.
-Total tests: 30
-     Passed: 30
- Total time: 15.8939 Seconds
+Total tests: 39
+     Passed: 39
+ Total time: 16.5063 Seconds

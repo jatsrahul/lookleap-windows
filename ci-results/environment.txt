@@ -1,10 +1,10 @@
-run: 48665129441  commit: 285c9f5a7edf1af3f13019eeaebf35aac8da71c9  trigger: 3
-machine: win25-vs2026 20261207.335.1
+run: 52512505616  commit: 9aa706c5aebbce5606b21c374b02677df512ea29  trigger: 4
+machine: win25-vs2026 20261213.340.1
 windows: Microsoft Windows NT 10.0.26100.0
-powershell: 7.6.10
-app version (VERSION file): 0.2.0
+powershell: 7.6.11
+app version (VERSION file): 0.3.0
 --- dotnet
-11.0.100
+11.0.101
 8.0.134 [C:\Program Files\dotnet\sdk]
 8.0.206 [C:\Program Files\dotnet\sdk]
 8.0.319 [C:\Program Files\dotnet\sdk]
@@ -12,12 +12,11 @@ app version (VERSION file): 0.2.0
 9.0.124 [C:\Program Files\dotnet\sdk]
 9.0.205 [C:\Program Files\dotnet\sdk]
 9.0.321 [C:\Program Files\dotnet\sdk]
-10.0.115 [C:\Program Files\dotnet\sdk]
+10.0.116 [C:\Program Files\dotnet\sdk]
 10.0.204 [C:\Program Files\dotnet\sdk]
 10.0.303 [C:\Program Files\dotnet\sdk]
-10.0.404 [C:\Program Files\dotnet\sdk]
 10.0.405 [C:\Program Files\dotnet\sdk]
-11.0.100 [C:\Program Files\dotnet\sdk]
+11.0.101 [C:\Program Files\dotnet\sdk]
 --- displays
 \\.\DISPLAY1: 1024x768 at 0,0 primary=True
 --- Inno Setup

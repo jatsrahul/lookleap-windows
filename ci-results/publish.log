@@ -1,9 +1,9 @@
   Determining projects to restore...
-  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.App\LookLeap.App.csproj (in 9.58 sec).
+  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.App\LookLeap.App.csproj (in 7.62 sec).
   2 of 3 projects are up-to-date for restore.
-  LookLeap.Vision -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\bin\Release\net10.0\LookLeap.Vision.dll
   LookLeap.Core -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Core\bin\Release\net10.0\LookLeap.Core.dll
+  LookLeap.Vision -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\bin\Release\net10.0\LookLeap.Vision.dll
   LookLeap.App -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.App\bin\Release\net10.0-windows10.0.19041.0\win-x64\LookLeap.dll
   LookLeap.App -> D:\a\lookleap-windows\lookleap-windows\publish\win-x64\
- 151,314,502 bytes  LookLeap.exe
-product: LookLeap  product version: 0.2.0  file version: 0.2.0.0
+ 151,408,710 bytes  LookLeap.exe
+product: LookLeap  product version: 0.3.0  file version: 0.3.0.0
