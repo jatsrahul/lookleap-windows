@@ -33,6 +33,7 @@ public static class LookLeapJson
     public static string Encode(GazeModel model) => Text(writer => Write(writer, model));
     public static string Encode(TargetStats stats) => Text(writer => Write(writer, stats));
     public static string Encode(JumpStats stats) => Text(writer => Write(writer, stats));
+    public static string Encode(AssistStats stats) => Text(writer => Write(writer, stats));
 
     // Reading. Except for the settings and the stored state, these throw when
     // the text is not what Encode writes.
@@ -45,6 +46,7 @@ public static class LookLeapJson
     public static GazeModel DecodeGazeModel(string json) => Parse(json, ReadModel);
     public static TargetStats DecodeTargetStats(string json) => Parse(json, ReadTargetStats);
     public static JumpStats DecodeJumpStats(string json) => Parse(json, ReadJumpStats);
+    public static AssistStats DecodeAssistStats(string json) => Parse(json, ReadAssistStats);
 
     private static string Text(Action<Utf8JsonWriter> write)
     {
@@ -137,10 +139,12 @@ public static class LookLeapJson
     private static void Write(Utf8JsonWriter writer, LookLeapSettings settings)
     {
         writer.WriteStartObject();
+        writer.WriteBoolean("blinkScroll", settings.BlinkScroll);
         if (settings.CameraID is not null) writer.WriteString("cameraID", settings.CameraID);
         writer.WriteBoolean("checkForUpdates", settings.CheckForUpdates);
         writer.WriteBoolean("enabled", settings.Enabled);
         writer.WriteBoolean("focusWindowAfterJump", settings.FocusWindowAfterJump);
+        writer.WriteBoolean("followInside", settings.FollowInside);
         writer.WriteBoolean("hotkeyEnabled", settings.HotkeyEnabled);
         writer.WriteBoolean("ignoreLookingAway", settings.IgnoreLookingAway);
         writer.WriteString("jumpTarget", Name(settings.JumpTarget));
@@ -148,8 +152,10 @@ public static class LookLeapJson
         writer.WriteNumber("mouseGrace", settings.MouseGrace);
         writer.WriteBoolean("pauseOnBattery", settings.PauseOnBattery);
         writer.WriteString("responsiveness", Name(settings.Responsiveness));
+        writer.WriteBoolean("sendWindowHotkey", settings.SendWindowHotkey);
         writer.WriteString("sensitivity", Name(settings.Sensitivity));
         writer.WriteBoolean("showJumpHighlight", settings.ShowJumpHighlight);
+        writer.WriteBoolean("warpOnTouch", settings.WarpOnTouch);
         writer.WriteEndObject();
     }
 
@@ -187,6 +193,12 @@ public static class LookLeapJson
             PauseOnBattery = Flag("pauseOnBattery", d.PauseOnBattery),
             CheckForUpdates = Flag("checkForUpdates", d.CheckForUpdates),
             LearnFromMouse = Flag("learnFromMouse", d.LearnFromMouse),
+            // Settings saved before these switches existed do not have the keys:
+            // every one of them is then off.
+            WarpOnTouch = Flag("warpOnTouch", d.WarpOnTouch),
+            FollowInside = Flag("followInside", d.FollowInside),
+            BlinkScroll = Flag("blinkScroll", d.BlinkScroll),
+            SendWindowHotkey = Flag("sendWindowHotkey", d.SendWindowHotkey),
         };
     }
 
@@ -201,6 +213,7 @@ public static class LookLeapJson
             "createdAt",
             profile.CreatedAt.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture));
         writer.WriteString("layoutSignature", profile.LayoutSignature);
+        if (profile.LearnedShift is { } shift) Write(writer, "learnedShift", shift);
         writer.WritePropertyName("model");
         Write(writer, profile.Model);
         writer.WritePropertyName("quality");
@@ -223,6 +236,9 @@ public static class LookLeapJson
             ReadModel(json.GetProperty("model")), ReadQuality(json.GetProperty("quality")))
         {
             Version = Whole(json, "version"),
+            LearnedShift = json.TryGetProperty("learnedShift", out var shift) && shift.ValueKind != JsonValueKind.Null
+                ? NumberList(shift)
+                : null,
         };
     }
 
@@ -348,6 +364,23 @@ public static class LookLeapJson
         Require(json, JsonValueKind.Object);
         return new JumpStats(
             Whole(json, "jumps"), Whole(json, "undone"), Whole(json, "confirmed"), Whole(json, "manualCrossings"));
+    }
+
+    private static void Write(Utf8JsonWriter writer, AssistStats stats)
+    {
+        writer.WriteStartObject();
+        writer.WriteNumber("follows", stats.Follows);
+        writer.WriteNumber("gazeLandings", stats.GazeLandings);
+        writer.WriteNumber("scrollSessions", stats.ScrollSessions);
+        writer.WriteNumber("warps", stats.Warps);
+        writer.WriteEndObject();
+    }
+
+    private static AssistStats ReadAssistStats(JsonElement json)
+    {
+        Require(json, JsonValueKind.Object);
+        return new AssistStats(
+            Whole(json, "gazeLandings"), Whole(json, "warps"), Whole(json, "scrollSessions"), Whole(json, "follows"));
     }
 
     // Small pieces

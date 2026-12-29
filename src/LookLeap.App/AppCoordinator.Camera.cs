@@ -24,15 +24,15 @@ internal sealed partial class AppCoordinator
         var inputs = new PowerInputs(
             Enabled: Settings.Enabled,
             ScreenCount: _layout.Screens.Count,
-            Calibrated: _engine.Profile is not null,
+            Calibrated: _assistant.Engine.Profile is not null,
             SessionActive: _pause == SessionPause.None,
             NeedsLiveVideo: _calibration is not null || IsPreviewOpen,
             OnBattery: !replaying && PowerMonitor.OnBattery,
             PauseOnBattery: Settings.PauseOnBattery,
             SecondsSinceFace: AppInfo.Now - _lastFaceTime,
-            SecondsSinceInput: replaying ? 0 : HandMonitor.SecondsSinceAnyInput());
+            SecondsSinceInput: replaying ? 0 : _hands.SecondsSinceUserInput());
         // Battery saver halves the resting rate.
-        _engine.LowPower = !replaying && PowerMonitor.BatterySaver;
+        _assistant.LowPower = !replaying && PowerMonitor.BatterySaver;
 
         var demand = PowerPolicy.Decide(inputs);
         if (!demand.IsOn)
@@ -40,6 +40,8 @@ internal sealed partial class AppCoordinator
             _cameraOff = demand.OffReason;
             if (_camera.IsRunning) StopCamera();
             _lastOutput = null;
+            // Nothing is being watched, so nothing scrolls.
+            StopScrolling();
         }
         else
         {
@@ -112,16 +114,17 @@ internal sealed partial class AppCoordinator
         // A fresh minute before "nobody there" can switch it off again.
         _lastFaceTime = AppInfo.Now;
         _lastReadingTime = AppInfo.Now;
-        _engine.Reset();
+        _assistant.Reset();
         _camera.SetStillFrameReuse(false);
         _camera.SetAnalysisInterval(
-            _calibration is not null ? LookLeapEngine.ActiveInterval : _engine.IdleInterval,
+            _calibration is not null ? LookLeapEngine.ActiveInterval : _assistant.Engine.IdleInterval,
             urgent: _calibration is not null);
         _camera.SetPreviewWanted(IsPreviewOpen);
     }
 
     private void StopCamera()
     {
+        StopScrolling();
         _camera.Stop();
         _replay?.Stop();
     }
@@ -150,6 +153,7 @@ internal sealed partial class AppCoordinator
 
         if (_calibration is { } calibration)
         {
+            StopScrolling();
             calibration.Handle(sample);
             _camera.SetStillFrameReuse(false);
             _camera.SetAnalysisInterval(LookLeapEngine.ActiveInterval, urgent: true);
@@ -159,6 +163,7 @@ internal sealed partial class AppCoordinator
         if (!Settings.Enabled)
         {
             // Only the live preview is open.
+            StopScrolling();
             _camera.SetStillFrameReuse(false);
             _camera.SetAnalysisInterval(1.0 / 10.0);
             UpdatePreview(time);
@@ -172,27 +177,15 @@ internal sealed partial class AppCoordinator
         }
 
         // What the hands are doing: read off the cursor's own position, so
-        // that a jump LookLeap made itself never counts as the user's hand.
-        var activity = _hands.Sample(time, cursor);
-        var output = _engine.Step(sample, time, new EngineContext(_layout, cursor, activity));
+        // that a jump LookLeap made itself never counts as the user's hand,
+        // nor does its own scrolling.
+        var activity = _hands.Sample(time, cursor, _scrolling);
+        var output = _assistant.Step(sample, time, new EngineContext(_layout, cursor, activity));
+        var engine = output.Engine;
         var refusedBefore = CursorRefused;
-        if (output.Jump is { } jump)
-        {
-            var move = CursorController.Warp(jump.Point);
-            if (move.Landed is { } landed) _hands.NoteOwnMove(landed);
-            if (move.Accepted)
-            {
-                _cursorRefusedAt = double.NegativeInfinity;
-                JumpCount++;
-                if (Settings.ShowJumpHighlight) _ring.Flash(move.Landed ?? jump.Point);
-            }
-            else
-            {
-                _cursorRefusedAt = AppInfo.Now;
-            }
-            _autotest?.NoteJump(jump.ScreenID, jump.Point);
-        }
-        if (output.LearnedProfile is { } learned)
+        var scrollingBefore = _scrolling;
+        Apply(output);
+        if (engine.LearnedProfile is { } learned)
         {
             // The engine has refined the calibration from the user's own use
             // of the mouse. Keep it where the next start will find it; it is
@@ -201,14 +194,24 @@ internal sealed partial class AppCoordinator
             _unsavedLearning = true;
             SaveLearningIfDue();
         }
-        _camera.SetAnalysisInterval(output.NextInterval, urgent: output.PendingScreen is not null);
+        // While blinks have to be seen, every picture counts: every one the
+        // camera delivers is analysed, and analysis may take the larger share
+        // of the processor that a look being confirmed gets.
+        var watching = !output.AllowStillFrameReuse;
+        _camera.SetAnalysisInterval(
+            watching ? Math.Min(output.NextInterval, AnalysisPacing.ShortestInterval) : output.NextInterval,
+            urgent: engine.PendingScreen is not null || watching);
         // While the user rests on the cursor's own display (or is away), a
-        // frame in which nothing moved does not need analysing again.
-        _camera.SetStillFrameReuse(RestingRule.IsResting(output, time - _lastFaceTime) && !IsPreviewOpen);
-        var statusChanged = output.Status != _lastOutput?.Status;
+        // frame in which nothing moved does not need analysing again. Not so
+        // while blinks are watched: two frames may differ in nothing but the
+        // eyelids.
+        _camera.SetStillFrameReuse(
+            !watching && RestingRule.IsResting(engine, time - _lastFaceTime) && !IsPreviewOpen);
+        var statusChanged = engine.Status != _lastOutput?.Engine.Status || scrollingBefore != _scrolling;
         _lastOutput = output;
+        _lastOutputTime = AppInfo.Now;
         // A jump changes the totals in the panel's footer.
-        if (statusChanged || output.Jump is not null || refusedBefore != CursorRefused) RefreshUi();
+        if (statusChanged || engine.Jump is not null || refusedBefore != CursorRefused) RefreshUi();
         UpdatePreview(time);
     }
 

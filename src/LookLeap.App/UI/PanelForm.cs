@@ -5,7 +5,7 @@ namespace LookLeap.App;
 /// <summary>
 /// The control panel that opens above the tray when the eye is clicked: a
 /// coloured header that shows the state at a glance, cards for calibration,
-/// camera, speed, edge behaviour, options and permissions, and a footer with
+/// camera, speed, edge behaviour, options, the eye features and permissions, and a footer with
 /// the running totals, the version and the update and exit buttons.
 ///
 /// The panel draws a <see cref="PanelState"/> and nothing else. Every
@@ -61,7 +61,9 @@ internal sealed class PanelForm : ScaledForm
     private readonly TextLabel _edgeCaption = new() { Text = PanelText.EdgeCaption };
 
     private readonly CardPanel _optionsCard = new();
-    private readonly SwitchRow _returnRow;
+    private readonly TextLabel _landingTitle = new() { Text = PanelText.LandingLabel, SingleLine = true };
+    private readonly SegmentedControl _landing = new();
+    private readonly TextLabel _landingCaption = new();
     private readonly SwitchRow _ringRow;
     private readonly SwitchRow _awayRow;
     private readonly DisclosureRow _more = new() { Text = "More options" };
@@ -70,6 +72,22 @@ internal sealed class PanelForm : ScaledForm
     private readonly SwitchRow _hotkeyRow;
     private readonly SwitchRow _learnRow;
     private readonly SwitchRow _updatesRow;
+
+    private readonly CardPanel _eyesCard = new();
+    private readonly TextLabel _eyesTitle = new() { Text = PanelText.EyesTitle, SingleLine = true };
+    private readonly PanelButton _allEyesButton = new() { Text = PanelText.AllEyesButton };
+    private readonly TextLabel _heldBack = new() { Text = PanelText.HeldBackLine };
+    private readonly PanelButton _heldBackButton = new() { Text = PanelText.CalibrateButton };
+    private readonly SwitchRow _followRow;
+    private readonly SwitchRow _warpRow;
+    private readonly SwitchRow _scrollRow;
+    private readonly SwitchRow _sendRow;
+    private readonly SwitchRow _focusRow;
+    private readonly TextLabel _followCaption = new() { Text = PanelText.FollowInsideCaption };
+    private readonly TextLabel _warpCaption = new() { Text = PanelText.WarpOnTouchCaption };
+    private readonly TextLabel _scrollCaption = new();
+    private readonly TextLabel _sendCaption = new();
+    private readonly TextLabel _focusCaption = new() { Text = PanelText.FocusWindowCaption };
 
     private readonly CardPanel _permissionsCard = new();
     private readonly TextLabel _permissionsTitle = new() { Text = "Permissions", SingleLine = true };
@@ -104,8 +122,16 @@ internal sealed class PanelForm : ScaledForm
         KeyPreview = true;
         DoubleBuffered = true;
 
-        _returnRow = NewRow("Return to where the cursor was",
-            on => _app.UpdateSettings(s => s with { JumpTarget = on ? JumpTarget.LastPosition : JumpTarget.Center }));
+        _followRow = NewRow(PanelText.FollowInsideTitle,
+            on => _app.UpdateSettings(s => s with { FollowInside = on }));
+        _warpRow = NewRow(PanelText.WarpOnTouchTitle,
+            on => _app.UpdateSettings(s => s with { WarpOnTouch = on }));
+        _scrollRow = NewRow(PanelText.BlinkScrollTitle,
+            on => _app.UpdateSettings(s => s with { BlinkScroll = on }));
+        _sendRow = NewRow(PanelText.SendWindowTitle,
+            on => _app.UpdateSettings(s => s with { SendWindowHotkey = on }));
+        _focusRow = NewRow(PanelText.FocusWindowTitle,
+            on => _app.UpdateSettings(s => s with { FocusWindowAfterJump = on }));
         _ringRow = NewRow("Show a ring where the cursor lands",
             on => _app.UpdateSettings(s => s with { ShowJumpHighlight = on }));
         _awayRow = NewRow("Ignore looks away from the screens",
@@ -150,8 +176,14 @@ internal sealed class PanelForm : ScaledForm
     /// <summary>The choices of the two segmented controls, in the order they are shown.</summary>
     private static readonly Responsiveness[] Speeds = Enum.GetValues<Responsiveness>();
     private static readonly Sensitivity[] Edges = Enum.GetValues<Sensitivity>();
+    private static readonly JumpTarget[] Landings = [JumpTarget.LastPosition, JumpTarget.Center, JumpTarget.Gaze];
 
-    private IEnumerable<SwitchRow> MainRows => [_returnRow, _ringRow, _awayRow];
+    private IEnumerable<SwitchRow> MainRows => [_ringRow, _awayRow];
+    private IEnumerable<(SwitchRow Row, TextLabel Caption)> EyeRows =>
+    [
+        (_followRow, _followCaption), (_warpRow, _warpCaption), (_scrollRow, _scrollCaption),
+        (_sendRow, _sendCaption), (_focusRow, _focusCaption),
+    ];
     private IEnumerable<SwitchRow> MoreRows => [_batteryRow, _startupRow, _hotkeyRow, _learnRow, _updatesRow];
 
     // Putting the pieces together
@@ -163,18 +195,23 @@ internal sealed class PanelForm : ScaledForm
         _edge.Items = Edges.Select(value => value.Title()).ToArray();
         _edge.AccessibleName = "Near the screen edge";
         _cameraList.AccessibleName = "Camera";
+        _landing.Items = Landings.Select(PanelText.TitleOf).ToArray();
+        _landing.AccessibleName = PanelText.LandingLabel;
 
         _calibrationCard.Controls.AddRange([_calibrationDot, _calibrationText, _calibrateButton]);
         _cameraCard.Controls.AddRange([_cameraTitle, _previewButton, _cameraList]);
         _speedCard.Controls.AddRange([_speedTitle, _speed, _speedCaption]);
         _edgeCard.Controls.AddRange([_edgeTitle, _edge, _edgeCaption]);
+        _optionsCard.Controls.AddRange([_landingTitle, _landing, _landingCaption]);
         foreach (var row in MainRows) _optionsCard.Controls.AddRange([row.Label, row.Toggle]);
         _optionsCard.Controls.Add(_more);
         foreach (var row in MoreRows) _optionsCard.Controls.AddRange([row.Label, row.Toggle]);
+        _eyesCard.Controls.AddRange([_eyesTitle, _allEyesButton, _heldBack, _heldBackButton]);
+        foreach (var (row, caption) in EyeRows) _eyesCard.Controls.AddRange([row.Label, row.Toggle, caption]);
         _permissionsCard.Controls.AddRange([_permissionsTitle, _cameraDot, _cameraName, _cameraState, _cameraSettings]);
 
         _content.Controls.AddRange(
-            [_calibrationCard, _cameraCard, _speedCard, _edgeCard, _optionsCard, _permissionsCard]);
+            [_calibrationCard, _cameraCard, _speedCard, _edgeCard, _optionsCard, _eyesCard, _permissionsCard]);
         _scroll.Controls.Add(_content);
         _footer.Controls.AddRange([_stats, _version, _updateLine, _updateButton, _exitButton]);
         // A thin line between the cards and the footer.
@@ -190,6 +227,9 @@ internal sealed class PanelForm : ScaledForm
     {
         _header.Toggled += on => _app.SetEnabled(on);
         _calibrateButton.Click += (_, _) => _app.StartCalibration();
+        _heldBackButton.Click += (_, _) => _app.StartCalibration();
+        _allEyesButton.Click += (_, _) => _app.TurnOnAllEyeFeatures();
+        _landing.Picked += index => _app.UpdateSettings(s => s with { JumpTarget = Landings[index] });
         _previewButton.Click += (_, _) => _app.ShowPreview();
         _cameraList.SelectionChangeCommitted += (_, _) =>
         {
@@ -223,7 +263,7 @@ internal sealed class PanelForm : ScaledForm
         _content.BackColor = Colours.Window;
         _footer.BackColor = Colours.Window;
         _header.Palette = Colours;
-        foreach (var card in new[] { _calibrationCard, _cameraCard, _speedCard, _edgeCard, _optionsCard, _permissionsCard })
+        foreach (var card in new[] { _calibrationCard, _cameraCard, _speedCard, _edgeCard, _optionsCard, _eyesCard, _permissionsCard })
         {
             card.Palette = Colours;
             card.Surround = Colours.Window;
@@ -242,10 +282,12 @@ internal sealed class PanelForm : ScaledForm
                 }
             }
         }
-        foreach (var title in new[] { _cameraTitle, _speedTitle, _edgeTitle, _permissionsTitle, _speedCaption, _edgeCaption, _cameraState })
+        foreach (var title in new[] { _cameraTitle, _speedTitle, _edgeTitle, _permissionsTitle, _speedCaption, _edgeCaption, _cameraState,
+                     _eyesTitle, _landingCaption, _followCaption, _warpCaption, _scrollCaption, _sendCaption, _focusCaption })
         {
             title.Colour = Colours.SecondaryText;
         }
+        _heldBack.Colour = Palette.Amber;
         foreach (var label in new[] { _stats, _version, _updateLine }) label.Colour = Colours.SecondaryText;
         foreach (Control child in _footer.Controls) child.BackColor = Colours.Window;
         _updateButton.Palette = Colours;
@@ -283,7 +325,15 @@ internal sealed class PanelForm : ScaledForm
             _speedCaption.Text = state.SpeedCaption;
             _edge.SelectedIndex = IndexOf(Edges, state.Sensitivity);
 
-            Set(_returnRow, state.ReturnToLastPosition, first);
+            _landing.SelectedIndex = IndexOf(Landings, state.Landing);
+            _landingCaption.Text = state.LandingCaption;
+            Set(_followRow, state.FollowInside, first);
+            Set(_warpRow, state.WarpOnTouch, first);
+            Set(_scrollRow, state.BlinkScroll, first);
+            Set(_sendRow, state.SendWindow, first);
+            Set(_focusRow, state.FocusWindow, first);
+            _scrollCaption.Text = state.ScrollCaption;
+            _sendCaption.Text = state.SendWindowCaption;
             Set(_ringRow, state.ShowRing, first);
             Set(_awayRow, state.IgnoreLookingAway, first);
             Set(_batteryRow, state.PauseOnBattery, first);
@@ -469,6 +519,19 @@ internal sealed class PanelForm : ScaledForm
         _more.Font = f.Body;
         _permissionsTitle.Font = f.CardTitle;
         _cameraName.Font = f.Body;
+        _landingTitle.Font = f.Body;
+        _landing.Font = f.Caption;
+        _landing.SelectedFont = f.CardTitle;
+        _landingCaption.Font = f.Caption;
+        _eyesTitle.Font = f.CardTitle;
+        _allEyesButton.Font = f.Caption;
+        _heldBack.Font = f.CardTitle;
+        _heldBackButton.Font = f.Caption;
+        foreach (var (row, caption) in EyeRows)
+        {
+            row.Label.Font = f.Body;
+            caption.Font = f.Caption;
+        }
         _cameraState.Font = f.Caption;
         _cameraSettings.Font = f.Caption;
         _stats.Font = f.Caption;
@@ -520,9 +583,16 @@ internal sealed class PanelForm : ScaledForm
         y = LayoutChoiceCard(_speedCard, _speedTitle, _speed, _speedCaption, pad, y, cardWidth, titleHeight) + gap;
         y = LayoutChoiceCard(_edgeCard, _edgeTitle, _edge, _edgeCaption, pad, y, cardWidth, titleHeight) + gap;
 
-        // e. Options: three switches, then "More options" with five more.
+        // e. Options: where the cursor lands, two switches, then "More options" with five more.
         {
             var rowY = inner;
+            _landingTitle.Bounds = new Rectangle(inner, rowY, innerWidth, lineHeight);
+            _landing.CornerRadius = s.F(7);
+            _landing.Bounds = new Rectangle(inner, _landingTitle.Bottom + s.Px(6), innerWidth, s.Px(30));
+            _landingCaption.Bounds = new Rectangle(
+                inner, _landing.Bottom + s.Px(6), innerWidth,
+                Painter.WrappedHeight(_landingCaption.Text, Fonts.Caption, innerWidth));
+            rowY = _landingCaption.Bottom + s.Px(10);
             foreach (var row in MainRows) rowY = LayoutRow(row, rowY, inner, innerWidth, lineHeight, visible: true) + s.Px(10);
             _more.Bounds = new Rectangle(inner, rowY, innerWidth, s.Px(24));
             rowY += s.Px(24);
@@ -534,7 +604,38 @@ internal sealed class PanelForm : ScaledForm
             y = PlaceCard(_optionsCard, pad, y, cardWidth, rowY + inner) + gap;
         }
 
-        // f. Permissions: on Windows only the camera, and the way to its Settings page.
+        // f. The eye features: title and "all on", the amber line, then each switch with what it does.
+        {
+            var buttonHeight = s.Px(24);
+            var allWidth = _allEyesButton.FittingWidth(s.Px(10));
+            var allOn = _state.AllEyesOn;
+            _allEyesButton.Visible = !allOn;
+            _eyesTitle.Bounds = new Rectangle(inner, inner, innerWidth - (allOn ? 0 : allWidth + small), buttonHeight);
+            _allEyesButton.Bounds = new Rectangle(inner + innerWidth - allWidth, inner, allWidth, buttonHeight);
+            var rowY = inner + buttonHeight + small;
+            _heldBack.Visible = _state.HeldBack;
+            _heldBackButton.Visible = _state.HeldBack;
+            if (_state.HeldBack)
+            {
+                var buttonWidth = _heldBackButton.FittingWidth(s.Px(10));
+                var textWidth = innerWidth - buttonWidth - small;
+                var height = Math.Max(Painter.WrappedHeight(_heldBack.Text, Fonts.CardTitle, textWidth), buttonHeight);
+                _heldBack.Bounds = new Rectangle(inner, rowY, textWidth, height);
+                _heldBackButton.Bounds = new Rectangle(
+                    inner + innerWidth - buttonWidth, rowY + (height - buttonHeight) / 2, buttonWidth, buttonHeight);
+                rowY += height + s.Px(10);
+            }
+            foreach (var (row, caption) in EyeRows)
+            {
+                rowY = LayoutRow(row, rowY, inner, innerWidth, lineHeight, visible: true) + s.Px(2);
+                var height = Painter.WrappedHeight(caption.Text, Fonts.Caption, innerWidth);
+                caption.Bounds = new Rectangle(inner, rowY, innerWidth, height);
+                rowY += height + s.Px(10);
+            }
+            y = PlaceCard(_eyesCard, pad, y, cardWidth, rowY - s.Px(10) + inner) + gap;
+        }
+
+        // g. Permissions: on Windows only the camera, and the way to its Settings page.
         {
             var dot = s.Px(9);
             var rowHeight = Math.Max(lineHeight, s.Px(20));

@@ -40,7 +40,7 @@ internal sealed partial class AppCoordinator
                 Save();
             }
             RefreshProfile();
-            _engine.Reset();
+            _assistant.Reset();
             Reconsider();
         };
         _calibration = controller;
@@ -153,7 +153,7 @@ internal sealed partial class AppCoordinator
             "Look at another display and your cursor is already there.\n\n"
             + "LookLeap lives in the tray next to the clock (the eye icon). It watches through your camera, "
             + "entirely on this PC: no picture is saved or sent anywhere.\n\n"
-            + "First it needs about ten seconds per display to learn where your screens are.",
+            + "First it needs about twenty seconds per display to learn where your screens are.",
             twoDisplays ? "Calibrate Now" : "OK", twoDisplays ? "Later" : null);
         if (calibrate && twoDisplays) StartCalibration();
     }
@@ -231,4 +231,6 @@ internal sealed partial class AppCoordinator
     internal int AnalysedFrames => _camera.FrameCounts.Analysed;
     internal double AnalysisMilliseconds => _camera.AnalysisMilliseconds;
     internal bool IsCameraRunning => _camera.IsRunning;
+    internal Pill ScrollPill => _scrollPill;
+    internal bool IsScrolling => _scrolling;
 }

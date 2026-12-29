@@ -35,8 +35,10 @@ internal sealed partial class AppCoordinator
             }
             if (ResolvedCameraID is null) return "No camera found";
             if (_cameraError is { } error) return error;
+            if (EyesHeldBack) return PanelText.HeldBack;
             if (CursorRefused) return "Paused: Windows did not allow the cursor to be moved here";
-            return _lastOutput?.Status switch
+            if (_scrolling) return PanelText.ScrollingStatus;
+            return _lastOutput?.Engine.Status switch
             {
                 TrackingStatus.Tracking => "Following your eyes",
                 TrackingStatus.NoFace => "Looking for your face…",
@@ -57,7 +59,7 @@ internal sealed partial class AppCoordinator
             if (!Settings.Enabled) return Mood.Resting;
             if (CameraPermission != PermissionState.Granted) return Mood.Attention;
             if (_cameraOff is { } reason) return reason == CameraOffReason.NeedsCalibration ? Mood.Attention : Mood.Resting;
-            if (ResolvedCameraID is null || _cameraError is not null) return Mood.Attention;
+            if (ResolvedCameraID is null || _cameraError is not null || EyesHeldBack) return Mood.Attention;
             if (CursorRefused) return Mood.Resting;
             return Mood.Following;
         }
@@ -67,7 +69,7 @@ internal sealed partial class AppCoordinator
     public PanelState CurrentPanelState()
     {
         var settings = Settings;
-        var profile = _engine.Profile;
+        var profile = _assistant.Engine.Profile;
 
         var devices = _camera.Catalog.Devices;
         var active = ResolvedCameraID;
@@ -88,7 +90,7 @@ internal sealed partial class AppCoordinator
             cameras.Add(new PanelCamera(chosen, "Chosen camera (not connected)"));
         }
 
-        var stats = _engine.Stats;
+        var stats = _assistant.Stats;
         var (updateLine, update, busy) = Updater.State switch
         {
             UpdateState.Checking => ("Checking for updates…", null, true),
@@ -114,7 +116,16 @@ internal sealed partial class AppCoordinator
             Responsiveness = settings.Responsiveness,
             SpeedCaption = PanelText.SpeedCaption(settings.Responsiveness),
             Sensitivity = settings.Sensitivity,
-            ReturnToLastPosition = settings.JumpTarget == JumpTarget.LastPosition,
+            Landing = settings.JumpTarget,
+            LandingCaption = PanelText.LandingCaption(settings.JumpTarget),
+            HeldBack = EyesHeldBack,
+            FollowInside = settings.FollowInside,
+            WarpOnTouch = settings.WarpOnTouch,
+            BlinkScroll = settings.BlinkScroll,
+            ScrollCaption = PanelText.ScrollCaption(settings.BlinkScroll && !ScrollHotKeyRegistered),
+            SendWindow = settings.SendWindowHotkey,
+            SendWindowCaption = PanelText.SendWindowCaption(settings.SendWindowHotkey && !SendWindowRegistered),
+            FocusWindow = settings.FocusWindowAfterJump,
             ShowRing = settings.ShowJumpHighlight,
             IgnoreLookingAway = settings.IgnoreLookingAway,
             PauseOnBattery = settings.PauseOnBattery,
@@ -158,14 +169,14 @@ internal sealed partial class AppCoordinator
         {
             lines.Add("Face: not found");
         }
-        if (_lastOutput?.Classification is { } c)
+        if (_lastOutput?.Engine.Classification is { } c)
         {
             var name = _layout.ScreenWithID(c.Best)?.Name ?? c.Best;
             var note = c.Away ? "  AWAY" : c.OnScreen ? "" : "  off-screen";
             lines.Add(string.Create(invariant,
                 $"Looking at: {name}   (distance {c.BestDistance:0.0}, next nearest +{c.Separation:0.0}){note}"));
         }
-        if (_engine.Profile is { } profile)
+        if (_assistant.Engine.Profile is { } profile)
         {
             lines.Add($"Calibration: {PanelText.GradeName(profile.Quality.Grade).ToLowerInvariant()}, "
                 + $"{PanelText.Percent(profile.Quality.Accuracy)}%, using {profile.Model.FeatureSetName}");
@@ -174,9 +185,15 @@ internal sealed partial class AppCoordinator
         {
             lines.Add("Calibration: none for this display setup");
         }
-        var hold = _lastOutput?.Hold is { } reason ? $"  [{char.ToLowerInvariant(reason.ToString()[0])}{reason.ToString()[1..]}]" : "";
+        var hold = _lastOutput?.Engine.Hold is { } reason ? $"  [{char.ToLowerInvariant(reason.ToString()[0])}{reason.ToString()[1..]}]" : "";
         lines.Add($"Status: {StatusLine}{hold}");
         lines.Add($"Jumps since start: {JumpCount}");
+        // What the eye features see: where on the display the look falls,
+        // how open the eyes are and, while its switch is on, scroll mode.
+        var gaze = _lastOutput?.Gaze;
+        lines.Add(PanelText.PreviewGaze(gaze?.U, gaze?.V, gaze?.Steady ?? false));
+        lines.Add(PanelText.PreviewEyes(_lastSample?.EyeOpenness));
+        if (Settings.BlinkScroll) lines.Add(PanelText.PreviewScrollMode(_scrolling));
         preview.ShowLines(lines);
     }
 }

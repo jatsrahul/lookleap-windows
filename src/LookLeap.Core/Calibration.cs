@@ -4,7 +4,7 @@ namespace LookLeap.Core;
 /// <param name="U">Normalised position on that screen: (0, 0) top-left, (1, 1) bottom-right.</param>
 public sealed record CalibrationPoint(string ScreenID, double U, double V);
 
-public static class CalibrationPlan
+public static partial class CalibrationPlan
 {
     /// <summary>
     /// Centre first (the easiest dot to find), then the four corners, inset so
@@ -224,7 +224,7 @@ public sealed class CalibrationQuality : IEquatable<CalibrationQuality>
 }
 
 /// <summary>A saved calibration. It is valid for one display arrangement and one camera.</summary>
-public sealed record CalibrationProfile
+public sealed partial record CalibrationProfile
 {
     public CalibrationProfile(
         string layoutSignature, string cameraID, DateTimeOffset createdAt, GazeModel model, CalibrationQuality quality)
@@ -243,6 +243,29 @@ public sealed record CalibrationProfile
     public DateTimeOffset CreatedAt { get; init; }
     public GazeModel Model { get; init; }
     public CalibrationQuality Quality { get; init; }
+
+    /// <summary>
+    /// What the engine has learned from the mouse since this calibration was
+    /// made (see <see cref="LookLeapEngine"/>): by how much the camera's
+    /// measurements have moved, one value per <see cref="GazeFeature"/>,
+    /// because the user now sits differently. The engine takes it off the
+    /// measurements before it asks the model which display they belong to.
+    /// Null when nothing was learned, which is how every calibration starts,
+    /// and the key is then left out of the file: profiles saved before this
+    /// existed read as null.
+    /// </summary>
+    public IReadOnlyList<double>? LearnedShift { get; init; }
+
+    /// <summary>Two profiles are equal when their values are, the learned shift number for number.</summary>
+    public bool Equals(CalibrationProfile? other) =>
+        other is not null && Version == other.Version && LayoutSignature == other.LayoutSignature
+        && CameraID == other.CameraID && CreatedAt == other.CreatedAt && Model.Equals(other.Model)
+        && Quality.Equals(other.Quality)
+        && (LearnedShift is null
+            ? other.LearnedShift is null
+            : other.LearnedShift is not null && Numbers.SameValues(LearnedShift, other.LearnedShift));
+
+    public override int GetHashCode() => HashCode.Combine(Version, LayoutSignature, CameraID, CreatedAt, Model, Quality);
 
     /// <summary>The key under which a profile is stored.</summary>
     public static string KeyFor(string layoutSignature, string cameraID) => $"{cameraID}#{layoutSignature}";

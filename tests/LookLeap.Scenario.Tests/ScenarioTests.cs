@@ -35,12 +35,12 @@ public sealed class ScenarioTests(ITestOutputHelper output)
 
     /// <summary>
     /// Calibrates from the footage: each screen's stretch is handed out evenly
-    /// among that screen's five dots. <paramref name="measure"/> turns a frame
+    /// among that screen's nine dots. <paramref name="measure"/> turns a frame
     /// into a reading; the position is the frame's place in its stretch.
     /// </summary>
     private CalibrationProfile Calibrate(Scenario scenario, Func<string, int, int, FaceSample?> measure)
     {
-        IReadOnlyList<CalibrationPoint> points = CalibrationPlan.PointsFor(Layout);
+        IReadOnlyList<CalibrationPoint> points = CalibrationPlan.Points(Layout, CalibrationDetail.Precise);
         var recorder = new CalibrationRecorder(points);
         IReadOnlyList<string> screens = Scenario.ScreenIDs(Layout);
         for (int offset = 0; offset < screens.Count; offset++)
@@ -52,7 +52,7 @@ public sealed class ScenarioTests(ITestOutputHelper output)
             {
                 if (points[index].ScreenID == screens[offset]) dots.Add(index);
             }
-            Assert.Equal(5, dots.Count);
+            Assert.Equal(9, dots.Count);
 
             var measured = new List<FaceSample?>();
             int position = 0;
@@ -64,7 +64,7 @@ public sealed class ScenarioTests(ITestOutputHelper output)
             Say($"SCENARIO calibration screen {offset + 1}: clip {stretch.Clip} {stretch.From}-{stretch.To}, "
                 + $"{measured.Count} frames, a face in {measured.Count(sample => sample is not null)}");
 
-            // First each dot gets its own fifth of the stretch. A short stretch
+            // First each dot gets its own share of the stretch. A short stretch
             // leaves a dot with fewer readings than calibration asks for (20
             // frames are 4 per dot; it wants 6), so the dots then also take the
             // fifth of the dot before them, and so on, until every dot has

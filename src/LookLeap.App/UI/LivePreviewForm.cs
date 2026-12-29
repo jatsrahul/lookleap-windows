@@ -11,7 +11,7 @@ internal sealed class LivePreviewForm : ScaledForm
 {
     private const int DesignWidth = 480;
     private const int PictureHeight = 360;
-    private const int TextHeight = 208;
+    private const int TextHeight = 262;
 
     /// <summary>The camera picture, drawn to fit with black bars where its shape differs.</summary>
     private sealed class PictureArea : Control

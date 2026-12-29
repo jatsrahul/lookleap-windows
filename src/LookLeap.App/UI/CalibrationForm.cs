@@ -41,13 +41,15 @@ internal sealed class CalibrationForm : Form
     private readonly Scaling _scale;
     private readonly Action<CalibrationKey> _key;
     private readonly Action _closedByUser;
+    private readonly Action _clicked;
     private readonly Rectangle _bounds;
     private CalibrationScene _scene = new(new CalibrationContent.Intro(), "");
     private bool _allowClose;
 
     /// <param name="bounds">The area to cover, in pixels of the virtual desktop.</param>
-    public CalibrationForm(Rectangle bounds, Action<CalibrationKey> key, Action closedByUser)
+    public CalibrationForm(Rectangle bounds, Action<CalibrationKey> key, Action closedByUser, Action clicked)
     {
+        _clicked = clicked;
         _key = key;
         _closedByUser = closedByUser;
         _bounds = bounds;
@@ -103,6 +105,13 @@ internal sealed class CalibrationForm : Form
             BeginInvoke(_closedByUser);
         }
         base.OnFormClosing(e);
+    }
+
+    protected override void OnMouseClick(MouseEventArgs e)
+    {
+        base.OnMouseClick(e);
+        // Posted: the click may close this very window.
+        if (e.Button == MouseButtons.Left) BeginInvoke(_clicked);
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -183,7 +192,7 @@ internal sealed class CalibrationForm : Form
                     "Sit the way you normally work. A dot will appear on each display in turn.\n"
                     + "Look at each dot the way you naturally would: turn your head as much as you "
                     + "usually do, no more and no less.\n\n"
-                    + "It takes about ten seconds per display.\n\n"
+                    + PanelText.CalibrationTiming + "\n\n"
                     + "Press Space to start.  Esc cancels.");
                 break;
 

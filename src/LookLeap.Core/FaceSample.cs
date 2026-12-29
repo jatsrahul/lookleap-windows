@@ -48,7 +48,10 @@ public sealed class FaceSample : IEquatable<FaceSample>
     /// <param name="features">One value per <see cref="GazeFeature"/>, in that order.</param>
     /// <param name="quality">0...1, how much the detector trusts this face.</param>
     /// <param name="faceCount">Number of faces in the frame. The sample describes the largest one.</param>
-    public FaceSample(double time, IReadOnlyList<double> features, double quality = 1, int faceCount = 1)
+    /// <param name="eyeOpenness">See <see cref="EyeOpenness"/>.</param>
+    public FaceSample(
+        double time, IReadOnlyList<double> features, double quality = 1, int faceCount = 1,
+        double? eyeOpenness = null)
     {
         if (features.Count != GazeFeatures.Count)
         {
@@ -58,12 +61,21 @@ public sealed class FaceSample : IEquatable<FaceSample>
         Features = features.ToArray();
         Quality = quality;
         FaceCount = faceCount;
+        EyeOpenness = eyeOpenness;
     }
 
     public double Time { get; }
     public IReadOnlyList<double> Features { get; }
     public double Quality { get; }
     public int FaceCount { get; }
+    /// <summary>
+    /// How open the eyes are: the height of the eye opening divided by its
+    /// width, averaged over both eyes. Null when the analyzer cannot tell
+    /// (glare on glasses, an eye out of view). It is not one of the six
+    /// features and plays no part in deciding which display is faced; only
+    /// the blink detection of <see cref="LookLeapAssistant"/> reads it.
+    /// </summary>
+    public double? EyeOpenness { get; }
 
     public double this[GazeFeature f] => Features[(int)f];
 
@@ -72,7 +84,7 @@ public sealed class FaceSample : IEquatable<FaceSample>
 
     public bool Equals(FaceSample? other) =>
         other is not null && Time == other.Time && Numbers.SameValues(Features, other.Features)
-        && Quality == other.Quality && FaceCount == other.FaceCount;
+        && Quality == other.Quality && FaceCount == other.FaceCount && EyeOpenness == other.EyeOpenness;
 
     public override bool Equals(object? obj) => Equals(obj as FaceSample);
     public override int GetHashCode() => HashCode.Combine(Time, Numbers.Hash(Features), Quality, FaceCount);

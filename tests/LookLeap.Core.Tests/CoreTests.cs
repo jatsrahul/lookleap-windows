@@ -587,10 +587,10 @@ public class StateFileTests
         "learned":true,"mean":[0.31,0.09,0,0,0,0],"screenID":"B","u":0.25,"v":0.75,
         "variance":[0.0004,0.0004,0.0004,0.0004,0.0004,0.0004]}],"typicalSpan":0.7071067811865481},
         "quality":{"accuracy":0.98,"featureSet":"head","grade":"excellent","perScreen":{"A":1,"B":0.96}},"version":1}},
-        "settings":{"cameraID":"cam-1","checkForUpdates":true,"enabled":true,"focusWindowAfterJump":false,
+        "settings":{"blinkScroll":false,"cameraID":"cam-1","checkForUpdates":true,"enabled":true,"focusWindowAfterJump":false,"followInside":false,
         "hotkeyEnabled":true,"ignoreLookingAway":true,"jumpTarget":"lastPosition","learnFromMouse":false,
         "mouseGrace":1.5,"pauseOnBattery":false,"responsiveness":"balanced","sensitivity":"normal",
-        "showJumpHighlight":true}}
+        "sendWindowHotkey":false,"showJumpHighlight":true,"warpOnTouch":false}}
         """;
 
     /// <summary>What <see cref="WrittenByTheMacApp"/> holds, built here.</summary>

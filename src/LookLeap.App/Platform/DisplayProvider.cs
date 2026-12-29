@@ -33,6 +33,16 @@ internal static class DisplayProvider
         return new ScreenLayout(screens);
     }
 
+    /// <summary>
+    /// The part of <paramref name="screen"/> that windows may use: the display
+    /// without the taskbar.
+    /// </summary>
+    public static ScreenRect WorkArea(ScreenInfo screen)
+    {
+        var work = System.Windows.Forms.Screen.FromRectangle(ToRectangle(screen.Frame)).WorkingArea;
+        return WindowPlacement.Overlap(ToRect(work), screen.Frame) ?? screen.Frame;
+    }
+
     public static ScreenRect ToRect(Rectangle bounds) => new(bounds.X, bounds.Y, bounds.Width, bounds.Height);
 
     public static Rectangle ToRectangle(ScreenRect frame) => new(

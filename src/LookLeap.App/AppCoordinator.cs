@@ -4,7 +4,7 @@ using Microsoft.Win32;
 namespace LookLeap.App;
 
 /// <summary>
-/// Connects the camera, the engine, the cursor and the control panel.
+/// Connects the camera, the engine and the assistant around it, the cursor and the control panel.
 /// Everything here runs on the user-interface thread; only frame analysis
 /// happens elsewhere. The logic follows the Mac app's coordinator step by
 /// step, with Windows' own ways of reading displays, moving the cursor and
@@ -13,7 +13,8 @@ namespace LookLeap.App;
 /// This file holds the state and what happens at start, at exit and when
 /// settings or displays change. The camera and the frames are in
 /// AppCoordinator.Camera.cs, what the panel shows in AppCoordinator.Status.cs
-/// and what the panel's controls do in AppCoordinator.Actions.cs.
+/// what the panel's controls do in AppCoordinator.Actions.cs and the eye
+/// features in AppCoordinator.Eyes.cs.
 /// </summary>
 internal sealed partial class AppCoordinator : IDisposable
 {
@@ -25,7 +26,8 @@ internal sealed partial class AppCoordinator : IDisposable
     private readonly Action _exit;
     private readonly StateFile _stateFile;
     private readonly StoredState _stored;
-    private readonly LookLeapEngine _engine;
+    /// <summary>The engine with the eye features around it. With their switches off it answers as the engine alone.</summary>
+    private readonly LookLeapAssistant _assistant;
     private ScreenLayout _layout;
 
     private readonly CameraManager _camera;
@@ -56,7 +58,7 @@ internal sealed partial class AppCoordinator : IDisposable
     private double _lastReadingTime = AppInfo.Now;
     /// <summary>When Windows last refused to move the cursor.</summary>
     private double _cursorRefusedAt = double.NegativeInfinity;
-    private EngineOutput? _lastOutput;
+    private AssistOutput? _lastOutput;
     private FaceSample? _lastSample;
     private double _lastPreviewUpdate;
     private readonly List<double> _frameTimes = [];
@@ -78,7 +80,7 @@ internal sealed partial class AppCoordinator : IDisposable
         // starts from nothing and never touches the user's settings.
         _stateFile = new StateFile(TestMode.StateFilePath ?? StateFile.DefaultPath);
         _stored = _stateFile.Load();
-        _engine = new LookLeapEngine(_stored.Settings);
+        _assistant = new LookLeapAssistant(_stored.Settings);
         _layout = DisplayProvider.CurrentLayout();
         _camera = new CameraManager(ui);
         _session = new SessionMonitor(Reconsider);
@@ -123,7 +125,15 @@ internal sealed partial class AppCoordinator : IDisposable
         _camera.WatchDevices();
 
         _session.Start();
-        _messages.HotKeyPressed = Toggle;
+        _messages.HotKeyPressed = shortcut =>
+        {
+            switch (shortcut)
+            {
+                case Shortcut.SendWindow: SendWindowToFacedDisplay(); break;
+                case Shortcut.Scroll: ToggleScroll(); break;
+                default: Toggle(); break;
+            }
+        };
         _messages.DisplayOffChanged = _session.SetDisplayOff;
         // Subscribed on the user-interface thread, so Windows reports them on it.
         SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
@@ -138,7 +148,15 @@ internal sealed partial class AppCoordinator : IDisposable
 
         RefreshProfile();
         Reconsider();
-        if (!TestMode.Options.IsActive) Later.Run(0.6, WelcomeIfNeeded);
+        if (!TestMode.Options.IsActive)
+        {
+            Later.Run(0.6, () =>
+            {
+                WelcomeIfNeeded();
+                _warnAtStart = true;
+                WarnAtStartIfDue();
+            });
+        }
         if (TestMode.Options.ShowPanel && TestMode.Options.AutotestFolder is null)
         {
             // Opened for a screenshot: it stays open until it is closed on purpose.
@@ -155,21 +173,28 @@ internal sealed partial class AppCoordinator : IDisposable
 
     public LookLeapSettings Settings => _stored.Settings;
     public IReadOnlyList<ScreenInfo> Screens => _layout.Screens;
-    public CalibrationProfile? CurrentProfile => _engine.Profile;
+    public CalibrationProfile? CurrentProfile => _assistant.Engine.Profile;
     public bool IsCalibrating => _calibration is not null;
 
     /// <summary>The engine's running totals: how many jumps, and what became of them.</summary>
-    public JumpStats JumpStats => _engine.Stats;
+    public JumpStats JumpStats => _assistant.Stats;
+    /// <summary>What the eye features have done since the app started.</summary>
+    public AssistStats AssistStats => _assistant.AssistStats;
 
     /// <summary>Changes the settings, saves them and lets everything that depends on them catch up.</summary>
     public void UpdateSettings(Func<LookLeapSettings, LookLeapSettings> change)
     {
-        _stored.Settings = change(_stored.Settings);
-        _engine.UpdateSettings(_stored.Settings);
+        var before = _stored.Settings;
+        _stored.Settings = change(before);
+        _assistant.Update(_stored.Settings);
+        if (!_stored.Settings.BlinkScroll) StopScrolling();
         Save();
         ApplyHotKey();
         RefreshProfile();
         Reconsider();
+        // Loudly, and at once, when what was just switched on cannot work yet.
+        // A moment later, so that the click that switched it on has finished.
+        if (TurnedOnPreciseFeature(before, _stored.Settings) && EyesHeldBack) Later.Run(0.1, WarnIfHeldBack);
     }
 
     private void Save()
@@ -204,14 +229,16 @@ internal sealed partial class AppCoordinator : IDisposable
 
     private void ApplyHotKey()
     {
-        if (Settings.HotkeyEnabled)
+        HotKeyRegistered = Want(Shortcut.Toggle, Settings.HotkeyEnabled);
+        // These two exist only while their switches are on.
+        SendWindowRegistered = Want(Shortcut.SendWindow, Settings.SendWindowHotkey);
+        ScrollHotKeyRegistered = Want(Shortcut.Scroll, Settings.BlinkScroll);
+
+        bool Want(Shortcut shortcut, bool on)
         {
-            HotKeyRegistered = _messages.RegisterHotKey();
-        }
-        else
-        {
-            _messages.UnregisterHotKey();
-            HotKeyRegistered = false;
+            if (on) return _messages.RegisterHotKey(shortcut);
+            _messages.UnregisterHotKey(shortcut);
+            return false;
         }
     }
 
@@ -237,7 +264,9 @@ internal sealed partial class AppCoordinator : IDisposable
     private void RefreshProfile()
     {
         var profile = ResolvedCameraID is { } camera ? _stored.Profile(_layout.Signature, camera) : null;
-        if (!Equals(profile, _engine.Profile)) _engine.UpdateProfile(profile);
+        if (!Equals(profile, _assistant.Engine.Profile)) _assistant.Update(profile);
+        // The list of cameras, and with it the calibration, can arrive after the start.
+        if (_warnAtStart && profile is not null) Later.Run(0.1, WarnAtStartIfDue);
     }
 
     private void OnDisplaySettingsChanged(object? sender, EventArgs e)
@@ -252,7 +281,8 @@ internal sealed partial class AppCoordinator : IDisposable
         // The dots on screen no longer match the displays.
         _calibration?.Cancel();
         RefreshProfile();
-        _engine.Reset();
+        StopScrolling();
+        _assistant.Reset();
         Reconsider();
     }
 
@@ -275,7 +305,7 @@ internal sealed partial class AppCoordinator : IDisposable
     {
         var turningOn = !Settings.Enabled;
         UpdateSettings(settings => settings with { Enabled = turningOn });
-        if (turningOn && _engine.Profile is null && _layout.Screens.Count >= 2 && _autotest is null)
+        if (turningOn && _assistant.Engine.Profile is null && _layout.Screens.Count >= 2 && _autotest is null)
         {
             StartCalibration();
         }
@@ -326,6 +356,8 @@ internal sealed partial class AppCoordinator : IDisposable
         _session.Dispose();
         _messages.Dispose();
         _ring.Dispose();
+        _scrollPill.Dispose();
+        _notePill.Dispose();
         Updater.Dispose();
         _tray?.Dispose();
         _tray = null;

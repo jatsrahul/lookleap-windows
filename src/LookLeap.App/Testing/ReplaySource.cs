@@ -37,6 +37,11 @@ internal sealed class ReplaySource : IDisposable
     /// calibration is on.
     /// </summary>
     public Func<int?>? CalibrationScreen { get; set; }
+    /// <summary>
+    /// Asked while a calibration is on: other frames to show for the dot on
+    /// display, or null for the screen's own footage.
+    /// </summary>
+    public Func<IReadOnlyList<string>?>? CalibrationStandIn { get; set; }
     /// <summary>Called just before a frame is handed on.</summary>
     public Action<ReplayFrame>? OnFrameShown { get; set; }
     /// <summary>Called once a frame has been dealt with: analysed or dropped, and its reading (if any) passed to the app.</summary>
@@ -48,7 +53,8 @@ internal sealed class ReplaySource : IDisposable
     // The timer ticks more often than frames are due and each tick asks the
     // clock, so the footage keeps its pace even when a tick comes late.
     private readonly System.Windows.Forms.Timer _timer = new() { Interval = 15 };
-    private readonly double _period;
+    private readonly double _ownPeriod;
+    private double _period;
     private double _nextDue;
     private bool _running;
     private IReadOnlyList<ReplayFrame> _playlist = [];
@@ -64,7 +70,7 @@ internal sealed class ReplaySource : IDisposable
     {
         Folder = folder;
         Scenario = scenario;
-        _period = 1.0 / (scenario.FramesPerSecond > 0 ? scenario.FramesPerSecond : 10);
+        _ownPeriod = _period = 1.0 / (scenario.FramesPerSecond > 0 ? scenario.FramesPerSecond : 10);
         foreach (var (number, stretch) in scenario.Calibration)
         {
             _calibrationFrames[number] = Scenario.FramePaths(stretch, folder);
@@ -98,8 +104,9 @@ internal sealed class ReplaySource : IDisposable
     /// Sets what is played while no calibration is on. <paramref name="loop"/>
     /// starts again from the first frame after the last.
     /// </summary>
-    public void Play(IReadOnlyList<ReplayFrame> frames, bool loop)
+    public void Play(IReadOnlyList<ReplayFrame> frames, bool loop, double? framesPerSecond = null)
     {
+        _period = framesPerSecond is { } rate and > 0 ? 1.0 / rate : _ownPeriod;
         _playlist = frames;
         _position = 0;
         _loops = loop;
@@ -134,9 +141,14 @@ internal sealed class ReplaySource : IDisposable
         ReplayFrame frame;
         if (CalibrationScreen?.Invoke() is { } number)
         {
-            if (!_calibrationFrames.TryGetValue(number, out var frames) || frames.Count == 0) return;
+            var standIn = CalibrationStandIn?.Invoke();
+            var frames = standIn;
+            if (frames is null && !_calibrationFrames.TryGetValue(number, out frames)) return;
+            if (frames is null || frames.Count == 0) return;
             // Each screen's stretch starts from its beginning and then keeps
             // going round for as long as that screen's dots last.
+            // A stand-in counts as footage of its own.
+            if (standIn is not null) number = -number;
             if (number != _calibrationNumber)
             {
                 _calibrationNumber = number;

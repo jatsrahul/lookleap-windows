@@ -26,7 +26,7 @@ public class GoldenReplayTests(ITestOutputHelper output)
 
     // The column order of a step, as the file's own "columns" entry lists it.
     private const int Time = 0, Features = 1, Cursor = 2, Hand = 3, Jump = 4, Hold = 5, Status = 6,
-        Best = 7, BestDistance = 8, Separation = 9, LearnedDots = 10;
+        Best = 7, BestDistance = 8, Separation = 9, LearnedDots = 10, LearnedShift = 11;
 
     /// <summary>The two standard desks.</summary>
     [Theory]
@@ -41,24 +41,34 @@ public class GoldenReplayTests(ITestOutputHelper output)
 
     /// <summary>
     /// A session in which the things happen that the standard desks never
-    /// show in two minutes: frames without a face, a hand on the mouse,
-    /// crossings by hand and a learned dot that changes the model half-way.
+    /// show in two minutes: frames without a face, a hand on the mouse and
+    /// crossings by hand. Two minutes are too short for the engine to learn
+    /// from it: it hears two corrections and is still waiting for them to agree.
     /// </summary>
     [Fact]
-    public void AnswersAsTheMacEngineDidWhileLearning()
+    public void AnswersAsTheMacEngineDidAfterAChangeOfPosture()
     {
         var session = Replay("changed_posture");
         Assert.True(session.Jumps > 0);
         Assert.True(session.StepsWithoutFace > 0, "the session should contain frames without a face");
         Assert.True(session.StepsWithHand > 0, "the session should contain hand activity");
         Assert.True(session.ManualCrossings > 0, "the session should contain crossings by hand");
-        Assert.True(session.LearnedDots > 0, "the session should contain a learned dot");
-        Assert.True(session.StepsAfterLearning > 100, "and go on long enough afterwards to show the new model at work");
+    }
+
+    /// <summary>Learning itself, both ways: a shift is learned and later dropped again.</summary>
+    [Fact]
+    public void AnswersAsTheMacEngineDidWhileLearning()
+    {
+        var session = Replay("posture_there_and_back");
+        Assert.True(session.Jumps > 0);
+        Assert.True(session.ManualCrossings > 0, "the session should contain crossings by hand");
+        Assert.Equal(2, session.Lessons);
+        Assert.True(session.StepsAfterLearning > 100, "and go on long enough afterwards to show the shift at work");
     }
 
     private sealed record Session(
         double Seconds, int Jumps, int StepsWithoutFace, int StepsWithHand, int ManualCrossings,
-        int LearnedDots, int StepsAfterLearning);
+        int Lessons, int StepsAfterLearning);
 
     private Session Replay(string desk)
     {
@@ -114,7 +124,7 @@ public class GoldenReplayTests(ITestOutputHelper output)
         var jumps = 0;
         var withoutFace = 0;
         var withHand = 0;
-        var learnedDots = 0;
+        var lessons = 0;
         var afterLearning = 0;
         var exact = 0;
         var compared = 0;
@@ -137,7 +147,7 @@ public class GoldenReplayTests(ITestOutputHelper output)
                 withHand += 1;
             }
             if (sample is null) withoutFace += 1;
-            if (learnedDots > 0) afterLearning += 1;
+            if (lessons > 0) afterLearning += 1;
 
             var answer = engine.Step(sample, time, new EngineContext(layout, cursor, hand));
 
@@ -187,16 +197,18 @@ public class GoldenReplayTests(ITestOutputHelper output)
                 }
             }
 
-            // Learning: in the same step, to the same number of dots.
+            // Learning: in the same step, to the same shift. The model itself
+            // is left alone.
             if (row[LearnedDots].ValueKind == JsonValueKind.Null)
             {
-                Assert.True(answer.LearnedProfile is null, $"{where}: learned a dot, the Mac engine did not");
+                Assert.True(answer.LearnedProfile is null, $"{where}: learned, the Mac engine did not");
             }
             else
             {
-                Assert.True(answer.LearnedProfile is not null, $"{where}: the Mac engine learned a dot here");
+                Assert.True(answer.LearnedProfile is not null, $"{where}: the Mac engine learned something here");
                 Assert.Equal(row[LearnedDots].GetInt32(), answer.LearnedProfile!.Model.Targets.Count);
-                learnedDots += 1;
+                SameShift(row[LearnedShift], answer.LearnedProfile.LearnedShift, where);
+                lessons += 1;
             }
             steps += 1;
         }
@@ -209,10 +221,27 @@ public class GoldenReplayTests(ITestOutputHelper output)
         Assert.Equal(jumps, stats.Jumps);
         Assert.Equal(end.GetProperty("dots").GetInt32(), engine.Profile!.Model.Targets.Count);
 
+        if (end.TryGetProperty("shift", out var shift)) SameShift(shift, engine.Profile.LearnedShift, desk);
+        else Assert.Null(engine.Profile.LearnedShift);
+        Assert.Equal(end.GetProperty("lessons").GetInt32(), lessons);
+
         output.WriteLine(
-            $"GOLDEN {desk}: {steps} steps, {seconds:F1} s, {jumps} jumps, {learnedDots} learned dots; "
+            $"GOLDEN {desk}: {steps} steps, {seconds:F1} s, {jumps} jumps, {lessons} lessons; "
             + $"{exact} of {compared} distances identical to the last bit, largest difference {largest:R}");
-        return new Session(seconds, jumps, withoutFace, withHand, stats.ManualCrossings, learnedDots, afterLearning);
+        return new Session(seconds, jumps, withoutFace, withHand, stats.ManualCrossings, lessons, afterLearning);
+    }
+
+    /// <summary>An empty list, or nothing at all, means no shift.</summary>
+    private static void SameShift(JsonElement recorded, IReadOnlyList<double>? own, string where)
+    {
+        var values = Numbers(recorded);
+        if (values.Length == 0)
+        {
+            Assert.True(own is null, $"{where}: the shift should have been dropped");
+            return;
+        }
+        Assert.True(own is not null && own.Count == values.Length, $"{where}: no shift");
+        for (var i = 0; i < values.Length; i++) Assert.Equal(values[i], own![i], Tolerance);
     }
 
     private static double Number(JsonElement json, string key) => json.GetProperty(key).GetDouble();

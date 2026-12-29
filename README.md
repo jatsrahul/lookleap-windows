@@ -1,34 +1,27 @@
 # LookLeap for Windows
 
-**Look at another screen and your cursor is already there.**
+**Look at another screen and your cursor is already there. Look elsewhere on it and the cursor comes along.**
 
-LookLeap is a small tray app for PCs with two or more displays. Through a camera you choose it
-works out which display you are facing and, when you look at another one, puts the mouse cursor
-there, back where you last left it on that display. No dragging the mouse across screens and no
-hunting for the pointer.
+> This is the **Windows** version. On a Mac? Get **[LookLeap for Mac](https://github.com/jatsrahul/lookleap)**.
 
-It is free and open source (MIT). Everything happens on your PC: no picture is saved or sent
-anywhere, there is no account, and nothing runs in the cloud.
+LookLeap is a small tray app for PCs with two or more displays. Through a camera you choose it works
+out where you are looking, and saves you the trip with the mouse:
 
-The Mac version lives at [jatsrahul/lookleap](https://github.com/jatsrahul/lookleap).
+- **Jump:** look at another display and the cursor is on it.
+- **Follow:** look at another part of the same display and the cursor goes there.
+- **Scroll:** double blink or press a shortcut, then look up or down and the page moves.
+- **Send:** press a shortcut and the window you are using moves to the display you face.
+- **Focus:** the window you look at comes to the front, ready for typing.
+
+Free and open source (MIT). Everything happens on your PC: no picture is saved or sent anywhere,
+there is no account, and nothing runs in the cloud.
 
 <p>
   <img src="docs/images/panel-on-desktop.jpg" alt="The LookLeap panel opened from the tray" width="620">
 </p>
 
-> **Status: version 0.2.0, the first Windows build.** It passes 305 automated tests on a Windows
-> build machine, and the real app has been driven through a whole session there with recorded
-> footage in place of a camera. **It has not yet been used with a live camera or by a person at a
-> real desk.** See [What has been tested](#what-has-been-tested-and-what-has-not).
-
-## What it is for
-
-- You work on two or three displays and keep carrying the cursor from one to the other.
-- You look at the other screen, start typing or reach for the mouse, and the pointer is still on
-  the first one.
-- You have a laptop under or beside a monitor and lose the pointer between them.
-
-LookLeap does one thing: when you turn to another display, the cursor is there before your hand is.
+> **Status: version 0.3.0.** It passes its automated tests on Windows build machines, with recorded footage in place of a camera. **Nobody has reported using it on a real desk with a live
+> camera yet.** If you try it, please [say how it went](https://github.com/jatsrahul/lookleap-windows/issues).
 
 ## Install
 
@@ -50,15 +43,39 @@ for what it does (about 150 MB on disk, 44 MB to download) because it brings its
 
 1. **Find the eye** next to the clock (it may be behind the small arrow that shows hidden icons).
    Click it to open the panel.
-2. **Calibrate.** Click **Calibrate…**. A dot appears five times on each display. Sit the way you
-   normally work and look at each dot the way you naturally would; it takes about ten seconds per
-   display. Space starts, Enter saves the result, R repeats, Esc cancels.
+2. **Calibrate.** Click **Calibrate…**. A dot appears nine times on each display. Sit the way you
+   normally work and look at each dot the way you naturally would; it takes about twenty seconds per
+   display. Space starts, and a good result is saved by itself. R repeats, Esc cancels.
 3. **Work.** Look at another display for a moment and the cursor follows. A ring closes in on it
    so you see where it landed.
 
 <p>
   <img src="docs/images/panel-following.jpg" alt="The panel while LookLeap is following" width="300">
 </p>
+
+4. **Turn on the rest.** Click **Turn on all eye features** on the *Eyes (beta)* card.
+
+> **Coming from 0.2?** Calibrations made before 0.3 have five dots per display, which is not enough for
+> the eye features. LookLeap tells you and offers to make a new one.
+
+### The eye features
+
+All of them are switches on the **Eyes (beta)** card, off until you turn them on.
+
+| Feature | How to use it |
+| --- | --- |
+| **Follow my eyes inside a screen** | Take your hands off, look at another part of the screen and keep looking for about half a second. The cursor goes there, once. It never moves while you type or use the mouse. |
+| **Bring the cursor to where I look when I touch the mouse** | Look somewhere, then nudge the mouse. The cursor appears where you look. |
+| **Scroll with my eyes** | Look at the screen the cursor is on. Press **Ctrl+Alt+Shift+F11**, or blink twice slowly (eyes shut for about a third of a second each time). Look higher or lower to scroll; further is faster. The same again, or any touch of the mouse or keyboard, stops it. |
+| **Send window to the screen I'm facing** | Look at the other screen and press **Ctrl+Alt+Shift+F10**. |
+| **Also bring that window to the front** | After a jump, the window under the cursor comes forward and takes the keyboard. |
+| **Cursor lands: Where I look** | A jump lands in the part of the screen you are looking at, not where the cursor was last. |
+
+**How exact is it?** A webcam sees roughly which *part* of a screen you look at, not which word. Expect
+to land within a few centimetres, more exact across than up and down. Turning your head a little with
+your eyes helps a lot.
+
+Windows does not let an ordinary program move or scroll a window that runs **as administrator**.
 
 ### The panel
 
@@ -69,7 +86,7 @@ for what it does (about 150 MB on disk, 44 MB to download) because it brings its
 | Camera | Which camera to use. **Live Preview** shows what the app sees and what it makes of it. |
 | Speed | How long a look must last before the cursor follows: Instant (0.1 s), Fast (0.2 s), Balanced (0.35 s), Relaxed (0.6 s). |
 | Near the screen edge | How readily it jumps when you look near the border between two displays: Eager, Normal, Careful. |
-| Return to where the cursor was | On: the cursor lands where you left it on that display. Off: always in the middle. |
+| Cursor lands | Where you left it on that display, always in the middle, or where you look. |
 | Show a ring where the cursor lands | The ring after a jump. |
 | Ignore looks away from the screens | Looking down at a phone or across the room moves nothing. |
 | More options | Keep the camera off on battery; Start when I sign in; the shortcut; Learn from how I use the mouse; Check for updates automatically. |
@@ -108,7 +125,8 @@ LookLeap needs **one** thing from Windows: the camera.
 It asks for nothing else, and it does not need:
 
 - **Administrator rights.** It installs and runs as you.
-- **Keyboard or mouse hooks.** It never sees what you type or click. To know that your hand is on
+- **Keyboard or mouse hooks.** It never sees what you type or click. While it scrolls for you it checks
+  whether *any* key or button is down, so that a touch stops it; which one is not kept. To know that your hand is on
   the mouse it reads two things Windows offers to every program: the time of the last input and
   the cursor's position.
 - **The microphone, your files, or the network** (apart from the update check below).
@@ -160,31 +178,13 @@ release.
 
 ## What has been tested, and what has not
 
-Tested on a GitHub Windows build machine (Windows build 26100, .NET 10), 11 December 2026:
+See `ci-results/summary.txt` for the latest run on a Windows build machine.
 
-- 305 automated tests pass: the decision engine (210), the face analysis (44), the app's own logic
-  with recorded head-turn footage (30) and the parts that talk to Windows (21: displays, cursor,
-  input counters, settings file, update rules, reading camera frames in the two forms webcams
-  deliver).
-- The published app starts, passes its self-test, stays up, shows its panel, installs and
-  uninstalls silently.
-- **A whole session with the real app:** recorded footage in place of the camera, the two halves
-  of one display standing in for two displays, the real calibration windows and the real cursor.
-  Calibration came out "Excellent"; all nine judged steps passed (turn to the other screen, turn
-  back, look down at a phone, a one-frame glance); the cursor landed exactly where it was sent.
+Not tested yet: a live camera, a person at a real desk, two or more physical displays, displays with
+different scaling, and the one-click updater against a real release.
 
-Not tested yet:
-
-- **A live camera.** Build machines have none. Reading a frame and starting Windows' camera system
-  are tested; a real camera delivering pictures is not.
-- A person at a real desk, two or more physical displays, displays with different scaling.
-- Pausing on the lock screen and in full-screen apps; the panel closing when you click elsewhere.
-- The one-click updater.
-
-The footage used in tests shows computer-generated people, not real ones.
-
-If something goes wrong the app writes what happened to `%LOCALAPPDATA%\LookLeap\last-error.txt`.
-Nothing is sent; the file is there for you to read or pass on.
+The footage used in tests shows computer-generated people, not real ones. If something goes wrong the
+app writes what happened to `%LOCALAPPDATA%\LookLeap\last-error.txt`. Nothing is sent.
 
 ## Troubleshooting
 
@@ -195,6 +195,10 @@ Nothing is sent; the file is there for you to read or pass on.
   the way you actually work; make sure both displays were connected when you calibrated.
 - **It was right in the morning and is off now:** you sit differently. Recalibrate, or leave
   "Learn from how I use the mouse" on and carry the cursor across by hand a couple of times.
+
+- **"Eye features are waiting for a new calibration":** click Calibrate….
+- **Scrolling does not start with a blink:** blink slower, or use Ctrl+Alt+Shift+F11. Live Preview shows
+  how open it thinks your eyes are; glare on glasses can hide them.
 
 ## Remove it
 
@@ -215,9 +219,7 @@ The app appears in `publish\win-x64`. What the tests cover is described in
 
 ## Not in this version
 
-- "Also bring that window to the front" (Windows restricts it).
-- A shortcut you can change.
-- Landing where you look inside a screen, and scrolling by blinking: being built for the next version.
+- Shortcuts you can change.
 
 ## Licence
 

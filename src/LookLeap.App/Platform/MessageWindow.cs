@@ -2,20 +2,30 @@ using System.Runtime.InteropServices;
 
 namespace LookLeap.App;
 
+/// <summary>The app's global shortcuts. The number is the one Windows reports a press under.</summary>
+internal enum Shortcut
+{
+    /// <summary>Ctrl+Alt+Shift+F9: on and off.</summary>
+    Toggle = 0x4C4C,
+    /// <summary>Ctrl+Alt+Shift+F10: send the front window to the display being faced.</summary>
+    SendWindow,
+    /// <summary>Ctrl+Alt+Shift+F11: start or stop scrolling.</summary>
+    Scroll,
+}
+
 /// <summary>
 /// An invisible window that receives two kinds of messages from Windows:
-/// "the global shortcut was pressed" and "the display was switched off or
+/// "a global shortcut was pressed" and "the display was switched off or
 /// on". Registering a shortcut this way needs no permission and shows the
 /// app no other keystroke.
 /// </summary>
 internal sealed class MessageWindow : NativeWindow, IDisposable
 {
-    private const int HotKeyId = 0x4C4C;   // "LL"
-    private bool _hotKeyRegistered;
+    private readonly HashSet<Shortcut> _registered = [];
     private IntPtr _displayNotification;
 
-    /// <summary>Called on the user-interface thread when Ctrl+Alt+Shift+F9 is pressed.</summary>
-    public Action? HotKeyPressed { get; set; }
+    /// <summary>Called on the user-interface thread when one of the registered shortcuts is pressed.</summary>
+    public Action<Shortcut>? HotKeyPressed { get; set; }
     /// <summary>Called on the user-interface thread with true when the display goes off, false when it comes back.</summary>
     public Action<bool>? DisplayOffChanged { get; set; }
 
@@ -37,32 +47,38 @@ internal sealed class MessageWindow : NativeWindow, IDisposable
     }
 
     /// <summary>
-    /// Claims Ctrl+Alt+Shift+F9. Returns false when another program already
-    /// owns it; the shortcut is then simply not available.
+    /// Claims a shortcut. Returns false when another program already owns it;
+    /// the shortcut is then simply not available.
     /// </summary>
-    public bool RegisterHotKey()
+    public bool RegisterHotKey(Shortcut shortcut)
     {
-        if (_hotKeyRegistered) return true;
+        if (_registered.Contains(shortcut)) return true;
         if (Handle == IntPtr.Zero) return false;
-        _hotKeyRegistered = NativeMethods.RegisterHotKey(
-            Handle, HotKeyId,
+        var key = shortcut switch
+        {
+            Shortcut.SendWindow => NativeMethods.VK_F10,
+            Shortcut.Scroll => NativeMethods.VK_F11,
+            _ => NativeMethods.VK_F9,
+        };
+        var ok = NativeMethods.RegisterHotKey(
+            Handle, (int)shortcut,
             NativeMethods.MOD_CONTROL | NativeMethods.MOD_ALT | NativeMethods.MOD_SHIFT | NativeMethods.MOD_NOREPEAT,
-            NativeMethods.VK_F9);
-        return _hotKeyRegistered;
+            key);
+        if (ok) _registered.Add(shortcut);
+        return ok;
     }
 
-    public void UnregisterHotKey()
+    public void UnregisterHotKey(Shortcut shortcut)
     {
-        if (!_hotKeyRegistered) return;
-        _hotKeyRegistered = false;
-        if (Handle != IntPtr.Zero) NativeMethods.UnregisterHotKey(Handle, HotKeyId);
+        if (!_registered.Remove(shortcut)) return;
+        if (Handle != IntPtr.Zero) NativeMethods.UnregisterHotKey(Handle, (int)shortcut);
     }
 
     protected override void WndProc(ref Message m)
     {
-        if (m.Msg == NativeMethods.WM_HOTKEY && m.WParam.ToInt64() == HotKeyId)
+        if (m.Msg == NativeMethods.WM_HOTKEY && _registered.Contains((Shortcut)m.WParam.ToInt32()))
         {
-            HotKeyPressed?.Invoke();
+            HotKeyPressed?.Invoke((Shortcut)m.WParam.ToInt32());
         }
         else if (m.Msg == NativeMethods.WM_POWERBROADCAST
             && m.WParam.ToInt64() == NativeMethods.PBT_POWERSETTINGCHANGE && m.LParam != IntPtr.Zero)
@@ -82,7 +98,7 @@ internal sealed class MessageWindow : NativeWindow, IDisposable
 
     public void Dispose()
     {
-        UnregisterHotKey();
+        foreach (var shortcut in _registered.ToArray()) UnregisterHotKey(shortcut);
         if (_displayNotification != IntPtr.Zero)
         {
             NativeMethods.UnregisterPowerSettingNotification(_displayNotification);

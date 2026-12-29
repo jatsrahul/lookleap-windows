@@ -101,11 +101,43 @@ public sealed record LookLeapSettings
     /// </summary>
     public bool CheckForUpdates { get; init; } = true;
     /// <summary>
-    /// Keep the calibration up to date by itself: when the user carries the
-    /// cursor to another display by hand and goes on working there, what the
-    /// camera sees at that moment is added to the calibration of that display.
+    /// Keep the calibration up to date by itself. When a look was not
+    /// followed and the user carries the cursor across by hand, the engine
+    /// compares what the camera measures with what the calibration expects
+    /// for the place the cursor was put. When two such corrections agree, it
+    /// concludes that the user sits differently now and shifts the
+    /// measurements for the whole desk accordingly (see <see cref="LookLeapEngine"/>).
     /// </summary>
     public bool LearnFromMouse { get; init; } = true;
+    /// <summary>
+    /// Bring the cursor to where the user looks when the hand starts moving
+    /// the mouse after a pause (inside one display). Off unless asked for.
+    /// </summary>
+    public bool WarpOnTouch { get; init; }
+    /// <summary>
+    /// Let the cursor follow the look from one place to another inside a
+    /// display, whenever the look comes to rest and the hands are off the
+    /// mouse and the keyboard. Off unless asked for.
+    /// </summary>
+    public bool FollowInside { get; init; }
+    /// <summary>
+    /// Two deliberate blinks (or a shortcut) start scrolling by looking up or
+    /// down. Off unless asked for; while it is on, frames are analysed more often.
+    /// </summary>
+    public bool BlinkScroll { get; init; }
+    /// <summary>
+    /// Register the global shortcut that sends the frontmost window to the
+    /// display the user is facing. Off unless asked for.
+    /// </summary>
+    public bool SendWindowHotkey { get; init; }
+
+    /// <summary>
+    /// True when a switch is on that has to know where on a display the user
+    /// looks, not only which display. That takes the calibration with nine
+    /// dots per display. One saved by version 0.2 or earlier may have five.
+    /// </summary>
+    public bool NeedsPreciseCalibration =>
+        JumpTarget == JumpTarget.Gaze || WarpOnTouch || FollowInside || BlinkScroll;
 
     /// <summary>The switching rules these settings ask for.</summary>
     public SwitchConfig SwitchConfig => new(

@@ -39,6 +39,7 @@
 
   <ItemGroup>
     <None Include="../Fixtures/clips/**/*" Link="Fixtures/clips/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Fixtures/blink/**/*" Link="Fixtures/blink/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../src/LookLeap.App/Assets/sample-face.jpg" Link="Fixtures/sample-face.jpg" CopyToOutputDirectory="PreserveNewest" />
     <None Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

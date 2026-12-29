@@ -51,7 +51,8 @@ internal sealed record PanelState
     public Sensitivity Sensitivity { get; init; } = Sensitivity.Normal;
 
     // Options
-    public bool ReturnToLastPosition { get; init; } = true;
+    public JumpTarget Landing { get; init; } = JumpTarget.LastPosition;
+    public string LandingCaption { get; init; } = "";
     public bool ShowRing { get; init; } = true;
     public bool IgnoreLookingAway { get; init; } = true;
     public bool PauseOnBattery { get; init; }
@@ -59,6 +60,18 @@ internal sealed record PanelState
     public bool Hotkey { get; init; } = true;
     public bool LearnFromMouse { get; init; } = true;
     public bool CheckForUpdates { get; init; } = true;
+
+    // Eyes (beta)
+    /// <summary>A switch needs nine dots per screen and the calibration has fewer.</summary>
+    public bool HeldBack { get; init; }
+    public bool FollowInside { get; init; }
+    public bool WarpOnTouch { get; init; }
+    public bool BlinkScroll { get; init; }
+    public string ScrollCaption { get; init; } = "";
+    public bool SendWindow { get; init; }
+    public string SendWindowCaption { get; init; } = "";
+    public bool FocusWindow { get; init; }
+    public bool AllEyesOn => Landing == JumpTarget.Gaze && FollowInside && WarpOnTouch && BlinkScroll && SendWindow && FocusWindow;
 
     // Permissions
     public PermissionState CameraPermission { get; init; } = PermissionState.Granted;

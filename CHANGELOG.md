@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+The eye features of the Mac app come to Windows. All are off until you switch them on, under "Eyes (beta)" in the panel.
+
+- Cursor lands: "Last spot", "Middle" or "Where I look".
+- Follow my eyes inside a screen, and bring the cursor to where I look when I touch the mouse.
+- Scroll with my eyes: a slow double blink or Ctrl+Alt+Shift+F11, then look up or down.
+- Send window to the screen I'm facing (Ctrl+Alt+Shift+F10), and "Also bring that window to the front".
+- One button, "Turn on all eye features".
+- Calibration now uses nine dots per screen, about twenty seconds each, and saves itself after ten seconds unless the result is poor.
+- A calibration made with version 0.2.0 has five dots; the app now says clearly that the eye features need a new one and offers it.
+
 ## 0.2.0
 
 First build of LookLeap for Windows. It carries the same version number as the Mac app; the two are released together.

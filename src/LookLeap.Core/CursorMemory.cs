@@ -7,6 +7,14 @@ public enum JumpTarget
     LastPosition,
     /// <summary>Always the centre of the screen.</summary>
     Center,
+    /// <summary>
+    /// In the area of the screen the user is looking at ("land where I look").
+    /// The place itself is worked out by <see cref="LookLeapAssistant"/>, which
+    /// knows where on the display the measurements fall. Here the choice only
+    /// has a name: whenever no estimate can be trusted the cursor lands as for
+    /// <see cref="LastPosition"/>.
+    /// </summary>
+    Gaze,
 }
 
 /// <summary>

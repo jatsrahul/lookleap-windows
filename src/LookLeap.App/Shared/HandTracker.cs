@@ -41,20 +41,27 @@ internal sealed class HandTracker
     /// <param name="now">Seconds on the app's steady clock.</param>
     /// <param name="secondsSinceAnyInput">The system's "time since any keyboard or mouse input".</param>
     /// <param name="mouseButtonDown">True while any mouse button is held (a click or a drag in progress).</param>
-    public HandActivity Sample(double now, int cursorX, int cursorY, double secondsSinceAnyInput, bool mouseButtonDown)
+    /// <param name="keyDown">True while a key is held; only looked for in scroll mode.</param>
+    /// <param name="ownScrolling">
+    /// The app is sending wheel events, which can hide the user's input from
+    /// the system's counter: a cursor that changed place then counts as the hand.
+    /// </param>
+    public HandActivity Sample(
+        double now, int cursorX, int cursorY, double secondsSinceAnyInput, bool mouseButtonDown,
+        bool keyDown = false, bool ownScrolling = false)
     {
         var inputAt = now - secondsSinceAnyInput;
         var newInput = inputAt > _lastInputSeen + ClockSlack;
         var moved = _lastCursor is { } last && (last.X != cursorX || last.Y != cursorY);
         // A cursor that changed place although the system saw no input since
         // the last sample was moved by a program, not by a hand.
-        var byHand = moved && inputAt >= _lastSample - ClockSlack;
+        var byHand = moved && (ownScrolling || inputAt >= _lastSample - ClockSlack);
 
         if (byHand)
         {
             // The movement happened after the last sample and no later than
             // the last input the system saw.
-            var at = Math.Min(now, Math.Max(inputAt, _lastSample));
+            var at = ownScrolling ? now : Math.Min(now, Math.Max(inputAt, _lastSample));
             if (at > _lastMouseMove) _lastMouseMove = at;
         }
         else if (newInput && double.IsFinite(inputAt))
@@ -62,6 +69,8 @@ internal sealed class HandTracker
             // Input that left the cursor where it was: a key, a click, the wheel.
             _lastOtherInput = Math.Min(inputAt, now);
         }
+
+        if (keyDown) _lastOtherInput = now;
 
         if (inputAt > _lastInputSeen) _lastInputSeen = inputAt;
         _lastSample = now;

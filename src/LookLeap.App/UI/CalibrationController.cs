@@ -24,8 +24,10 @@ internal sealed record CalibrationProgress(
 
 /// <summary>
 /// Runs the calibration: shows the dots, collects the camera's readings for
-/// each one and fits the model. Five dots per display, centre first, then
-/// the four corners. Space starts, Enter saves, R tries again, Esc cancels.
+/// each one and fits the model. Nine dots per display, centre first, then
+/// the corners and the middle of each edge. Space starts, R tries again, Esc
+/// cancels. The result is saved by Enter, Space or a click, and by itself after
+/// ten seconds unless it is poor.
 /// The camera is driven by the coordinator, which forwards every reading to
 /// <see cref="Handle"/>. Texts, dots and timings are those of the Mac app.
 /// </summary>
@@ -36,7 +38,7 @@ internal sealed class CalibrationController
         public sealed record Intro : Phase;
         public sealed record Settling(int Index, double Since) : Phase;
         public sealed record Collecting(int Index, double Since) : Phase;
-        public sealed record Result(GazeModel Model, CalibrationQuality Quality) : Phase;
+        public sealed record Result(GazeModel Model, CalibrationQuality Quality, double Since) : Phase;
         public sealed record Failed(string Why) : Phase;
     }
 
@@ -47,6 +49,8 @@ internal sealed class CalibrationController
     /// <summary>A dot without enough readings gets this much longer before it is repeated.</summary>
     public const double ExtraTime = 3.0;
     public const int MaxRetriesPerDot = 2;
+    /// <summary>A result that is not poor saves itself after this long.</summary>
+    public const double SaveAfter = 10.0;
 
     /// <summary>Called once, with the new profile or null when cancelled.</summary>
     public Action<CalibrationProfile?>? OnFinish { get; set; }
@@ -66,7 +70,7 @@ internal sealed class CalibrationController
     {
         _layout = layout;
         _cameraId = cameraId;
-        _points = CalibrationPlan.PointsFor(layout);
+        _points = CalibrationPlan.Points(layout, CalibrationDetail.Precise);
         _recorder = new CalibrationRecorder(_points);
         _timer.Tick += (_, _) => Tick();
     }
@@ -78,7 +82,7 @@ internal sealed class CalibrationController
         {
             // One window per display. In the split test layout a "display" is
             // half of the primary display, and the window covers that half.
-            var window = new CalibrationForm(DisplayProvider.ToRectangle(screen.Frame), Key, Cancel);
+            var window = new CalibrationForm(DisplayProvider.ToRectangle(screen.Frame), Key, Cancel, Clicked);
             _windows.Add((screen.Id, window));
         }
         Render();
@@ -134,6 +138,12 @@ internal sealed class CalibrationController
     /// </summary>
     public void SimulateKey(CalibrationKey key) => Key(key);
 
+    /// <summary>The dot on display, or null when no dot is showing.</summary>
+    public CalibrationPoint? CurrentDot => Progress.DotIndex is { } index ? _points[index] : null;
+
+    /// <summary>How many dots this calibration shows in all.</summary>
+    public int DotCount => _points.Count;
+
     /// <summary>The window that covers <paramref name="screenId"/>, for the automated run's pictures.</summary>
     public Control? View(string screenId)
     {
@@ -156,17 +166,29 @@ internal sealed class CalibrationController
                 break;
             case CalibrationKey.Space:
                 if (_phase is Phase.Intro) StartDot(0);
+                else Accept();
                 break;
             case CalibrationKey.R:
                 if (_phase is Phase.Result or Phase.Failed) Restart();
                 break;
             case CalibrationKey.Enter:
-                if (_phase is Phase.Result result)
-                {
-                    Finish(new CalibrationProfile(
-                        _layout.Signature, _cameraId, DateTimeOffset.UtcNow, result.Model, result.Quality));
-                }
+                Accept();
                 break;
+        }
+    }
+
+    private void Clicked()
+    {
+        if (!_finished) Accept();
+    }
+
+    /// <summary>Saves the result, when there is one.</summary>
+    private void Accept()
+    {
+        if (_phase is Phase.Result result)
+        {
+            Finish(new CalibrationProfile(
+                _layout.Signature, _cameraId, DateTimeOffset.UtcNow, result.Model, result.Quality));
         }
     }
 
@@ -196,6 +218,14 @@ internal sealed class CalibrationController
         var now = AppInfo.Now;
         switch (_phase)
         {
+            case Phase.Result result:
+                // Saved by itself, so that a finished calibration is never lost by walking away.
+                if (result.Quality.Grade != CalibrationGrade.Poor && now - result.Since >= SaveAfter)
+                {
+                    Accept();
+                    return;
+                }
+                break;
             case Phase.Settling settling:
                 if (now - settling.Since >= SettleTime) _phase = new Phase.Collecting(settling.Index, now);
                 break;
@@ -231,7 +261,7 @@ internal sealed class CalibrationController
     {
         var result = GazeModel.Train(_recorder);
         _phase = result.IsSuccess
-            ? new Phase.Result(result.Model, result.Quality)
+            ? new Phase.Result(result.Model, result.Quality, AppInfo.Now)
             : new Phase.Failed(result.Error.Description);
         Render();
     }
@@ -301,8 +331,10 @@ internal sealed class CalibrationController
                     };
                     content = new CalibrationContent.Message(
                         $"Calibration: {PanelText.GradeName(result.Quality.Grade)} ({PanelText.Percent(result.Quality.Accuracy)}%)",
-                        string.Join("\n", lines) + "\n\n" + advice
-                        + "\n\nPress Enter to save.  R to try again.  Esc to cancel.");
+                        string.Join("\n", lines) + "\n\n" + advice + "\n\n" + PanelText.SaveNotice(
+                            result.Quality.Grade == CalibrationGrade.Poor
+                                ? null
+                                : Math.Max((int)Math.Ceiling(SaveAfter - (now - result.Since)), 1)));
                     break;
                 }
                 case Phase.Failed failed:

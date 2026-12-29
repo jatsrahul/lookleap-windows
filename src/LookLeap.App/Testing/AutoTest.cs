@@ -16,13 +16,14 @@ namespace LookLeap.App;
 ///
 /// In order: open the panel and take its picture; calibrate; play the
 /// scenario's steps in real time and note every cursor jump; open the panel
-/// again; write report.json and summary.txt; exit with 0 when every judged
-/// step passed, 1 when not, 2 when the run took too long.
+/// again; then the eye features (AutoTestEyes.cs); write report.json and
+/// summary.txt; exit with 0 when every judged step passed, 1 when not, 2
+/// when the run took too long.
 /// </summary>
-internal sealed class AutoTest
+internal sealed partial class AutoTest
 {
     /// <summary>The whole run must be over within this many seconds.</summary>
-    public const double Timeout = 150;
+    public const double Timeout = 220;
 
     private enum Stage
     {
@@ -36,6 +37,7 @@ internal sealed class AutoTest
         Playing,
         PanelAfter,
         Closing,
+        Eyes,
     }
 
     private sealed class JumpRecord
@@ -318,7 +320,13 @@ internal sealed class AutoTest
                 break;
 
             case Stage.Closing:
-                if (elapsed >= 0.3) Finish(timedOut: false);
+                if (elapsed < 0.3) return;
+                if (_calibrationCompleted) Enter(Stage.Eyes);
+                else Finish(timedOut: false);
+                break;
+
+            case Stage.Eyes:
+                EyeTick(elapsed);
                 break;
         }
     }
@@ -375,9 +383,8 @@ internal sealed class AutoTest
         }
     }
 
-    private void SaveWholePanel()
+    private void SaveWholePanel(string name = "panel-whole.png")
     {
-        const string name = "panel-whole.png";
         try
         {
             if (_app.Panel is not { } panel) return;
@@ -433,15 +440,20 @@ internal sealed class AutoTest
     /// <summary>Called by the coordinator each time the engine moves the cursor.</summary>
     public void NoteJump(string screenId, ScreenPoint sentTo)
     {
+        var eyes = _stage == Stage.Eyes;
         // The jump belongs to the frame whose reading has just been handled:
         // the oldest one still on its way through.
-        if (_replay.TagInFlight is not { } index || index < 0 || index >= _steps.Count)
+        var steps = eyes ? _eyeSteps : _steps;
+        var index = (_replay.TagInFlight ?? -1) - (eyes ? EyeStepTag : 0);
+        if (index < 0 || index >= steps.Count)
         {
+            // The eye features may move between displays while other footage plays.
+            if (eyes) return;
             _problems.Add($"The cursor jumped to {screenId} outside the scripted steps.");
             return;
         }
         var now = AppInfo.Now;
-        var step = _steps[index];
+        var step = steps[index];
         var record = new JumpRecord
         {
             Seconds = now - (step.StartedAt ?? now),
@@ -522,6 +534,7 @@ internal sealed class AutoTest
             var passed = index < _steps.Count && (_steps[index].Passed ?? false);
             if (!passed) allPassed = false;
         }
+        if (!EyesPassed) allPassed = false;
         var code = timedOut ? 2 : allPassed ? 0 : 1;
         var verdict = timedOut ? "TIMEOUT" : allPassed ? "PASS" : "FAIL";
 
@@ -627,6 +640,7 @@ internal sealed class AutoTest
             }).ToList(),
             ["calibration"] = CalibrationReport(),
             ["steps"] = StepReports(),
+            ["eyes"] = EyeReport(),
             ["totals"] = new Dictionary<string, object?>
             {
                 ["jumps"] = stats.Jumps,
@@ -681,6 +695,7 @@ internal sealed class AutoTest
                 lines.Add($"SCENARIO {step.Name}: expect={step.Expect.Text} not played" + (step.Expect.IsJudged ? " FAIL" : ""));
             }
         }
+        lines.AddRange(EyeSummary());
         var stats = _app.JumpStats;
         lines.Add("Totals: " + PanelText.Stats(stats.Jumps, stats.Undone));
         lines.Add(string.Create(CultureInfo.InvariantCulture,

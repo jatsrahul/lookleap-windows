@@ -15,10 +15,21 @@ internal sealed class Bench
     public const double Tick = 0.125;
 
     public static readonly ScreenPoint OnA = new(100, 100);
+    /// <summary>The middle of each screen (OnB below is the middle of B).</summary>
+    public static readonly ScreenPoint MidA = new(500, 400);
     public static readonly ScreenPoint OnB = new(1500, 400);
     /// <summary>Looking at the middle of each screen.</summary>
     public const double AtA = -0.3;
     public const double AtB = 0.3;
+    /// <summary>
+    /// In the learning tests the user sits a little differently than during the
+    /// calibration: the camera measures every yaw this much larger (five units
+    /// of noise). SeenA and SeenB are the middles of the screens as the camera
+    /// sees them then.
+    /// </summary>
+    public const double Lean = 0.1;
+    public const double SeenA = AtA + Lean;
+    public const double SeenB = AtB + Lean;
     /// <summary>A hand that is using the mouse. It also keeps the engine from jumping.</summary>
     public static readonly HandActivity Busy = new(SecondsSinceMouseMove: 0.5);
 
@@ -38,6 +49,26 @@ internal sealed class Bench
     {
         Engine = new LookLeapEngine(settings, profile);
     }
+
+    /// <summary>
+    /// A bench on which the user, sitting Lean further round than at the
+    /// calibration, has already corrected the engine once: they carried the
+    /// cursor to the middle of B and worked there. The engine has heard that
+    /// lesson and waits for a second one. The cursor is back on A; the eyes
+    /// have been on the middle of B all along.
+    /// </summary>
+    public static Bench Primed(LookLeapSettings? settings = null, CalibrationProfile? profile = null)
+    {
+        var bench = new Bench(profile ?? Profile(TwoScreens()), settings);
+        bench.Run(SeenB, 0.5, Busy);
+        Assert.Empty(bench.Cross(OnB));  // one correction alone changes nothing
+        bench.Cursor = OnA;
+        bench.Run(SeenB, 0.5, Busy);
+        return bench;
+    }
+
+    /// <summary>The learned shift in units of measurement noise, yaw only.</summary>
+    public double ShiftInUnits => Engine.Profile!.LearnedShift![0] / 0.02;
 
     /// <summary>One step. A null <paramref name="yaw"/> means the camera sees no face.</summary>
     public EngineOutput Step(double? yaw, HandActivity? hand = null)
@@ -81,7 +112,7 @@ internal sealed class Bench
     public List<double> Cross(
         ScreenPoint point, double seconds = 3.5, Func<double, (double? Yaw, HandActivity Hand)>? frame = null)
     {
-        frame ??= _ => (AtB, Busy);
+        frame ??= _ => (SeenB, Busy);
         Cursor = point;
         var learned = new List<double>();
         var steps = (int)Math.Round(seconds / Tick, MidpointRounding.AwayFromZero);
@@ -294,95 +325,136 @@ public class JumpStatsTests
     }
 }
 
+// What these tests are about: when a look was not followed and the user
+// carries the cursor across by hand, the engine compares what the camera
+// measures with what the calibration expects for the place the cursor was
+// put. Two such corrections that agree move a shift that is applied to the
+// measurements for every display; the calibration itself is never changed.
 public class LearningTests
 {
     private const double AtA = Bench.AtA;
     private const double AtB = Bench.AtB;
+    private const double Lean = Bench.Lean;
+    private const double SeenA = Bench.SeenA;
+    private const double SeenB = Bench.SeenB;
     private static readonly HandActivity Busy = Bench.Busy;
     private static readonly ScreenPoint OnA = Bench.OnA;
+    private static readonly ScreenPoint MidA = Bench.MidA;
     private static readonly ScreenPoint OnB = Bench.OnB;
     private static readonly List<double> AtTheEnd = [2.5];
 
     [Fact]
-    public void WorkingOnADisplayReachedByHandAddsADot()
+    public void TwoCorrectionsThatAgreeShiftTheWholeDesk()
     {
         var original = Profile(TwoScreens());
         var bench = new Bench(original);
-        bench.Run(0.34, 0.5, Busy);
-        // The user looks a little right of where the cursor ends up on B.
-        var learned = bench.Cross(new ScreenPoint(1250, 600), frame: _ => (0.34, Busy));
-        Assert.Equal(AtTheEnd, learned);  // one dot, in the step that ends the two seconds of gathering
+        bench.Run(SeenB, 0.5, Busy);
+
+        // The first correction: the cursor is carried to the middle of B, where
+        // the camera should measure a yaw of 0.3 and measures 0.4.
+        Assert.Empty(bench.Cross(OnB));
+        Assert.Equal(original, bench.Engine.Profile);
+
+        // The second, on the other display, says the same: 0.1 too much.
+        var learned = bench.Cross(MidA, frame: _ => (SeenA, Busy));
+        Assert.Equal(AtTheEnd, learned);  // in the step that ends the two seconds of gathering
 
         var now = bench.Engine.Profile!;
-        Assert.NotEqual(original, now);
+        Assert.Equal(original.Model, now.Model);  // the calibration itself is never touched
+        Assert.DoesNotContain(now.Model.Targets, t => t.Learned);
         Assert.Equal(original.LayoutSignature, now.LayoutSignature);
         Assert.Equal(original.Quality, now.Quality);
-        Assert.Equal(11, now.Model.Targets.Count);
-        Assert.Equal(original.Model.Targets, now.Model.Targets.Take(10));  // calibration dots are kept
-        Assert.DoesNotContain(now.Model.Targets.Take(10), t => t.Learned);
+        // Three quarters of the way, and only in the measurement that was off.
+        var shift = now.LearnedShift!;
+        Assert.Equal(GazeFeatures.Count, shift.Count);
+        Assert.Equal(0.75 * Lean, shift[0], 1e-3);
+        Assert.Equal(0, shift[1], 1e-3);
+        Assert.Equal([0, 0, 0, 0], shift.Skip(2));  // measurements the calibration does not use stay out
 
-        var dot = now.Model.Targets[10];
-        Assert.True(dot.Learned);
-        Assert.Equal("B", dot.ScreenID);
-        Assert.Equal(0.25, dot.U);
-        Assert.Equal(0.75, dot.V);
-        Assert.Equal(0.34, dot.Mean[0], 1e-9);
-        Assert.Equal(0, dot.Mean[1], 1e-9);
-        Assert.Equal(1, dot.Count);
-        Assert.Equal(original.Model.Scale.Select(s => s * s), dot.Variance);
-
-        // Same noise estimate, same measurements in use, refitted screens.
-        Assert.Equal(original.Model.Scale, now.Model.Scale);
-        Assert.Equal(original.Model.ActiveFeatures, now.Model.ActiveFeatures);
-        Assert.Equal(original.Model.FeatureSetName, now.Model.FeatureSetName);
-        Assert.Equal(original.Model.Regions[0], now.Model.Regions[0]);  // the other screen is untouched
-        var before = original.Model.Regions[1];
-        var after = now.Model.Regions[1];
-        Assert.Equal(0.2, before.Origin[0] + 0.25 * before.AlongU[0] + 0.75 * before.AlongV[0], 1e-9);
-        // The screen has moved towards what the camera saw.
-        Assert.True(after.Origin[0] + 0.25 * after.AlongU[0] + 0.75 * after.AlongV[0] > 0.21);
+        // The shift belongs to the whole desk. The right edge of A is at yaw
+        // -0.1; the camera now sees a look at it at 0.0, half-way to B, where
+        // it used to belong to neither display.
+        var before = original.Model.Classify([0, 0, 0, 0, 0, 0])!;
+        Assert.False(before.OnScreen);
+        Assert.Equal(0, before.Separation, 1e-9);
+        bench.Run(0, 1, Busy);
+        var after = bench.Step(0, Busy).Classification!;
+        Assert.Equal("A", after.Best);
+        Assert.True(after.OnScreen);
+        Assert.Equal(1.25, after.BestDistance, 0.05);
+        Assert.Equal(7.5, after.Separation, 0.1);
     }
 
     [Fact]
     public void TheLearnedProfileIsHandedOutOnlyInTheStepThatLearnedIt()
     {
-        var bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        var bench = Bench.Primed();
         bench.Cursor = OnB;
         var handedOut = new List<CalibrationProfile>();
         for (var i = 0; i < 40; i++)
         {
-            if (bench.Step(AtB, Busy).LearnedProfile is { } p)
+            if (bench.Step(SeenB, Busy).LearnedProfile is { } p)
             {
                 handedOut.Add(p);
                 Assert.Equal(p, bench.Engine.Profile);  // the engine uses it from now on
             }
         }
         Assert.Single(handedOut);
+        Assert.NotNull(handedOut[0].LearnedShift);
     }
 
     [Fact]
     public void NothingIsLearnedWhenSwitchedOff()
     {
         var original = Profile(TwoScreens());
-        var bench = new Bench(original, new LookLeapSettings { LearnFromMouse = false });
-        bench.Run(AtB, 0.5, Busy);
+        var bench = Bench.Primed(new LookLeapSettings { LearnFromMouse = false }, original);
         Assert.Empty(bench.Cross(OnB));
         Assert.Equal(original, bench.Engine.Profile);
-        Assert.Equal(1, bench.Engine.Stats.ManualCrossings);  // the statistics do not depend on the switch
+        Assert.Equal(3, bench.Engine.Stats.ManualCrossings);  // the statistics do not depend on the switch
     }
 
     [Fact]
-    public void SwitchingOffHalfWayDropsWhatWasGathered()
+    public void AShiftLearnedEarlierIsNotUsedWhileSwitchedOff()
     {
-        var bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        var shifted = Profile(TwoScreens()) with { LearnedShift = [0.075, 0, 0, 0, 0, 0] };
+        var off = new LookLeapSettings { LearnFromMouse = false };
+
+        var with = new Bench(shifted, off);
+        var without = new Bench(Profile(TwoScreens()), off);
+        foreach (var yaw in new[] { AtA, 0.0, AtB, 0.0, AtA, SeenB })
+        {
+            var a = with.Run(yaw, 1);
+            var b = without.Run(yaw, 1);
+            Assert.Equal(a.Select(o => o.Classification), b.Select(o => o.Classification));
+            Assert.Equal(a.Select(o => o.Jump?.ScreenID), b.Select(o => o.Jump?.ScreenID));
+        }
+        Assert.Equal(shifted, with.Engine.Profile);  // and it is kept for when the switch is turned on again
+
+        // Switched on, the same profile does shift the measurements.
+        var on = new Bench(shifted);
+        Assert.Equal("A", on.Step(0).Classification?.Best);
+        Assert.Equal(true, on.Step(0).Classification?.OnScreen);
+    }
+
+    [Fact]
+    public void SwitchingOffHalfWayDropsWhatWasGatheredAndWhatWasWaiting()
+    {
+        var bench = Bench.Primed();
         bench.Cursor = OnB;
-        bench.Run(AtB, 1.5, Busy);
+        bench.Run(SeenB, 1.5, Busy);
         bench.Engine.UpdateSettings(new LookLeapSettings { LearnFromMouse = false });
-        bench.Step(AtB, Busy);
+        bench.Step(SeenB, Busy);
         bench.Engine.UpdateSettings(new LookLeapSettings());
-        Assert.All(bench.Run(AtB, 3, Busy), output => Assert.Null(output.LearnedProfile));
+        Assert.All(bench.Run(SeenB, 3, Busy), output => Assert.Null(output.LearnedProfile));
+
+        // The lesson heard before the switch was turned off is gone as well:
+        // the next correction is a first one again, the one after it a second.
+        bench.Cursor = OnA;
+        bench.Run(SeenB, 0.5, Busy);
+        Assert.Empty(bench.Cross(OnB));
+        bench.Cursor = OnA;
+        bench.Run(SeenB, 0.5, Busy);
+        Assert.Equal(AtTheEnd, bench.Cross(OnB));
     }
 
     [Fact]
@@ -391,61 +463,53 @@ public class LearningTests
         var elsewhere = TwoScreens().With(1, s => s with { Frame = s.Frame with { Y = 300 } });
         var other = Profile(elsewhere);
         var bench = new Bench(other);
-        Assert.Equal(TrackingStatus.NeedsCalibration, bench.Step(AtB, Busy).Status);
+        Assert.Equal(TrackingStatus.NeedsCalibration, bench.Step(SeenB, Busy).Status);
         Assert.Empty(bench.Cross(OnB));
+        Assert.Empty(bench.Cross(MidA, frame: _ => (SeenA, Busy)));
         Assert.Equal(other, bench.Engine.Profile);
 
         // A crossing made before the calibration was loaded does not count.
         bench = new Bench(profile: null);
-        bench.Run(AtB, 0.5, Busy);
+        bench.Run(SeenB, 0.5, Busy);
         bench.Cursor = OnB;
-        bench.Run(AtB, 0.5, Busy);
+        bench.Run(SeenB, 0.5, Busy);
         bench.Engine.UpdateProfile(Profile(TwoScreens()));
-        Assert.All(bench.Run(AtB, 4, Busy), output => Assert.Null(output.LearnedProfile));
+        bench.Run(SeenB, 4, Busy);
+        Assert.Empty(bench.Cross(MidA, frame: _ => (SeenA, Busy)));  // this is the first that counts
     }
 
     [Fact]
     public void MeasurementsCountFromHalfASecondToTwoAndAHalfSeconds()
     {
         // A face only before and after the two seconds: nothing to learn from.
-        var bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
-        Assert.Empty(bench.Cross(OnB, frame: age => (age < 0.5 || age > 2.5 ? AtB : null, Busy)));
+        var bench = Bench.Primed();
+        Assert.Empty(bench.Cross(OnB, frame: age => (age < 0.5 || age > 2.5 ? SeenB : null, Busy)));
 
         // Both ends belong to the two seconds: these are five frames.
-        bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        bench = Bench.Primed();
         double[] five = [0.5, 1.0, 1.5, 2.0, 2.5];
-        Assert.Equal(AtTheEnd, bench.Cross(OnB, frame: age => (five.Contains(age) ? AtB : null, Busy)));
+        Assert.Equal(AtTheEnd, bench.Cross(OnB, frame: age => (five.Contains(age) ? SeenB : null, Busy)));
 
         // One of the five just too early: four frames are too few.
-        bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        bench = Bench.Primed();
         double[] four = [0.375, 1.0, 1.5, 2.0, 2.5];
-        Assert.Empty(bench.Cross(OnB, frame: age => (four.Contains(age) ? AtB : null, Busy)));
+        Assert.Empty(bench.Cross(OnB, frame: age => (four.Contains(age) ? SeenB : null, Busy)));
     }
 
     [Fact]
     public void FewerThanFiveFramesAreNotEnough()
     {
-        var bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
-        Assert.Empty(bench.Cross(OnB, frame: age => (age >= 1.0 && age < 1.5 ? AtB : null, Busy)));  // four frames
-        bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        var bench = Bench.Primed();
+        Assert.Empty(bench.Cross(OnB, frame: age => (age >= 1.0 && age < 1.5 ? SeenB : null, Busy)));  // four frames
+        bench = Bench.Primed();
         Assert.Equal(
-            AtTheEnd, bench.Cross(OnB, frame: age => (age >= 1.0 && age <= 1.5 ? AtB : null, Busy)));  // five frames
+            AtTheEnd, bench.Cross(OnB, frame: age => (age >= 1.0 && age <= 1.5 ? SeenB : null, Busy)));  // five frames
     }
 
     [Fact]
     public void TheHandsMustHaveBeenAtWorkInTheLastTwoSeconds()
     {
-        static List<double> Learned(HandActivity hand)
-        {
-            var bench = new Bench();
-            bench.Run(AtB, 0.5, Busy);
-            return bench.Cross(OnB, frame: _ => (AtB, hand));
-        }
+        static List<double> Learned(HandActivity hand) => Bench.Primed().Cross(OnB, frame: _ => (SeenB, hand));
         Assert.Empty(Learned(new HandActivity(SecondsSinceMouseMove: 5)));  // the mouse was let go long ago
         Assert.Empty(Learned(HandActivity.Idle));
         Assert.Equal(AtTheEnd, Learned(new HandActivity(SecondsSinceMouseMove: 2.0)));
@@ -453,35 +517,32 @@ public class LearningTests
         Assert.Equal(AtTheEnd, Learned(new HandActivity(SecondsSinceMouseMove: 60, SecondsSinceKey: 0.3)));  // typing counts
 
         // The hands rest during most of the two seconds: only four frames count.
-        var resting = new Bench();
-        resting.Run(AtB, 0.5, Busy);
+        var resting = Bench.Primed();
         Assert.Empty(resting.Cross(
-            OnB, frame: age => (AtB, age < 1.0 ? Busy : new HandActivity(SecondsSinceMouseMove: 9))));
+            OnB, frame: age => (SeenB, age < 1.0 ? Busy : new HandActivity(SecondsSinceMouseMove: 9))));
     }
 
     [Fact]
     public void LeavingTheDisplayAbandonsTheAttempt()
     {
-        var bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        var bench = Bench.Primed();
         var crossed = bench.T;
         bench.Cursor = OnB;
-        bench.Run(AtB, 1, Busy);
+        bench.Run(SeenB, 1, Busy);
         // Back to A for half a second, then to B again.
         bench.Cursor = OnA;
-        bench.Run(AtB, 0.5, Busy);
+        bench.Run(SeenB, 0.5, Busy);
         var crossedAgain = bench.T;
         bench.Cursor = OnB;
         var learnedAt = new List<double>();
         for (var i = 0; i < 32; i++)
         {
             var time = bench.T;
-            if (bench.Step(AtB, Busy).LearnedProfile is not null) learnedAt.Add(time);
+            if (bench.Step(SeenB, Busy).LearnedProfile is not null) learnedAt.Add(time);
         }
         Assert.Equal(crossed + 1.5, crossedAgain);
         // Counted from the second crossing; nothing from the first.
         Assert.Equal([crossedAgain + 2.5], learnedAt);
-        Assert.Equal(11, bench.Engine.Profile?.Model.Targets.Count);
     }
 
     [Fact]
@@ -490,31 +551,188 @@ public class LearningTests
         var original = Profile(TwoScreens());
         var bench = new Bench(original);
         bench.Run(AtA, 0.5, Busy);
-        // The mouse goes to B; the eyes stay on the film on A.
-        Assert.Empty(bench.Cross(OnB, frame: _ => (AtA, Busy)));
+        // The mouse goes to B; the eyes stay on the film on A. However often
+        // that happens and however alike the crossings are, it teaches nothing:
+        // the camera is thirty units of noise from where the cursor was put,
+        // and no change of posture is that large.
+        for (var i = 0; i < 4; i++)
+        {
+            Assert.Empty(bench.Cross(OnB, frame: _ => (AtA, Busy)));
+            bench.Cursor = OnA;
+            bench.Run(AtA, 0.5, Busy);
+        }
         Assert.Equal(original, bench.Engine.Profile);
     }
 
     [Fact]
-    public void TheMeasurementsMustLieWithinAThirdOfTheScreenFromIt()
+    public void CrossingsWithoutLookingTeachNothingEvenWhenTheEyesAreNearTheBorder()
     {
-        static List<double> Learned(double yaw)
+        // The eyes rest on the right edge of A (yaw -0.1) while the hand puts
+        // the cursor just across the border, a twentieth into B, where a yaw of
+        // 0.12 is expected. That is eleven units off: not too large to be a
+        // change of posture. But the camera sees the user on A, not at B, and
+        // such a lesson only ever supports a clear one. Alone, however often
+        // it is repeated, it changes nothing.
+        var original = Profile(TwoScreens());
+        var bench = new Bench(original);
+        var nearBorder = new ScreenPoint(1050, 400);
+        bench.Run(-0.1, 0.5, Busy);
+        for (var i = 0; i < 5; i++)
         {
-            var bench = new Bench();
-            bench.Run(yaw, 0.5, Busy);
-            return bench.Cross(OnB, frame: _ => (yaw, Busy));
+            Assert.Empty(bench.Cross(nearBorder, frame: _ => (-0.1, Busy)));
+            bench.Cursor = OnA;
+            bench.Run(-0.1, 0.5, Busy);
         }
-        // B ends at yaw 0.5. It is 25 noise units across the diagonal, so the
-        // limit is 0.35 x 25 = 8.75 units, which is 0.175 of yaw.
+        Assert.Equal(original, bench.Engine.Profile);
+    }
+
+    [Fact]
+    public void ALessonSeenOnTheOtherDisplaySupportsAClearOne()
+    {
+        // The same measurements as in the test before, but this time they are
+        // true: the user sits 0.22 further to the left as the camera sees it,
+        // and does look at the left edge of B. Then they carry the cursor to
+        // the middle of A, and the camera sees them at A, 0.22 off. That is
+        // clear, the earlier lesson agrees with it, and the shift is learned.
+        var bench = new Bench();
+        var nearBorder = new ScreenPoint(1050, 400);
+        bench.Run(-0.1, 0.5, Busy);
+        Assert.Empty(bench.Cross(nearBorder, frame: _ => (-0.1, Busy)));
+        Assert.Equal(AtTheEnd, bench.Cross(MidA, frame: _ => (AtA - 0.22, Busy)));
+        Assert.Equal(0.75 * -11, bench.ShiftInUnits, 0.05);
+    }
+
+    /// <summary>Three corrections in which the camera measures units of noise more than expected on B.</summary>
+    private static List<double> LearnedOff(double units)
+    {
+        var bench = new Bench();
+        var yaw = AtB + units * 0.02;
+        bench.Run(yaw, 0.5, Busy);
+        var all = new List<double>();
+        for (var i = 0; i < 3; i++)
+        {
+            all.AddRange(bench.Cross(OnB, frame: _ => (yaw, Busy)));
+            bench.Cursor = OnA;
+            bench.Run(yaw, 0.5, Busy);
+        }
+        return all;
+    }
+
+    [Fact]
+    public void ASmallDifferenceTeachesNothing()
+    {
+        // The camera measures within three units of noise of what the
+        // calibration expects for the place of the cursor: the look was missed
+        // for some other reason, and there is nothing to learn. Three units is
+        // the margin within which a frame counts as "on" a display.
+        Assert.Empty(LearnedOff(0));
+        Assert.Empty(LearnedOff(2.9));
+        Assert.Empty(LearnedOff(-2.9));
+        Assert.Equal(AtTheEnd, LearnedOff(3.1));  // at the second of the three corrections
+    }
+
+    [Fact]
+    public void ADifferenceLargerThanHalfADisplayIsNotBelieved()
+    {
+        // A display measures 25 units of noise from corner to corner. Half of
+        // that is the most the engine will take for a change of posture.
         var model = SimpleModel();
         Assert.Equal(25, model.SpanOf(model.Regions[1]), 1e-9);
-        Assert.Equal(AtTheEnd, Learned(0.66));  // 8 units past the edge
-        Assert.Empty(Learned(0.69));  // 9.5 units past the edge
+        Assert.Equal(AtTheEnd, LearnedOff(12.4));
+        Assert.Empty(LearnedOff(12.6));
+    }
+
+    [Fact]
+    public void TwoCorrectionsThatDisagreeChangeNothing()
+    {
+        // Five units too far right on B, then five units too far left on A:
+        // whatever made these two looks miss, it was not one change of posture.
+        var bench = new Bench();
+        bench.Run(SeenB, 0.5, Busy);
+        Assert.Empty(bench.Cross(OnB));
+        Assert.Empty(bench.Cross(MidA, frame: _ => (AtA - Lean, Busy)));
+        Assert.Null(bench.Engine.Profile?.LearnedShift);
+        // Each of the two is still waiting for one that agrees with it.
+        Assert.Equal(AtTheEnd, bench.Cross(OnB));
+        Assert.Equal(3.75, bench.ShiftInUnits, 0.05);
+    }
+
+    [Fact]
+    public void AHeadThatWasTurningTeachesNothing()
+    {
+        // During the two seconds the head goes from B to A: the average is a
+        // place between the displays that nobody looked at.
+        var bench = Bench.Primed();
+        Assert.Empty(bench.Cross(OnB, frame: age => (age < 1.5 ? SeenB : SeenB - 0.1, Busy)));
+        // The same frames held still are learned.
+        bench = Bench.Primed();
+        Assert.Equal(AtTheEnd, bench.Cross(OnB));
+    }
+
+    [Fact]
+    public void GoingBackToTheCalibrationNeedsOnlyOneCorrection()
+    {
+        var original = Profile(TwoScreens());
+        var bench = Bench.Primed(profile: original);
+        Assert.Equal(AtTheEnd, bench.Cross(OnB));
+        Assert.NotNull(bench.Engine.Profile?.LearnedShift);
+
+        // Later the user sits as they did when the calibration was made. One
+        // correction in which the camera measures just what the calibration
+        // expects is enough: the shift is dropped, all of it, at once.
+        bench.Run(AtB, 10, Busy);
+        Assert.Equal(AtTheEnd, bench.Cross(MidA, frame: _ => (AtA, Busy)));
+        Assert.Equal(original, bench.Engine.Profile);  // exactly the calibration again
+    }
+
+    [Fact]
+    public void TheShiftIsBounded()
+    {
+        // The user leans twelve units, and later twenty-one. Each correction
+        // is believable by itself, but the shift stops at half a display.
+        var bench = new Bench();
+        var posture = 0.24;
+        bench.Run(AtB + posture, 0.5, Busy);
+        Assert.Empty(bench.Cross(OnB, frame: _ => (AtB + posture, Busy)));
+        Assert.Equal(AtTheEnd, bench.Cross(MidA, frame: _ => (AtA + posture, Busy)));
+        Assert.Equal(9, bench.ShiftInUnits, 0.05);
+
+        posture = 0.42;
+        bench.Run(AtA + posture, 10, Busy);
+        Assert.Empty(bench.Cross(OnB, frame: _ => (AtB + posture, Busy)));
+        Assert.Equal(AtTheEnd, bench.Cross(MidA, frame: _ => (AtA + posture, Busy)));
+        Assert.Equal(12.5, bench.ShiftInUnits, 1e-9);
+    }
+
+    [Fact]
+    public void ANewCalibrationStartsWithNothingLearned()
+    {
+        var original = Profile(TwoScreens());
+        var bench = Bench.Primed(profile: original);
+        Assert.Equal(AtTheEnd, bench.Cross(OnB));
+        Assert.NotNull(bench.Engine.Profile?.LearnedShift);
+
+        // "Calibrate" makes a new profile and hands it to the engine.
+        var fresh = Profile(TwoScreens());
+        Assert.Null(fresh.LearnedShift);
+        bench.Engine.UpdateProfile(fresh);
+        Assert.Equal(original, bench.Engine.Profile);
+        Assert.Equal(false, bench.Step(0, Busy).Classification?.OnScreen);  // no shift is applied
+
+        // A lesson that was waiting belongs to the calibration before.
+        bench = Bench.Primed(profile: original);
+        bench.Engine.UpdateProfile(fresh);
+        Assert.Empty(bench.Cross(OnB));  // the first for the new calibration
+        bench.Cursor = OnA;
+        bench.Run(SeenB, 0.5, Busy);
+        Assert.Equal(AtTheEnd, bench.Cross(OnB));
     }
 
     [Fact]
     public void AtMostThirtyLearnedDotsPerDisplayAndTheOldestGoFirst()
     {
+        // The engine no longer adds dots to a calibration, but profiles saved
+        // by earlier versions contain them and the model still keeps this rule.
         var model = SimpleModel();
         // Thirty learned dots on B, marked by their height on the screen, and one on A.
         for (var i = 0; i < 30; i++)
@@ -524,12 +742,9 @@ public class LearningTests
         }
         model = model.AddingLearnedDot(Seen("A", 0.5, 0.5), "A", 0.5, 0.5)!;
         Assert.Equal(41, model.Targets.Count);
+        model = model.AddingLearnedDot(Seen("B", 0.5, 0.5), "B", 0.5, 0.5)!;
 
-        var bench = new Bench(Profile(TwoScreens(), model));
-        bench.Run(AtB, 0.5, Busy);
-        Assert.Equal(AtTheEnd, bench.Cross(OnB));
-
-        var targets = bench.Engine.Profile!.Model.Targets;
+        var targets = model.Targets;
         Assert.Equal(41, targets.Count);
         Assert.Equal(10, targets.Count(t => !t.Learned));  // calibration dots are never dropped
         var learnedOnB = targets.Where(t => t.Learned && t.ScreenID == "B").ToArray();
@@ -540,7 +755,20 @@ public class LearningTests
     }
 
     [Fact]
-    public void ARefitThatFailsKeepsTheOldModel()
+    public void AProfileWithDotsLearnedByAnEarlierVersionIsLeftAsItIs()
+    {
+        // Such a profile still works, and the engine neither adds to its dots
+        // nor removes them: only a new calibration does away with them.
+        var model = SimpleModel().AddingLearnedDot(Seen("B", 0.5, 0.5), "B", 0.5, 0.5)!;
+        var old = Profile(TwoScreens(), model);
+        var bench = Bench.Primed(profile: old);
+        Assert.Equal(AtTheEnd, bench.Cross(OnB));
+        Assert.Equal(model, bench.Engine.Profile?.Model);
+        Assert.NotNull(bench.Engine.Profile?.LearnedShift);
+    }
+
+    [Fact]
+    public void ADotThatCannotBeFittedGivesNoModel()
     {
         // A damaged profile: the dots of B are missing, so after one more dot
         // on A all dots sit on one display and nothing can be fitted to them.
@@ -549,12 +777,27 @@ public class LearningTests
             whole.Targets.Where(t => t.ScreenID != "B").ToArray(), whole.Regions, whole.ActiveFeatures,
             whole.Scale, whole.FeatureSetName, whole.TypicalSpan);
         Assert.Null(model.AddingLearnedDot(Seen("A", 0.5, 0.5), "A", 0.5, 0.5));
+    }
 
-        var damaged = Profile(TwoScreens(), model);
-        var bench = new Bench(damaged) { Cursor = OnB };
-        bench.Run(AtA, 0.5, Busy);
-        Assert.Empty(bench.Cross(OnA, frame: _ => (AtA, Busy)));
-        Assert.Equal(damaged, bench.Engine.Profile);
+    [Fact]
+    public void ADisplayWithoutAPatchTeachesNothing()
+    {
+        // One dot per display (a quick calibration): the model knows where the
+        // middle of each display is, but not what the camera should measure
+        // for any other place on it. There is nothing to compare a correction with.
+        var targets = new[] { "A", "B" }
+            .Select(id => new TargetStats(id, 0.5, 0.5, Seen(id, 0.5, 0.5), [0.0004, 0.0004, 0, 0, 0, 0], 20))
+            .ToArray();
+        var quick = Profile(TwoScreens(), GazeModel.Fit(targets, FeatureSet.Candidates[0])!);
+        var bench = new Bench(quick);
+        bench.Run(SeenB, 0.5, Busy);
+        for (var i = 0; i < 3; i++)
+        {
+            Assert.Empty(bench.Cross(OnB));
+            bench.Cursor = OnA;
+            bench.Run(SeenB, 0.5, Busy);
+        }
+        Assert.Equal(quick, bench.Engine.Profile);
     }
 
     [Fact]
@@ -580,14 +823,15 @@ public class LearningTests
     [Fact]
     public void NothingIsLearnedWithinThreeSecondsOfAJump()
     {
-        // The engine jumps to B; the user takes the cursor back to A by hand
-        // `after` seconds later and works there.
+        // One lesson is waiting. The engine jumps to B; the user takes the
+        // cursor back to A by hand `after` seconds later and works there.
         static (List<double> Ages, JumpStats Stats) Learned(double after)
         {
-            var bench = new Bench();
+            var bench = Bench.Primed();
+            bench.Run(AtA, 1.5);
             var jumped = bench.JumpToB();
             bench.Run(AtB, jumped + after - bench.T);
-            var ages = bench.Cross(OnA, frame: _ => (AtA, Busy));
+            var ages = bench.Cross(MidA, frame: _ => (SeenA, Busy));
             return (ages, bench.Engine.Stats);
         }
         Assert.Empty(Learned(1).Ages);
@@ -598,16 +842,25 @@ public class LearningTests
     }
 
     [Fact]
-    public void AJumpEndsTheGathering()
+    public void AJumpEndsTheGatheringAndWhatWasGatheredStillCounts()
     {
-        var bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        // After a change of posture the cursor is often taken away again
+        // before the two seconds are up. Five frames had been gathered by then.
+        var bench = Bench.Primed();
         bench.Cursor = OnB;
-        bench.Run(AtB, 1, Busy);
+        bench.Run(SeenB, 1.125, Busy);
         // The user lets go of the mouse and looks back at A: the engine jumps.
-        var outputs = bench.Run(AtA, 4);
+        var outputs = bench.Run(SeenA, 4);
         Assert.Equal(1, bench.Engine.Stats.Jumps);
-        Assert.All(outputs, output => Assert.Null(output.LearnedProfile));
+        var learned = Assert.Single(outputs, o => o.LearnedProfile is not null);
+        Assert.Equal("A", learned.Jump?.ScreenID);  // in the step of the jump
+
+        // Four frames are too few, as always.
+        bench = Bench.Primed();
+        bench.Cursor = OnB;
+        bench.Run(SeenB, 1, Busy);
+        Assert.All(bench.Run(SeenA, 4), output => Assert.Null(output.LearnedProfile));
+        Assert.Equal(1, bench.Engine.Stats.Jumps);
     }
 
     [Fact]
@@ -616,47 +869,45 @@ public class LearningTests
         var drag = new HandActivity(SecondsSinceMouseMove: 0.5, MouseButtonDown: true);
 
         // Something is dragged across: no attempt starts.
-        var bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
-        Assert.Empty(bench.Cross(OnB, frame: age => (AtB, age == 0 ? drag : Busy)));
+        var bench = Bench.Primed();
+        Assert.Empty(bench.Cross(OnB, frame: age => (SeenB, age == 0 ? drag : Busy)));
 
         // Frames with the button down are left out. The button is up at the
         // crossing, for four frames of the two seconds and at the end: too few.
-        bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        bench = Bench.Primed();
         double[] four = [0, 1.0, 1.125, 1.25, 2.5];
-        Assert.Empty(bench.Cross(OnB, frame: age => (AtB, four.Contains(age) ? Busy : drag)));
+        Assert.Empty(bench.Cross(OnB, frame: age => (SeenB, four.Contains(age) ? Busy : drag)));
         // One frame more with the button up is enough.
-        bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
+        bench = Bench.Primed();
         double[] five = [.. four, 1.375];
-        Assert.Equal(AtTheEnd, bench.Cross(OnB, frame: age => (AtB, five.Contains(age) ? Busy : drag)));
+        Assert.Equal(AtTheEnd, bench.Cross(OnB, frame: age => (SeenB, five.Contains(age) ? Busy : drag)));
 
         // The button is down at the moment of deciding.
-        bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
-        Assert.Empty(bench.Cross(OnB, frame: age => (AtB, age == 2.5 ? drag : Busy)));
+        bench = Bench.Primed();
+        Assert.Empty(bench.Cross(OnB, frame: age => (SeenB, age == 2.5 ? drag : Busy)));
 
         // A click in between costs one frame and nothing else.
-        bench = new Bench();
-        bench.Run(AtB, 0.5, Busy);
-        Assert.Equal(AtTheEnd, bench.Cross(OnB, frame: age => (AtB, age == 1.0 ? drag : Busy)));
+        bench = Bench.Primed();
+        Assert.Equal(AtTheEnd, bench.Cross(OnB, frame: age => (SeenB, age == 1.0 ? drag : Busy)));
     }
 
     [Fact]
-    public void AtMostOneLearnedDotInTenSeconds()
+    public void AtMostOneChangeInTenSeconds()
     {
-        // A dot is learned on B; `gap` seconds after it a second attempt, on A, comes to its end.
+        // The shift has just been changed. The user leans further, to twice
+        // as much. A correction that ends `gap` seconds after the change is
+        // followed by another one: do the two together change the shift?
         static List<double> Second(double gap)
         {
-            var bench = new Bench();
-            bench.Run(AtB, 0.5, Busy);
+            var bench = Bench.Primed();
             Assert.Equal(AtTheEnd, bench.Cross(OnB, seconds: 2.5));
             var first = bench.T - Bench.Tick;
-            bench.Run(AtB, first + gap - 2.5 - bench.T, Busy);
-            return bench.Cross(OnA, frame: _ => (AtA, Busy));
+            bench.Run(SeenB + Lean, first + gap - 2.5 - bench.T, Busy);
+            Assert.Empty(bench.Cross(MidA, seconds: 2.5, frame: _ => (SeenA + Lean, Busy)));
+            Assert.Equal(first + gap, bench.T - Bench.Tick);
+            return bench.Cross(OnB, frame: _ => (SeenB + Lean, Busy));
         }
-        Assert.Empty(Second(4));
+        Assert.Empty(Second(4));  // the correction came too soon and was not even heard
         Assert.Empty(Second(9.875));
         Assert.Equal(AtTheEnd, Second(10));
     }
@@ -681,6 +932,29 @@ public class LearningTests
         var back = LookLeapJson.DecodeGazeModel(LookLeapJson.Encode(learned));
         Assert.Equal(learned, back);
         Assert.Equal(Enumerable.Repeat(false, 10).Append(true), back.Targets.Select(t => t.Learned));
+    }
+
+    [Fact]
+    public void TheLearnedShiftIsSavedWithTheProfileAndOptionalWhenReading()
+    {
+        // A profile in which nothing was learned is written exactly as before:
+        // without the key. That is also what every older file looks like.
+        var plain = Profile(TwoScreens());
+        var written = JsonNode.Parse(LookLeapJson.Encode(plain))!.AsObject();
+        Assert.Equal(
+            ["cameraID", "createdAt", "layoutSignature", "model", "quality", "version"],
+            written.Select(pair => pair.Key).Order(StringComparer.Ordinal));
+        Assert.Equal(plain, LookLeapJson.DecodeProfile(LookLeapJson.Encode(plain)));
+
+        // What was learned survives the file, in the profile and in the stored state.
+        var bench = Bench.Primed(profile: plain);
+        Assert.Equal(AtTheEnd, bench.Cross(OnB));
+        var learned = bench.Engine.Profile!;
+        Assert.Equal(learned, LookLeapJson.DecodeProfile(LookLeapJson.Encode(learned)));
+        var state = new StoredState();
+        state.Save(learned);
+        var back = LookLeapJson.DecodeStoredState(LookLeapJson.Encode(state));
+        Assert.Equal(learned.LearnedShift, back.Profiles[learned.Key].LearnedShift);
     }
 
     [Fact]

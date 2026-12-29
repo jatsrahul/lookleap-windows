@@ -170,11 +170,11 @@ jobs:
             -ArgumentList '--test-layout', 'split', '--replay', 'tests\Fixtures\clips', '--autotest', 'ci-results\autotest' `
             -RedirectStandardOutput ci-results\autotest.log -RedirectStandardError ci-results\autotest-errors.log
           $null = $app.Handle
-          # The app gives itself 150 s; this watchdog allows 180 s before it steps in.
-          if (-not $app.WaitForExit(180000)) {
+          # The app gives itself 220 s; this watchdog allows 240 s before it steps in.
+          if (-not $app.WaitForExit(240000)) {
             try { ./scripts/screenshot.ps1 ci-results/autotest-stuck.png } catch { }
             Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
-            Add-Content ci-results\autotest-errors.log "watchdog: the run was still going after 180 s and was stopped"
+            Add-Content ci-results\autotest-errors.log "watchdog: the run was still going after 240 s and was stopped"
             Get-Content ci-results\autotest.log
             Get-Content ci-results\autotest-errors.log
             exit 3

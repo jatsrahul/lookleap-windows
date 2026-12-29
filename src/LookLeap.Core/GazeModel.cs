@@ -250,7 +250,7 @@ public sealed class GazeModel : IEquatable<GazeModel>
     }
 
     /// <summary>Least-squares plane through the dots of one screen, feature by feature.</summary>
-    private static ScreenRegion RegionFor(string id, IReadOnlyList<TargetStats> dots)
+    internal static ScreenRegion RegionFor(string id, IReadOnlyList<TargetStats> dots)
     {
         const int n = GazeFeatures.Count;
         var fallback = new ScreenRegion(
@@ -322,6 +322,75 @@ public sealed class GazeModel : IEquatable<GazeModel>
 
     /// <summary>The diagonal of a screen's patch, in noise units.</summary>
     internal double SpanOf(ScreenRegion region) => SpanOf(region, ActiveFeatures, Scale, TypicalSpan);
+
+    /// <summary>
+    /// How far from a screen, in noise units, a frame may lie and still count
+    /// as "on" it.
+    /// </summary>
+    internal double OnScreenLimit(ScreenRegion region) =>
+        Numbers.Max(OnScreenFraction * SpanOf(region), OnScreenMinimum);
+
+    /// <summary>
+    /// What the camera is expected to measure while the user looks at
+    /// position (u, v) of a screen, or null for a screen without a patch.
+    /// </summary>
+    internal double[]? Expected(ScreenRegion region, double u, double v)
+    {
+        if (!region.IsPatch) return null;
+        var values = new double[GazeFeatures.Count];
+        for (var i = 0; i < values.Length; i++)
+        {
+            values[i] = region.Origin[i] + u * region.AlongU[i] + v * region.AlongV[i];
+        }
+        return values;
+    }
+
+    /// <summary>
+    /// How far down a display's patch the measurements fall when the answer is
+    /// free to lie beyond the top or the bottom edge (below 0 or above 1).
+    /// <see cref="Distance"/> answers the same question but stops at the edges.
+    /// Null for a display without a patch, or one whose patch is so thin that
+    /// across and down cannot be told apart.
+    /// </summary>
+    internal double? FreeHeight(IReadOnlyList<double> features, ScreenRegion region)
+    {
+        if (!region.IsPatch) return null;
+        // The same least-squares problem as in Distance, solved without the
+        // limits of the unit square.
+        double gu = 0.0, gv = 0.0, suu = 0.0, svv = 0.0, suv = 0.0;
+        foreach (var i in ActiveFeatures)
+        {
+            var g = (features[i] - region.Origin[i]) / Scale[i];
+            var bu = region.AlongU[i] / Scale[i];
+            var bv = region.AlongV[i] / Scale[i];
+            gu += g * bu;
+            gv += g * bv;
+            suu += bu * bu;
+            svv += bv * bv;
+            suv += bu * bv;
+        }
+        var det = suu * svv - suv * suv;
+        if (!(det > 1e-9 * Numbers.Max(suu * svv, 1e-12))) return null;
+        return (gv * suu - gu * suv) / det;
+    }
+
+    /// <summary>
+    /// How different the camera's measurements are for two places on one
+    /// display, in units of measurement noise. A display that fills little
+    /// of what the camera can tell apart (a small or distant one) gives small
+    /// numbers even for places far apart on it. Null for a display without a patch.
+    /// </summary>
+    internal double? NoiseUnits((double U, double V) a, (double U, double V) b, ScreenRegion region)
+    {
+        if (!region.IsPatch) return null;
+        var sum = 0.0;
+        foreach (var i in ActiveFeatures)
+        {
+            var d = ((a.U - b.U) * region.AlongU[i] + (a.V - b.V) * region.AlongV[i]) / Scale[i];
+            sum += d * d;
+        }
+        return Math.Sqrt(sum);
+    }
 
     /// <summary>
     /// Distance from the measurements to the nearest point of the screen, in
@@ -413,7 +482,7 @@ public sealed class GazeModel : IEquatable<GazeModel>
         var d1 = first.Distance;
         var d2 = ranked.Count > 1 ? ranked[1].Distance : double.PositiveInfinity;
         var size = SpanOf(first.Region);
-        var onScreen = d1 <= Numbers.Max(OnScreenFraction * size, OnScreenMinimum);
+        var onScreen = d1 <= OnScreenLimit(first.Region);
         var away = d1 > Numbers.Max(AwayFraction * size, AwayMinimum);
         return new Classification(
             first.Region.ScreenID, d1, ranked.Count > 1 ? ranked[1].Region.ScreenID : null, d2,
