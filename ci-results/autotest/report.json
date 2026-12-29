@@ -1,5 +1,5 @@
 {
-  "analysisMillisecondsPerFrame": 13.09,
+  "analysisMillisecondsPerFrame": 8.862,
   "appVersion": "0.3.0",
   "calibration": {
     "accuracy": 1,
@@ -33,17 +33,17 @@
       "name": "Right half"
     }
   ],
-  "durationSeconds": 136.752,
-  "exitCode": 1,
+  "durationSeconds": 137.486,
+  "exitCode": 0,
   "eyes": {
     "blinkJudged": true,
     "blinkPlayed": true,
-    "blinkStartedScrolling": false,
+    "blinkStartedScrolling": true,
     "dots": 18,
     "gazeLandings": 2,
     "linesAsked": 81,
     "linesPosted": 81,
-    "pass": false,
+    "pass": true,
     "pillShown": true,
     "preciseProfileInUse": true,
     "shortcutStartedScrolling": true,
@@ -53,12 +53,12 @@
         "jumps": [
           {
             "landedAt": [
-              272,
+              6,
               761
             ],
             "screen": 1,
             "sentTo": [
-              272,
+              6,
               761
             ]
           }
@@ -70,13 +70,13 @@
         "jumps": [
           {
             "landedAt": [
-              955,
-              351
+              923,
+              281
             ],
             "screen": 2,
             "sentTo": [
-              955,
-              351
+              923,
+              281
             ]
           }
         ],
@@ -99,12 +99,12 @@
     "scroll-pill.png"
   ],
   "problems": [],
-  "result": "FAIL",
+  "result": "PASS",
   "steps": [
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.321,
+      "firstJumpDelay": 0.218,
       "frames": 46,
       "index": 1,
       "judged": true,
@@ -116,7 +116,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.321,
+          "seconds": 0.218,
           "sentTo": [
             256,
             384
@@ -130,7 +130,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 0.509,
+      "firstJumpDelay": 0.513,
       "frames": 25,
       "index": 2,
       "judged": true,
@@ -142,7 +142,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 0.509,
+          "seconds": 0.513,
           "sentTo": [
             768,
             384
@@ -156,7 +156,7 @@
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.821,
+      "firstJumpDelay": 0.824,
       "frames": 26,
       "index": 3,
       "judged": true,
@@ -168,7 +168,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.821,
+          "seconds": 0.824,
           "sentTo": [
             256,
             384
@@ -194,7 +194,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 0.617,
+      "firstJumpDelay": 0.619,
       "frames": 26,
       "index": 5,
       "judged": true,
@@ -206,7 +206,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 0.617,
+          "seconds": 0.619,
           "sentTo": [
             768,
             384
@@ -220,7 +220,7 @@
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.314,
+      "firstJumpDelay": 0.418,
       "frames": 21,
       "index": 6,
       "judged": true,
@@ -232,7 +232,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.314,
+          "seconds": 0.418,
           "sentTo": [
             256,
             384
@@ -306,7 +306,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 0.521,
+      "firstJumpDelay": 0.416,
       "frames": 23,
       "index": 12,
       "judged": true,
@@ -318,7 +318,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 0.521,
+          "seconds": 0.416,
           "sentTo": [
             768,
             384
