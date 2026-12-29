@@ -3,10 +3,9 @@
 This page says what the tests cover, how to run them, and, plainly, what has
 not been run yet.
 
-**Nothing has run on a real Windows PC so far.** The first run of the build
-workflow (`.github/workflows/ci.yml`) will be the first time any of this
-executes on Windows. Until then every Windows-specific statement below is
-"written and compiled", not "seen working".
+**Everything below runs on GitHub's Windows build machines; nobody has reported a run on a real desk
+yet.** Version 0.3.0 (29 December 2026): 330 tests pass and so does the end-to-end run of the real app
+with recorded footage, the eye features included. See `ci-results/summary.txt`.
 
 ## The test projects
 

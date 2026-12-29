@@ -71,6 +71,10 @@ All of them are switches on the **Eyes (beta)** card, off until you turn them on
 | **Also bring that window to the front** | After a jump, the window under the cursor comes forward and takes the keyboard. |
 | **Cursor lands: Where I look** | A jump lands in the part of the screen you are looking at, not where the cursor was last. |
 
+<p>
+  <img src="docs/images/panel-eyes.png" alt="The panel with every eye feature on" width="280">
+</p>
+
 **How exact is it?** A webcam sees roughly which *part* of a screen you look at, not which word. Expect
 to land within a few centimetres, more exact across than up and down. Turning your head a little with
 your eyes helps a lot.
@@ -178,7 +182,17 @@ release.
 
 ## What has been tested, and what has not
 
-See `ci-results/summary.txt` for the latest run on a Windows build machine.
+On a GitHub Windows build machine (Windows 11 build 26100, .NET 10), 29 December 2026, version 0.3.0:
+
+- **330 automated tests pass**: the decision engine and the eye features, checked number for number
+  against the Mac version; the face analysis; the app's own logic; and the parts that talk to Windows.
+- **A whole session with the real app** passes, with recorded footage in place of the camera and the two
+  halves of one display standing in for two: every judged look was followed, jumps landed by the look, a
+  double blink and the shortcut each started scrolling, looking down scrolled the page, and a window was
+  sent to the other half.
+- The published app starts, passes its self-test, installs and uninstalls silently.
+
+Pictures and logs of the latest run are in [`ci-results`](ci-results).
 
 Not tested yet: a live camera, a person at a real desk, two or more physical displays, displays with
 different scaling, and the one-click updater against a real release.
