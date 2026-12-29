@@ -114,4 +114,32 @@ public sealed class SharedEyeTests
         Assert.Equal("Looking at: 62% across, 40% down (steady)", PanelText.PreviewGaze(0.62, 0.4, true));
         Assert.Equal("Eyes: open 0.28", PanelText.PreviewEyes(0.281));
     }
+
+    /// <summary>
+    /// The way every camera frame goes, down to what the app receives: a shut
+    /// eye must still read as shut at the end of it. (It once did not, and no
+    /// blink could start scrolling.)
+    /// </summary>
+    [Fact]
+    public void HowOpenTheEyesAreReachesTheApp()
+    {
+        var blink = BlinkFootage.Load(Path.Combine(AppContext.BaseDirectory, "Fixtures", "blink"))!;
+        var clock = 0.0;
+        using var pipeline = new FramePipeline(() => clock);
+        double Openness(int number)
+        {
+            clock += 1;
+            var picture = Picture.Read(blink.FramePath("plain", number));
+            Assert.Equal(FrameOutcome.Handled, pipeline.Process(
+                picture.Bgra, picture.Width, picture.Height, picture.Stride, out var sample, out _));
+            Assert.NotNull(sample?.EyeOpenness);
+            return sample!.EyeOpenness!.Value;
+        }
+        var open = Openness(100);
+        Assert.True(Openness(112) < 0.55 * open);
+        // A frame in which nothing moved answers with the reading before it.
+        pipeline.SetStillFrameReuse(true);
+        Openness(100);
+        Openness(100);
+    }
 }

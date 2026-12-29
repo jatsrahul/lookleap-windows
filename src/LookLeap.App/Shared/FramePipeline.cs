@@ -185,7 +185,7 @@ internal sealed class FramePipeline : IDisposable
                 // Nothing moved: the last reading still holds.
                 if (_lastSample is { } last)
                 {
-                    sample = new FaceSample(now, last.Features, last.Quality, last.FaceCount);
+                    sample = new FaceSample(now, last.Features, last.Quality, last.FaceCount, last.EyeOpenness);
                 }
                 lock (_settings) _reused++;
             }
@@ -198,7 +198,7 @@ internal sealed class FramePipeline : IDisposable
                 (float X, float Y, float Width, float Height)? box = null;
                 if (measurement is { } found)
                 {
-                    sample = new FaceSample(now, found.Features, found.Quality, found.FaceCount);
+                    sample = new FaceSample(now, found.Features, found.Quality, found.FaceCount, found.EyeOpenness);
                     box = (found.BoxX, found.BoxY, found.BoxWidth, found.BoxHeight);
                 }
                 _lastSample = sample;
