@@ -75,9 +75,9 @@ Creating setup files
    Updating manifest (Setup.exe)
 
 
-Successful compile (22.375 sec). Resulting Setup program filename is:
+Successful compile (25.172 sec). Resulting Setup program filename is:
 D:\a\lookleap-windows\lookleap-windows\publish\LookLeap-0.3.0-setup.exe
-installer: publish\LookLeap-0.3.0-setup.exe, 44,405,754 bytes
+installer: publish\LookLeap-0.3.0-setup.exe, 44,388,325 bytes
 silent install exit code: 0
 installed program reports version 0.3.0 (exit code 0)
 silent uninstall exit code: 0; program still there: False

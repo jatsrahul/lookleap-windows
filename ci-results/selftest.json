@@ -2,7 +2,7 @@
   "cameraPermission": "granted",
   "cameras": [],
   "cursorLandedWithinPixels": 0,
-  "cursorMoveMicroseconds": 748.8,
+  "cursorMoveMicroseconds": 713.6,
   "cursorNeededSecondAttempt": false,
   "failures": [],
   "onBattery": false,
@@ -13,8 +13,8 @@
   ],
   "stateFile": "C:\\Users\\runneradmin\\AppData\\Roaming\\LookLeap\\state.json",
   "version": "0.3.0",
-  "visionEmptyFrameMilliseconds": 15.246,
-  "visionMillisecondsPerFrame": 13.4,
+  "visionEmptyFrameMilliseconds": 19.965,
+  "visionMillisecondsPerFrame": 12.2,
   "visionSampleFaceYawDegrees": 0,
   "windows": "Windows 11 (build 26100), .NET 10.0.16"
 }

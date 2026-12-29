@@ -1,5 +1,5 @@
 {
-  "analysisMillisecondsPerFrame": 12.542,
+  "analysisMillisecondsPerFrame": 13.09,
   "appVersion": "0.3.0",
   "calibration": {
     "accuracy": 1,
@@ -33,7 +33,7 @@
       "name": "Right half"
     }
   ],
-  "durationSeconds": 137.907,
+  "durationSeconds": 136.752,
   "exitCode": 1,
   "eyes": {
     "blinkJudged": true,
@@ -53,12 +53,12 @@
         "jumps": [
           {
             "landedAt": [
-              6,
+              272,
               761
             ],
             "screen": 1,
             "sentTo": [
-              6,
+              272,
               761
             ]
           }
@@ -70,13 +70,13 @@
         "jumps": [
           {
             "landedAt": [
-              929,
-              253
+              955,
+              351
             ],
             "screen": 2,
             "sentTo": [
-              929,
-              253
+              955,
+              351
             ]
           }
         ],
@@ -104,7 +104,7 @@
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.318,
+      "firstJumpDelay": 0.321,
       "frames": 46,
       "index": 1,
       "judged": true,
@@ -116,7 +116,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.318,
+          "seconds": 0.321,
           "sentTo": [
             256,
             384
@@ -130,7 +130,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 2.025,
+      "firstJumpDelay": 0.509,
       "frames": 25,
       "index": 2,
       "judged": true,
@@ -142,7 +142,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 2.025,
+          "seconds": 0.509,
           "sentTo": [
             768,
             384
@@ -156,7 +156,7 @@
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.816,
+      "firstJumpDelay": 0.821,
       "frames": 26,
       "index": 3,
       "judged": true,
@@ -168,7 +168,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.816,
+          "seconds": 0.821,
           "sentTo": [
             256,
             384
@@ -194,7 +194,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 0.721,
+      "firstJumpDelay": 0.617,
       "frames": 26,
       "index": 5,
       "judged": true,
@@ -206,7 +206,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 0.721,
+          "seconds": 0.617,
           "sentTo": [
             768,
             384
@@ -220,7 +220,7 @@
     {
       "endScreen": 1,
       "expect": "1",
-      "firstJumpDelay": 0.408,
+      "firstJumpDelay": 0.314,
       "frames": 21,
       "index": 6,
       "judged": true,
@@ -232,7 +232,7 @@
           ],
           "screen": 1,
           "screenID": "test-left",
-          "seconds": 0.408,
+          "seconds": 0.314,
           "sentTo": [
             256,
             384
@@ -306,7 +306,7 @@
     {
       "endScreen": 2,
       "expect": "2",
-      "firstJumpDelay": 0.608,
+      "firstJumpDelay": 0.521,
       "frames": 23,
       "index": 12,
       "judged": true,
@@ -318,7 +318,7 @@
           ],
           "screen": 2,
           "screenID": "test-right",
-          "seconds": 0.608,
+          "seconds": 0.521,
           "sentTo": [
             768,
             384

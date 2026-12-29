@@ -1,5 +1,5 @@
   Determining projects to restore...
-  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.App\LookLeap.App.csproj (in 7.62 sec).
+  Restored D:\a\lookleap-windows\lookleap-windows\src\LookLeap.App\LookLeap.App.csproj (in 5.89 sec).
   2 of 3 projects are up-to-date for restore.
   LookLeap.Core -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Core\bin\Release\net10.0\LookLeap.Core.dll
   LookLeap.Vision -> D:\a\lookleap-windows\lookleap-windows\src\LookLeap.Vision\bin\Release\net10.0\LookLeap.Vision.dll

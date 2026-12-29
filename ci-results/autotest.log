@@ -1,41 +1,183 @@
 SCENARIO look at screen 1 and stay: expect=1 jumps=[1@0.3s] end=1 PASS
-SCENARIO turn to screen 2: expect=2 jumps=[2@2.0s] end=2 PASS
+SCENARIO turn to screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
 SCENARIO turn back to screen 1: expect=1 jumps=[1@0.8s] end=1 PASS
 SCENARIO look down at a phone: nothing may move: expect=stay jumps=[] end=1 PASS
-SCENARIO up from the phone to screen 2: expect=2 jumps=[2@0.7s] end=2 PASS
-SCENARIO to screen 1 again: expect=1 jumps=[1@0.4s] end=1 PASS
+SCENARIO up from the phone to screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
+SCENARIO to screen 1 again: expect=1 jumps=[1@0.3s] end=1 PASS
 SCENARIO one-frame glance at screen 2: nothing may move: expect=stay jumps=[] end=1 PASS
 SCENARIO still on screen 1: expect=stay jumps=[] end=1 PASS
 SCENARIO straight at the camera, between the screens (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO a smaller turn to the left than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO a smaller turn to the right than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
-SCENARIO finish on screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
-EYES look at screen 1 and stay: expect=1 jumps=[1@0.3s] end=1 PASS
-EYES turn to screen 2: expect=2 jumps=[2@0.3s] end=2 PASS
+SCENARIO finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
+EYES look at screen 1 and stay: expect=1 jumps=[1@0.2s] end=1 PASS
+EYES turn to screen 2: expect=2 jumps=[2@0.2s] end=2 PASS
+BLINK t=0.063 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.109 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.141 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.189 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.236 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.267 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.316 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.363 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.394 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.443 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.474 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.521 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.570 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.600 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.648 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.696 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.727 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.775 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.823 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.900 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.933 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=0.979 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.027 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.060 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.106 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.154 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.187 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.233 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.280 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.313 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.360 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.391 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.440 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.486 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.518 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.566 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.612 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.644 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.693 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.739 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.771 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.819 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.850 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.897 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.946 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=1.976 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.024 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.073 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.103 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.150 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.184 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.229 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.277 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.310 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.356 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.404 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.437 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.483 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.530 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.562 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.609 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.656 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.689 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.735 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.767 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.816 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.862 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.894 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.942 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=2.989 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.020 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.069 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.099 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.147 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.195 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.226 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.274 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.322 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.353 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.400 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.437 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.479 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.542 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.606 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.654 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.686 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.733 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.780 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.813 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.859 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.891 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.940 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=3.986 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.018 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.066 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.112 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.144 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.193 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.239 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.270 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.319 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.350 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.397 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.446 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.476 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.528 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.561 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.603 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.650 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.699 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.729 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.777 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.810 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.856 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.903 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.936 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=4.983 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.030 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.063 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.110 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.141 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.190 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.236 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.268 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.317 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.363 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.394 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.443 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.489 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.521 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.570 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.600 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.648 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.697 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.727 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.774 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.823 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.853 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.901 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.934 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=5.980 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
+BLINK t=6.016 eyes=-1.000 facing=test-right look=test-right mouse=99.00 key=99.00 scroll=False
 LookLeap end-to-end run: FAIL
 LookLeap 0.3.0 on Windows 11 (build 26100), .NET 10.0.16
 Calibration: Excellent, 100% (features: head)
 SCENARIO look at screen 1 and stay: expect=1 jumps=[1@0.3s] end=1 PASS
-SCENARIO turn to screen 2: expect=2 jumps=[2@2.0s] end=2 PASS
+SCENARIO turn to screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
 SCENARIO turn back to screen 1: expect=1 jumps=[1@0.8s] end=1 PASS
 SCENARIO look down at a phone: nothing may move: expect=stay jumps=[] end=1 PASS
-SCENARIO up from the phone to screen 2: expect=2 jumps=[2@0.7s] end=2 PASS
-SCENARIO to screen 1 again: expect=1 jumps=[1@0.4s] end=1 PASS
+SCENARIO up from the phone to screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
+SCENARIO to screen 1 again: expect=1 jumps=[1@0.3s] end=1 PASS
 SCENARIO one-frame glance at screen 2: nothing may move: expect=stay jumps=[] end=1 PASS
 SCENARIO still on screen 1: expect=stay jumps=[] end=1 PASS
 SCENARIO straight at the camera, between the screens (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO a smaller turn to the left than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
 SCENARIO a smaller turn to the right than calibrated (reported, not judged): expect=any jumps=[] end=1 PASS
-SCENARIO finish on screen 2: expect=2 jumps=[2@0.6s] end=2 PASS
+SCENARIO finish on screen 2: expect=2 jumps=[2@0.5s] end=2 PASS
 Eyes: FAIL
 All eye features switched on: yes; calibration with 18 dots in use: yes
-EYES look at screen 1 and stay: expect=1 jumps=[1@0.3s] end=1 PASS
-EYES turn to screen 2: expect=2 jumps=[2@0.3s] end=2 PASS
+EYES look at screen 1 and stay: expect=1 jumps=[1@0.2s] end=1 PASS
+EYES turn to screen 2: expect=2 jumps=[2@0.2s] end=2 PASS
 Jumps that landed by the look: 2
 Double blink: scroll mode did not start
 Scroll shortcut: scroll mode started; looking down asked for 81 lines, 81 posted
 Send window: moved to the other half as expected
 Totals: 8 jumps · 0 undone
-One analysis took 13 ms; the run took 138 s
+One analysis took 13 ms; the run took 137 s
 Pictures: panel-before.png, calibration-intro.png, calibration-dot-left.png, calibration-dot-right.png, calibration-result.png, live-preview.png, panel-after.png, panel-whole.png, panel-eyes.png, scroll-pill.png
 
