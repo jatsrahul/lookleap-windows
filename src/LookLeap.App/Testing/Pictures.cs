@@ -17,8 +17,22 @@ internal sealed record PixelFrame(byte[] Bgra, int Width, int Height)
 /// </summary>
 internal static class Pictures
 {
-    /// <summary>The pixels of a picture file, or null when it cannot be read.</summary>
+    private static (string Path, PixelFrame Frame)? _latest;
+
+    /// <summary>
+    /// The pixels of a picture file, or null when it cannot be read. The
+    /// latest one is kept: the blink footage shows every picture several
+    /// times, and reading it anew each time would make the footage run late.
+    /// </summary>
     public static PixelFrame? Load(string path)
+    {
+        if (_latest is { } kept && kept.Path == path) return kept.Frame;
+        var frame = Read(path);
+        if (frame is not null) _latest = (path, frame);
+        return frame;
+    }
+
+    private static PixelFrame? Read(string path)
     {
         try
         {

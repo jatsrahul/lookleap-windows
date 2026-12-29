@@ -185,6 +185,7 @@ internal sealed partial class AppCoordinator
         var refusedBefore = CursorRefused;
         var scrollingBefore = _scrolling;
         Apply(output);
+        _autotest?.NoteStep(sample, time, activity, output);
         if (engine.LearnedProfile is { } learned)
         {
             // The engine has refined the calibration from the user's own use

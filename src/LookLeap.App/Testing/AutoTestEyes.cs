@@ -1,3 +1,4 @@
+using System.Globalization;
 using LookLeap.Core;
 
 namespace LookLeap.App;
@@ -332,6 +333,20 @@ internal sealed partial class AutoTest
         _framesHandled = 0;
         _replay.OnFrameShown = null;
         _replay.OnFrameHandled = _ => _framesHandled++;
+    }
+
+    /// <summary>
+    /// Called by the coordinator after every step. During the blink clip each
+    /// one goes into the log: whether scroll mode starts depends on the timing
+    /// of single frames, and only this shows it afterwards.
+    /// </summary>
+    public void NoteStep(FaceSample? sample, double time, HandActivity hand, AssistOutput output)
+    {
+        if (_eyeStage != EyeStage.Blink) return;
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+            $"BLINK t={time - _stageSince:0.000} eyes={sample?.EyeOpenness ?? -1:0.000} facing={output.FacingScreenID ?? "-"} "
+            + $"look={output.Gaze?.ScreenID ?? "-"} mouse={Math.Min(hand.SecondsSinceMouseMove, 99):0.00} "
+            + $"key={Math.Min(hand.SecondsSinceKey, 99):0.00} scroll={output.Scrolling}"));
     }
 
     /// <summary>Called by the coordinator after every step in scroll mode.</summary>
